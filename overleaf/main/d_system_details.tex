@@ -1,7 +1,7 @@
 \chapter{System and acquisition details}
 \label{app:system}
 
-This appendix records the hardware of our instrument, the limits behind the design choices of \cref{sec:design-parameters}, and how the samples were prepared and the views extracted. None of it is needed to follow the main text.
+This appendix records the hardware of our instrument, the limits behind the design choices of \cref{sec:design-parameters}, how the samples were prepared and the views extracted, and the settings of each capture. None of it is needed to follow the main text.
 
 \section{Optical layout}
 \label{sec:app-optical-layout}
@@ -39,7 +39,7 @@ Amus offers 55~mm lenslets at a 3~mm pitch, so the field fills about two thirds 
 
 All samples use Thermo Fisher Invitrogen FluoSpheres carboxylate-modified microspheres, 2.0~$\mu$m, yellow-green (505/515~nm; catalog F8827)~\cite{thermofisher2026fluospheresYellowGreen}. The 488~nm excitation falls in their absorption band, and their 515~nm emission is the design wavelength of \cref{ch:light-field-microscope}.
 
-\paragraph{Bead slides.} Every sample starts from the same bead slide. The bead suspension was diluted 1:10 by volume with double-distilled water, and a 30~$\mu$L aliquot was dried on a thin microscope slide. The dilution convention (stock to water or stock to final volume) and the bead concentration are not recorded.
+\paragraph{Bead slides.} Every sample starts from a bead slide. The chicken slides were prepared on the day they were imaged; the eyedrop slide was prepared on June~16, 2026 and imaged on June~16 and 17 (\cref{tab:acquisitions}). The bead suspension was diluted with double-distilled water, 1:40 by volume for the eyedrop samples and 1:60 for the chicken samples, and a 30~$\mu$L aliquot of the diluted suspension was dried on a thin microscope slide. The dilution convention (stock to water or stock to final volume) and the bead concentration are not recorded.
 
 \paragraph{Eyedrop gel.} One drop of Systane gel eyedrops was placed over the dried beads and left there during imaging. All eyedrop acquisitions, including that of June~16, 2026 (\cref{fig:single-view-alignment}), used this preparation. The thickness of the drop is not recorded.
 
@@ -48,7 +48,30 @@ All samples use Thermo Fisher Invitrogen FluoSpheres carboxylate-modified micros
 \section{View extraction}
 \label{sec:app-view-extraction}
 
-The physical array has $10\times10$ lenslets, but only a $K\times K$ grid of views is extracted (\cref{sec:global-local-alignment}). The grid of each run is fixed by its center, pitch and orientation on the sensor and by the set of retained views, together with the preprocessing of the sensor image (raw, dark-subtracted or normalized). For the June~16, 2026 eyedrop capture of \cref{fig:single-view-alignment}, the grid is $7\times7$ views spaced 400~pixels apart, centered at pixel (2723,~2346).
+The physical array has $10\times10$ lenslets, but only a $K\times K$ grid of views is extracted (\cref{sec:global-local-alignment}). The grid of each run is fixed by its center, pitch and orientation on the sensor and by the set of retained views, together with the preprocessing of the sensor image (raw, dark-subtracted or normalized). All acquisitions in this thesis use the same grid: $7\times7$ views spaced 400~pixels apart, centered at pixel (2723,~2346).
+
+\section{Acquisitions}
+\label{sec:app-acquisitions}
+
+\Cref{tab:acquisitions} lists the captures behind the figures of \cref{ch:image-reconstruction,ch:results}. Each scene has one light-field capture and, for the scenes of \cref{ch:results}, one conventional image of the same field, taken separately through the flip mirror. The exposure was set for each capture separately.
+
+\begin{table}[tbp]
+    \centering
+    \caption{The captures behind the figures: sample, acquisition date, bead dilution, and the exposure of the light-field camera and of the conventional camera. The laser power of each acquisition is not recorded.}
+    \label{tab:acquisitions}
+    \small
+    \begin{tabular}{@{}llllll@{}}
+        \toprule
+        Figure & Sample & Date & Dilution & Light field & Conventional \\
+        \midrule
+        \Cref{fig:single-view-alignment} & eyedrop gel & 2026-06-16 & 1:40 & 680~$\mu$s & not used \\
+        \Cref{fig:trio-eyedrop-dense6} & eyedrop gel & 2026-06-17 & 1:40 & 680~$\mu$s & 0.8~ms \\
+        \Cref{fig:trio-eyedrop-dense7} & eyedrop gel & 2026-06-17 & 1:40 & 680~$\mu$s & 2.8~ms \\
+        \Cref{fig:trio-chicken-sparse} & chicken breast & 2026-07-02 & 1:60 & 24~ms & 120~ms \\
+        \Cref{fig:trio-chicken-dense} & chicken breast & 2026-07-13 & 1:60 & 24~ms & 50~ms \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \section{The design chain as a table}
 \label{sec:app-design-table}

@@ -19,7 +19,7 @@ inputs:
   source_capture_directory: 16_6_26/main/1to40
   capture_filename: beads_2um_dense10_eyedrop_680us.tiff
   capture_sha256: e05eb1949a8285f15b78aa99af4c8befdd33e90ed5d20fecafc03f46ce9b4823
-  sample_record: unknown
+  sample_record: "Eyedrop gel over beads diluted 1:40 (folder 1to40; author, 2026-11-29); see Appendix C, sec:app-samples"
   reconstruction_run_name: beads_2um_dense10_eyedrop_680us
   reconstruction_generation_id: gen_20260617_193207_run_c64ea5cf
   reconstruction_run_id: b62566e189f547a7ab1343163eeea7ba

@@ -8,6 +8,10 @@ scene:
   sample: "Beads with chicken-breast tissue, sparse"
   acquisition_date: 2026-07-02
   acquisition_date_source: "Author confirmation 2026-11-26: the date in the folder name (images_output/2_7_26)."
+  bead_dilution: "1:60 by volume with double-distilled water; 30 uL per slide; slide prepared on the day of imaging (author, 2026-11-29). Convention (stock to water or to final volume) not recorded."
+  exposure_light_field: "24 ms (from the capture file name; author confirmed file names accurate, 2026-11-29)"
+  exposure_conventional: "120 ms (from the capture file name; same confirmation)"
+  view_grid: "7x7 views, 400 px spacing, centre (2723, 2346); the same grid for all thesis acquisitions (author, 2026-11-29)"
   capture_identity: "Captures named in the selected recipe; author selected this scene for the thesis on 2026-11-26."
   data_root: "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\2_7_26"
   main_capture: main/beads_2um_sparse_chicken_24kus.tiff

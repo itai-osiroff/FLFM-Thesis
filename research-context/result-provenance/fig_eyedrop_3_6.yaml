@@ -36,6 +36,7 @@ inputs:
 sample_preparation:
   source: Author clarification in Codex conversation, 2026-09-30; applies to the June 3, 2026 eyedrop sample.
   beads: Thermo Fisher fluorescent polystyrene microspheres, nominal diameter 2 um.
+  dilution_note: "Author 2026-11-29: the captures used in the thesis were diluted 1:40 (eyedrop, folder 1to40) and 1:60 (chicken); this June 3 candidate is not in the thesis and its 1:10 record is not reconfirmed."
   dilution: Reported 1:10 volume ratio using double-distilled water; whether this means stock-to-water or stock-to-final-volume is unconfirmed.
   deposition: 30 uL of diluted suspension applied to a thin microscope slide and air-dried.
   scattering_medium: One drop of Systane gel eyedrops placed directly on the dried beads on the same slide and left in place during imaging.

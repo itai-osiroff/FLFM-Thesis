@@ -32,7 +32,7 @@ excluded from the count.
 | Ch | Title | Target |
 | --- | --- | --- |
 | 1 | Introduction | 1–2 pages |
-| 2 | Literature Review | about 2.3 pages (approved 2026-11-26; 2.1 PSF correction capped at 250 words; 2.3 pending the supervisor) |
+| 2 | Literature Review | about 2.3 pages (approved 2026-11-26; 2.1 PSF correction capped at 270 words; 2.3 kept, author 2026-11-29) |
 | 3 | What is a light-field microscope | about 4.2 pages: 3.7 design and performance + 0.5 design of our instrument (B1) |
 | 4 | Image reconstruction | about 1.92 pages plus one full-page figure and a two-emitter schematic (view extraction, aberrations as shifts, then the two stages; alignment-evolution figure; full detail in Appendix A) |
 | 5 | Results | about 4.4 pages and four trio figures (approved 2026-11-26; imaging-setup preface, eyedrop then tissue, two scenes each; no failure cases) |

@@ -59,6 +59,69 @@
         0
       ],
       "method": "Displacement of the window [columns 225-241, rows 257-297] of the final image in each other image: background removed (minus a sigma-4 px Gaussian blur), peak of the normalized cross-correlation within +-6 px, parabolic sub-pixel refinement (peak 0.640 regular, 0.954 G)."
+    },
+    "fittedXY": {
+      "regular": {
+        "startXY": [
+          233.64,
+          260.71
+        ],
+        "endXY": [
+          231.99,
+          288.76
+        ],
+        "peaksXY": [
+          [
+            232.44,
+            281.14
+          ],
+          [
+            233.32,
+            266.25
+          ]
+        ]
+      },
+      "global": {
+        "startXY": [
+          234.29,
+          263.09
+        ],
+        "endXY": [
+          231.91,
+          291.09
+        ],
+        "peaksXY": [
+          [
+            232.5,
+            284.1
+          ],
+          [
+            233.77,
+            269.23
+          ]
+        ]
+      },
+      "final": {
+        "startXY": [
+          234.28,
+          263.05
+        ],
+        "endXY": [
+          231.57,
+          291.01
+        ],
+        "peaksXY": [
+          [
+            232.16,
+            284.93
+          ],
+          [
+            233.68,
+            269.24
+          ]
+        ]
+      },
+      "method": "Starting from the offset segment, each image's segment is fitted through that image's bead peaks: local maxima after a sigma-0.6 px Gaussian smoothing (parabolic sub-pixel), along the segment and within 2 px of it, at least 0.35 of the brightest; intensity-weighted least-squares line, length and midpoint along the segment kept."
     }
   },
   "sampling": {

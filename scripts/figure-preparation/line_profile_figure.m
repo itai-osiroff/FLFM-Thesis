@@ -11,8 +11,11 @@ function result = line_profile_figure(action, varargin)
 %       For each segment, measures how far the same beads are displaced in the
 %       regular-camera image and in G relative to the final image (local
 %       normalized cross-correlation, lineprofile.localOffset) and writes the
-%       offsets into the recipe. Each image is then sampled along the segment
-%       moved by its offset, so all three profiles cross the same beads.
+%       offsets into the recipe. Starting from the moved segment, it then fits
+%       each image's segment through that image's own bead peaks
+%       (lineprofile.fitToPeaks) and writes the fitted endpoints (fittedXY).
+%       Each image is sampled along its fitted segment, so all three profiles
+%       pass through the peaks of the same beads.
 %   gen = line_profile_figure('render', figureDir, dataRoot)
 %       Samples the regular-camera image, the global-stage average G and the
 %       final rectified image along each segment and writes a new generation
@@ -109,6 +112,8 @@ regular = lineprofile.registerRegular(imread(fullfile(dataRoot, recipe.input.reg
     recipe.registration, size(globalAverage));
 margin = 6;
 maxShift = 6;
+fitMaxDistance = 2;
+fitMinRelative = 0.35;
 segments = recipe.segments;
 for k = 1:numel(segments)
     s = segments(k);
@@ -123,7 +128,26 @@ for k = 1:numel(segments)
         'normalized cross-correlation within +-%d px, parabolic ', ...
         'sub-pixel refinement (peak %.3f regular, %.3f G).'], columns(1), columns(end), rows(1), rows(end), ...
         maxShift, regularPeak, globalPeak);
-    newSegments(k) = setfield(rmfieldIfPresent(s, 'offsetsXY'), 'offsetsXY', offsets); %#ok<AGROW,SFLD>
+    s = setfield(rmfieldIfPresent(s, 'offsetsXY'), 'offsetsXY', offsets); %#ok<SFLD>
+    % Second step: fit each image's segment through that image's own bead
+    % peaks, since one window offset can leave the line 1 px beside a bead.
+    images = {regular, globalAverage, localAverage};
+    names = {'regular', 'global', 'final'};
+    shifts = [offsets.regular(:).'; offsets.global(:).'; 0, 0];
+    fitted = struct();
+    for m = 1:3
+        [a, b, peaksXY] = lineprofile.fitToPeaks(images{m}, s.startXY(:).' + shifts(m, :), ...
+            s.endXY(:).' + shifts(m, :), fitMaxDistance, fitMinRelative);
+        fitted.(names{m}) = struct('startXY', round(a, 2), 'endXY', round(b, 2), ...
+            'peaksXY', round(peaksXY, 2));
+    end
+    fitted.method = sprintf(['Starting from the offset segment, each image''s segment is fitted through ', ...
+        'that image''s bead peaks: local maxima after a sigma-0.6 px Gaussian smoothing (parabolic ', ...
+        'sub-pixel), along the segment and within %g px of it, at least %g of the brightest; ', ...
+        'intensity-weighted least-squares line, length and midpoint along the segment kept.'], ...
+        fitMaxDistance, fitMinRelative);
+    s = setfield(rmfieldIfPresent(s, 'fittedXY'), 'fittedXY', fitted); %#ok<SFLD>
+    newSegments(k) = s; %#ok<AGROW>
 end
 recipe.segments = newSegments;
 writeJson(recipePath, recipe);
@@ -135,12 +159,23 @@ if isfield(s, name)
 end
 end
 
-function offsets = segmentOffsets(s)
+function ends = segmentEnds(s)
+% Rows: regular camera, G, final; columns: [startX, startY, endX, endY].
+% Fitted per-image segments when the recipe has them, else the segment
+% moved by its offsets.
+if isfield(s, 'fittedXY')
+    f = s.fittedXY;
+    ends = [f.regular.startXY(:).', f.regular.endXY(:).'; ...
+        f.global.startXY(:).', f.global.endXY(:).'; ...
+        f.final.startXY(:).', f.final.endXY(:).'];
+    return
+end
 if isfield(s, 'offsetsXY')
     offsets = [s.offsetsXY.regular(:).'; s.offsetsXY.global(:).'; s.offsetsXY.final(:).'];
 else
     offsets = zeros(3, 2);
 end
+ends = [s.startXY(:).' + offsets, s.endXY(:).' + offsets];
 end
 
 % --------------------------------------------------------------- render
@@ -169,17 +204,22 @@ step = recipe.sampling.stepPixels;
 profiles = struct([]);
 for k = 1:numel(segments)
     s = segments(k);
-    offsets = segmentOffsets(s);
-    startXY = s.startXY(:).';
-    endXY = s.endXY(:).';
-    [d, r, xs, ys] = lineprofile.sampleProfile(regular, startXY + offsets(1, :), endXY + offsets(1, :), step);
-    [~, g] = lineprofile.sampleProfile(globalAverage, startXY + offsets(2, :), endXY + offsets(2, :), step);
-    [~, l] = lineprofile.sampleProfile(localAverage, startXY + offsets(3, :), endXY + offsets(3, :), step);
+    ends = segmentEnds(s);
+    [d, r, xs, ys] = lineprofile.sampleProfile(regular, ends(1, 1:2), ends(1, 3:4), step);
+    [~, g] = lineprofile.sampleProfile(globalAverage, ends(2, 1:2), ends(2, 3:4), step);
+    [~, l] = lineprofile.sampleProfile(localAverage, ends(3, 1:2), ends(3, 3:4), step);
     if ~all(valid(sub2ind(size(valid), round(ys), round(xs))))
         error('lineprofile:OutsideRegular', 'Segment %d leaves the registered regular-camera field.', s.id);
     end
+    % Fitted segments share a length up to the rounding of their endpoints,
+    % which can add one sample at the end of one of them.
+    count = min([numel(r), numel(g), numel(l)]);
+    d = d(1:count);
+    r = r(1:count);
+    g = g(1:count);
+    l = l(1:count);
     profiles(k).id = s.id; %#ok<AGROW>
-    profiles(k).offsets = offsets;
+    profiles(k).ends = ends;
     profiles(k).distance = d;
     profiles(k).raw = [r; g; l];
     profiles(k).normalized = [r / max(r); g / max(g); l / max(l)];
@@ -250,7 +290,8 @@ corners = [s.startXY(:).'; s.endXY(:).'];
 % A square crop centred on the segment, so the three panels fill their tiles.
 % The same window in all three panels, so a moved segment shows its offset.
 centre = mean(corners, 1);
-half = ceil(max(abs(corners(2, :) - corners(1, :))) / 2 + margin + max(abs(p.offsets(:))));
+moved = [p.ends(:, 1:2) - corners(1, :); p.ends(:, 3:4) - corners(2, :)];
+half = ceil(max(abs(corners(2, :) - corners(1, :))) / 2 + margin + max(abs(moved(:))));
 columnRange = max(1, round(centre(1)) - half):min(size(regular, 2), round(centre(1)) + half);
 rowRange = max(1, round(centre(2)) - half):min(size(regular, 1), round(centre(2)) + half);
 images = {regular, globalAverage, localAverage};
@@ -268,7 +309,7 @@ for k = 1:3
     ax.XTick = [];
     ax.YTick = [];
     hold(ax, 'on');
-    plot(ax, corners(:, 1) + p.offsets(k, 1), corners(:, 2) + p.offsets(k, 2), '-', ...
+    plot(ax, p.ends(k, [1, 3]), p.ends(k, [2, 4]), '-', ...
         'Color', colors.segment, 'LineWidth', 1.5);
     hold(ax, 'off');
     title(ax, titles{k}, 'FontSize', 9, 'FontWeight', 'normal');

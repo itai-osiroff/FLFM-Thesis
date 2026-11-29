@@ -62,6 +62,28 @@ offset = lineprofile.localOffset(moving, reference, 20:44, 22:42, 6);
 verifyEqual(testCase, offset, [-2.4, 1.6], 'AbsTol', 0.2);
 end
 
+function testFitToPeaksMovesSegmentOntoBothBeads(testCase)
+% The beads sit 1.2 and 0.4 px below a horizontal segment: the fitted
+% segment passes through both, keeping its length and midpoint along it.
+image = twoBeads(64, [24, 33.2; 36, 32.4], 1.5);
+[a, b, peaksXY] = lineprofile.fitToPeaks(image, [20, 32], [40, 32], 2, 0.3);
+verifyEqual(testCase, size(peaksXY, 1), 2);
+verifyEqual(testCase, norm(b - a), 20, 'AbsTol', 1e-9);
+direction = (b - a) / norm(b - a);
+for bead = {[24, 33.2], [36, 32.4]}
+    offset = bead{1} - a;
+    verifyLessThan(testCase, abs(offset(1) * direction(2) - offset(2) * direction(1)), 0.1);
+end
+verifyEqual(testCase, mean([a(1), b(1)]), 30, 'AbsTol', 0.05);
+end
+
+function testFitToPeaksIgnoresFarBead(testCase)
+image = twoBeads(64, [30, 32.5; 30, 40], 1.5);
+[a, b, peaksXY] = lineprofile.fitToPeaks(image, [20, 32], [40, 32], 2, 0.3);
+verifyEqual(testCase, size(peaksXY, 1), 1);
+verifyEqual(testCase, [a(2), b(2)], [32.5, 32.5], 'AbsTol', 0.1);
+end
+
 function testSetupRenderSelectEndToEnd(testCase)
 root = testCase.TestData.root;
 dataRoot = fullfile(root, 'data');
@@ -96,6 +118,9 @@ verifyTrue(testCase, isfile(fullfile(figureDir, 'profile-recipe.json')));
 recipe = line_profile_figure('offsets', figureDir, dataRoot);
 verifyEqual(testCase, recipe.segments(1).offsetsXY.regular, [0, 0], 'AbsTol', 0.2);
 verifyEqual(testCase, recipe.segments(1).offsetsXY.global, [0, 0], 'AbsTol', 0.2);
+fitted = recipe.segments(1).fittedXY;
+verifyEqual(testCase, fitted.final.startXY(2), 24, 'AbsTol', 0.1);
+verifyEqual(testCase, fitted.regular.endXY(2), 24, 'AbsTol', 0.1);
 
 generation = line_profile_figure('render', figureDir, dataRoot);
 for name = {'figure.pdf', 'figure.png', 'profiles.csv', 'profile-recipe.json', 'manifest.json'}

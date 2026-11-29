@@ -14,19 +14,22 @@ scene:
 profile:
   pipeline: "scripts/figure-preparation/line_profile_figure.m (standalone; reads the trio recipe as data only)"
   figure_folder: candidate-outputs/figures-source/profile_17_6_dense7_eyedrop
-  selected_generation: 20261126T072230321Z-ab30977f
+  selected_generation: 20261129T132941509Z-0986a652
   segment_final_image_xy: "[154.38, 136] to [168.12, 125] (one-based column, row on the 400x400 grid)"
   segment_choice: "Chosen by inspection: along the chain of three beads at about [157.5, 133.5], [162, 130] and [165, 127.5] in the final image (upper left of the field), where G blurs the third bead into the haze."
   offsets_xy_px: "regular camera [-2.97, 1.5]; G [0.1, -0.04]; final [0, 0]"
   offset_method: "Displacement of the window [columns 148-175, rows 119-142] of the final image in each other image: background removed (minus a sigma-4 px Gaussian blur), peak of the normalized cross-correlation within +-6 px, parabolic sub-pixel refinement (peak 0.676 regular, 0.950 G)."
+  fitted_segments_xy: "regular camera [151.44, 137.48] to [164.1, 125.25]; G [153.94, 135.22] to [168.68, 125.59]; final [154.27, 135.87] to [167.99, 124.83]"
+  fit_method: "Starting from the offset segment, each image's segment is fitted through that image's bead peaks: local maxima after a sigma-0.6 px Gaussian smoothing (parabolic sub-pixel), along the segment and within 2 px of it, at least 0.35 of the brightest; intensity-weighted least-squares line, length and midpoint along the segment kept."
+  peak_distance_from_line_px: "regular camera and G peaks within 0.01 px; in the final image the three beads are not exactly on one line, so the segment passes within 0.3 px of each"
   normalization: each profile divided by its own maximum
   sampling: bilinear, 0.25 px step
   registration_residual_px: "dx 0, dy 0 (peak 0.808)"
-  pdf_sha256: a2a4cae918fdb1920ce22e2ba9ae045b64a6570c493cf156fb0625264127f992
-  repository_revision_at_render: "83a01e1594ebd662607f072fd7cc25298ac731ca (figure tools modified: true)"
+  pdf_sha256: af5c6beed493831fdafd8ac4a231d929701f5cb0cc78ef1559274a00e01812bd
+  repository_revision_at_render: "1fb339d84a5f5a34d8797e7c783210c5dd73d69e (figure tools modified: true)"
 
 limitations:
   - "The segment was chosen by inspection; it shows one bead group, not the whole field."
-  - "The regular-camera and G segments are moved by measured local offsets so that they cross the same beads; the regular-camera offset reflects the local aberration displacement and is estimated, not known."
+  - "The regular-camera and G segments are moved by measured local offsets and then fitted through the bead peaks of each image, so they cross the same beads; the regular-camera offset reflects the local aberration displacement and is estimated, not known. The three segments may differ slightly in direction."
   - "Distances are in reconstruction pixels; the object-space pixel size is not confirmed."
   - "Inherits the parent trio record's provenance gaps (inferred algo commit, OneDrive timestamps)."

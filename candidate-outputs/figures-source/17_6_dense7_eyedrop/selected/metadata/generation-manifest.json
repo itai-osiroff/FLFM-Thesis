@@ -12,7 +12,7 @@
     "files": [
       {
         "path": "replay_trio_figure.m",
-        "sha256": "dec05272b1acbf11264159c583328119e414ef194d5fc91282f6ec2d0c353bcf"
+        "sha256": "c814a281139012edd0e3f9d039a5b8fb60e8b66fb5cb4c926391b45a61efc5cb"
       },
       {
         "path": "+triofig/addCalibrationPoint.m",
@@ -641,11 +641,11 @@
   "texLayout": {
     "filename": "trio-layout.tex",
     "path": "latex/trio-layout.tex",
-    "sha256": "7b40f1ca81c1600cfee1bf161999226a5bd30da814d9de4c97154f3d1530915a"
+    "sha256": "8d044aca4159af172c97b46df4760e70a0a20dc1aac0bb89201130da3d947234"
   },
   "generation": {
-    "id": "20261125T154125652Z-7a622857-2af",
-    "createdUtc": "20261125T154125652Z",
+    "id": "20261129T091150335Z-149d9c0e-e43",
+    "createdUtc": "20261129T091150335Z",
     "operation": "replay",
     "parentGenerationId": "",
     "status": "complete",
@@ -657,9 +657,13 @@
     }
   },
   "repository": {
-    "commit": "9ff6e3b112938c978b6d803bf2d60af962fc1cea",
+    "commit": "41f012aa2304b24f881967bff0bddc47a09dae44",
     "relevantWorkingTreeDirty": true,
     "files": [
+      {
+        "path": "scripts/figure-preparation/line_profile_figure.m",
+        "sha256": "38621a4cf7789f15a3f9b896c951a65d6d5c12412d859b36ddd79b45e8815b44"
+      },
       {
         "path": "scripts/figure-preparation/migrate_trio_figures.m",
         "sha256": "8acbadeeff7ac089fbbc5fb4dfb81a660d65b48ec1646e3ce2edcc2c5f99942e"
@@ -674,7 +678,7 @@
       },
       {
         "path": "scripts/figure-preparation/replay_trio_figure.m",
-        "sha256": "dec05272b1acbf11264159c583328119e414ef194d5fc91282f6ec2d0c353bcf"
+        "sha256": "c814a281139012edd0e3f9d039a5b8fb60e8b66fb5cb4c926391b45a61efc5cb"
       },
       {
         "path": "scripts/figure-preparation/select_trio_figure.m",
@@ -985,7 +989,7 @@
   "files": [
     {
       "path": "preview.pdf",
-      "sha256": "765ed76bde8743f0c668f41cb83caf159091c1b7096104dec5cf67f143b5514a"
+      "sha256": "e63b50e0ef5e3ea7f48d0a4ba075c659350e8bb7c1b286dcf300155212b8b794"
     },
     {
       "path": "assets/global_average.png",
@@ -1033,7 +1037,7 @@
     },
     {
       "path": "latex/trio-layout.tex",
-      "sha256": "7b40f1ca81c1600cfee1bf161999226a5bd30da814d9de4c97154f3d1530915a"
+      "sha256": "8d044aca4159af172c97b46df4760e70a0a20dc1aac0bb89201130da3d947234"
     },
     {
       "path": "metadata/trio-recipe.json",

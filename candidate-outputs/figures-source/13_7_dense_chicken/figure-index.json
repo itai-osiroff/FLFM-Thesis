@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "figureId": "13_7_dense_chicken",
-  "latest": "20261125T154422835Z-3254af9f-3c9",
-  "selected": "20261125T154422835Z-3254af9f-3c9",
+  "latest": "20261129T091212891Z-bef47fe3-c16",
+  "selected": "20261129T091212891Z-bef47fe3-c16",
   "generations": [
     {
       "id": "20261101T102548416Z-0e99c7ad-a4c",
@@ -33,6 +33,19 @@
     {
       "id": "20261125T154422835Z-3254af9f-3c9",
       "createdUtc": "20261125T154422835Z",
+      "operation": "replay",
+      "parentGenerationId": "",
+      "status": "complete",
+      "comparisonApproved": true,
+      "published": true,
+      "error": {
+        "identifier": "",
+        "message": ""
+      }
+    },
+    {
+      "id": "20261129T091212891Z-bef47fe3-c16",
+      "createdUtc": "20261129T091212891Z",
       "operation": "replay",
       "parentGenerationId": "",
       "status": "complete",

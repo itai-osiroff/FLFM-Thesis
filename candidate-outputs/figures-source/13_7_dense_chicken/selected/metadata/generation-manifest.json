@@ -12,7 +12,7 @@
     "files": [
       {
         "path": "replay_trio_figure.m",
-        "sha256": "dec05272b1acbf11264159c583328119e414ef194d5fc91282f6ec2d0c353bcf"
+        "sha256": "c814a281139012edd0e3f9d039a5b8fb60e8b66fb5cb4c926391b45a61efc5cb"
       },
       {
         "path": "+triofig/addCalibrationPoint.m",
@@ -653,7 +653,7 @@
   "texLayout": {
     "filename": "trio-layout.tex",
     "path": "latex/trio-layout.tex",
-    "sha256": "5e6a80e6e069d9f84580c77aaf5673e98f0cecddc500906967f6aa6b7de9ca24"
+    "sha256": "376fc0c5d6c05e6d96a73a7fd0bb4a5f8ee815753a03550090cfd23be293dde2"
   },
   "display": {
     "method": "window",
@@ -779,8 +779,8 @@
     "caption": "Display scaling: the global-stage and final panels share one linear display window of 961.7 to 1.674e+04 source counts; the regular-camera panel is shown over its own window of 213.4 to 3911 source counts. No smoothing, background subtraction, or gamma was applied."
   },
   "generation": {
-    "id": "20261125T154422835Z-3254af9f-3c9",
-    "createdUtc": "20261125T154422835Z",
+    "id": "20261129T091212891Z-bef47fe3-c16",
+    "createdUtc": "20261129T091212891Z",
     "operation": "replay",
     "parentGenerationId": "",
     "status": "complete",
@@ -792,9 +792,13 @@
     }
   },
   "repository": {
-    "commit": "9ff6e3b112938c978b6d803bf2d60af962fc1cea",
+    "commit": "41f012aa2304b24f881967bff0bddc47a09dae44",
     "relevantWorkingTreeDirty": true,
     "files": [
+      {
+        "path": "scripts/figure-preparation/line_profile_figure.m",
+        "sha256": "38621a4cf7789f15a3f9b896c951a65d6d5c12412d859b36ddd79b45e8815b44"
+      },
       {
         "path": "scripts/figure-preparation/migrate_trio_figures.m",
         "sha256": "8acbadeeff7ac089fbbc5fb4dfb81a660d65b48ec1646e3ce2edcc2c5f99942e"
@@ -809,7 +813,7 @@
       },
       {
         "path": "scripts/figure-preparation/replay_trio_figure.m",
-        "sha256": "dec05272b1acbf11264159c583328119e414ef194d5fc91282f6ec2d0c353bcf"
+        "sha256": "c814a281139012edd0e3f9d039a5b8fb60e8b66fb5cb4c926391b45a61efc5cb"
       },
       {
         "path": "scripts/figure-preparation/select_trio_figure.m",
@@ -1120,7 +1124,7 @@
   "files": [
     {
       "path": "preview.pdf",
-      "sha256": "c2dc0c0bebb17510b5246461b23668cc5685a26edd9607e9b7f85387b0c5015c"
+      "sha256": "1ccf771c9b411335df8c80a1affe21771693f998b9cf71787f9f8c0d9c2f7f4a"
     },
     {
       "path": "assets/global_average.png",
@@ -1172,7 +1176,7 @@
     },
     {
       "path": "latex/trio-layout.tex",
-      "sha256": "5e6a80e6e069d9f84580c77aaf5673e98f0cecddc500906967f6aa6b7de9ca24"
+      "sha256": "376fc0c5d6c05e6d96a73a7fd0bb4a5f8ee815753a03550090cfd23be293dde2"
     },
     {
       "path": "metadata/trio-recipe.json",

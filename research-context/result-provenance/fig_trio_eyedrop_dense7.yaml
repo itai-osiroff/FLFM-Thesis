@@ -25,12 +25,12 @@ reconstruction:
 figure:
   pipeline: scripts/figure-preparation (trio figure, recipe schema 4)
   figure_folder: candidate-outputs/figures-source/17_6_dense7_eyedrop
-  selected_generation: 20261125T154125652Z-7a622857-2af
+  selected_generation: 20261129T091150335Z-149d9c0e-e43
   selected_recipe: candidate-outputs/figures-source/17_6_dense7_eyedrop/selected/metadata/trio-recipe.json
-  display: "Columns: regular camera, global-stage average G, final rectified image; zoom insets per column. Display windows, upsampling and zoom regions are in the selected recipe (presentation section)."
-  pdf_sha256: 765ed76bde8743f0c668f41cb83caf159091c1b7096104dec5cf67f143b5514a
+  display: "Columns: conventional image, global-stage average G, final rectified image; zoom insets per column. Display windows, upsampling and zoom regions are in the selected recipe (presentation section)."
+  pdf_sha256: e63b50e0ef5e3ea7f48d0a4ba075c659350e8bb7c1b286dcf300155212b8b794
   copied_to: [overleaf/figures/ch05/trio-eyedrop-dense7.pdf, finalized-outputs/figures-final/ch05/trio-eyedrop-dense7.pdf]
-  selected_on: 2026-11-26 (re-rendered from the recipe with the first column titled "Regular camera"; images byte-identical to the first selection)
+  selected_on: 2026-11-29 (replayed from the selected recipe with the first column titled "Conventional image"; all panel images pixel-identical to the 2026-11-26 selection). Earlier: 2026-11-26 (re-rendered from the recipe with the first column titled "Regular camera"; images byte-identical to the first selection)
 
 limitations:
   - "Algorithm commit inferred from file timestamps and the main-branch history, not recorded by the run; working-tree state at run time unknown."

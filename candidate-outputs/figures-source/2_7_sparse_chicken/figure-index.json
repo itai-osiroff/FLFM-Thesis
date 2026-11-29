@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "figureId": "2_7_sparse_chicken",
-  "latest": "20261125T154149604Z-b8c8516a-c29",
-  "selected": "20261125T154149604Z-b8c8516a-c29",
+  "latest": "20261129T091201160Z-d906aedb-a2d",
+  "selected": "20261129T091201160Z-d906aedb-a2d",
   "generations": [
     {
       "id": "20261108T090550156Z-4a7019bc-db0",
@@ -33,6 +33,19 @@
     {
       "id": "20261125T154149604Z-b8c8516a-c29",
       "createdUtc": "20261125T154149604Z",
+      "operation": "replay",
+      "parentGenerationId": "",
+      "status": "complete",
+      "comparisonApproved": true,
+      "published": true,
+      "error": {
+        "identifier": "",
+        "message": ""
+      }
+    },
+    {
+      "id": "20261129T091201160Z-d906aedb-a2d",
+      "createdUtc": "20261129T091201160Z",
       "operation": "replay",
       "parentGenerationId": "",
       "status": "complete",

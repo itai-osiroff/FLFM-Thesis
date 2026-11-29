@@ -25,12 +25,12 @@ reconstruction:
 figure:
   pipeline: scripts/figure-preparation (trio figure, recipe schema 6)
   figure_folder: candidate-outputs/figures-source/13_7_dense_chicken
-  selected_generation: 20261125T154422835Z-3254af9f-3c9
+  selected_generation: 20261129T091212891Z-bef47fe3-c16
   selected_recipe: candidate-outputs/figures-source/13_7_dense_chicken/selected/metadata/trio-recipe.json
-  display: "Columns: regular camera, global-stage average G, final rectified image; zoom insets per column. Display windows, upsampling and zoom regions are in the selected recipe (presentation section)."
-  pdf_sha256: c2dc0c0bebb17510b5246461b23668cc5685a26edd9607e9b7f85387b0c5015c
+  display: "Columns: conventional image, global-stage average G, final rectified image; zoom insets per column. Display windows, upsampling and zoom regions are in the selected recipe (presentation section)."
+  pdf_sha256: 1ccf771c9b411335df8c80a1affe21771693f998b9cf71787f9f8c0d9c2f7f4a
   copied_to: [overleaf/figures/ch05/trio-chicken-dense.pdf, finalized-outputs/figures-final/ch05/trio-chicken-dense.pdf]
-  selected_on: 2026-11-26 (re-rendered from the recipe with the first column titled "Regular camera"; images byte-identical to the first selection)
+  selected_on: 2026-11-29 (replayed from the selected recipe with the first column titled "Conventional image"; all panel images pixel-identical to the 2026-11-26 selection). Earlier: 2026-11-26 (re-rendered from the recipe with the first column titled "Regular camera"; images byte-identical to the first selection)
 
 limitations:
   - "Algorithm commit inferred from file timestamps and the main-branch history, not recorded by the run; working-tree state at run time unknown."

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "figureId": "17_6_dense6_eyedrop",
-  "latest": "20261125T154107651Z-6544a46c-a61",
-  "selected": "20261125T154107651Z-6544a46c-a61",
+  "latest": "20261129T091136113Z-9017a1c9-a62",
+  "selected": "20261129T091136113Z-9017a1c9-a62",
   "generations": [
     {
       "id": "20261101T061430992Z-0ac8d146-949",
@@ -46,6 +46,19 @@
     {
       "id": "20261125T154107651Z-6544a46c-a61",
       "createdUtc": "20261125T154107651Z",
+      "operation": "replay",
+      "parentGenerationId": "",
+      "status": "complete",
+      "comparisonApproved": true,
+      "published": true,
+      "error": {
+        "identifier": "",
+        "message": ""
+      }
+    },
+    {
+      "id": "20261129T091136113Z-9017a1c9-a62",
+      "createdUtc": "20261129T091136113Z",
       "operation": "replay",
       "parentGenerationId": "",
       "status": "complete",

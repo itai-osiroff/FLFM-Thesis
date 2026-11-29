@@ -9,17 +9,19 @@ This chapter shows what our reconstruction does to aberrated scenes. For four sc
 % Drafted 2026-11-25 from the former Chapter 4 (04_our_setup.tex, removed 2026-11-25; Optical configuration) and research-context/physical-system-composition.md. Body facts only; the laser model, coupling, filters and Validation Camera are for the appendix.
 We imaged every sample with the instrument described in \cref{sec:design-parameters}, using two cameras behind the same objective. A flip mirror before the lenslet array selects the path. Through the array, the light forms the views on one camera, creating the light-field capture; through a single lens instead, it forms a conventional image of the same field on the other (\cref{sec:conventional-reminders}). Emission filters before the mirror pass only fluorescence on both paths. We compare each reconstruction with the conventional image of the same scene, registered to it, which shows what a conventional microscope records.
 
-The samples are excited at 488~nm through the same objective shared with the imaging path. They all contain 2.0~$\mu$m yellow-green fluorescent beads (Thermo Fisher FluoSpheres), excited near their 505~nm maximum and emitting at 515~nm \cite{thermofisher2026fluospheresYellowGreen}, the wavelength used in the design of Chapter~\ref{ch:light-field-microscope}. In every sample, the beads lie on a slide under an aberrating layer, gel or tissue, which sits between them and the objective, so both the excitation and the fluorescence travel through it.
+The samples are excited at 488~nm through the shared objective. They all contain 2.0~$\mu$m yellow-green fluorescent beads (Thermo Fisher FluoSpheres), which emit around 515~nm \cite{thermofisher2026fluospheresYellowGreen}. In every sample, the beads lie on a slide under an aberrating layer, gel or tissue, which sits between them and the objective, so both the excitation and the fluorescence travel through it.
 
 \section{Beads under eyedrop gel}
 \label{sec:results-eyedrop}
 
 % Drafted 2026-11-26 (planning/05-results-plan.md). Observations only; interpretation belongs to Chapter 6.
-We built the first sample to make the aberration change as much as possible within one capture. A single large drop of Systane gel eyedrops covers a layer of beads dried on a microscope slide (\cref{sec:app-samples}). The drop is dome-shaped, so light from beads at different positions crosses different parts of the drop, with surfaces of different tilt and thickness, as for the two emitters of \cref{fig:aberration-segments}. The resulting aberration changes fastest near the edge of the drop. We therefore imaged fields close to the edge, aiming to capture beads both under the gel and beyond it. Over a field of about 0.5~mm this is not quite possible, but the aberration still varies strongly from one side of the field to the other. We show two such fields.
+We built the first sample to make the aberration change as much as possible within one capture. A single large drop of Systane gel eyedrops covers a layer of beads dried on a microscope slide (\cref{sec:app-samples}). The drop is dome-shaped, so light from beads at different positions crosses different parts of the drop, with surfaces of different tilt and thickness, as for the two emitters of \cref{fig:aberration-segments}. We show two fields near the edge of the drop.
 
-The conventional image of the first field (\cref{fig:trio-eyedrop-dense6}, left) shows what a conventional microscope records here. Most beads appear as arcs or streaks rather than spots. Near the top of the field, each bead is spread into a faint dome-shaped arc, while near the bottom the arcs shrink into short bright streaks. The transition between the two roughly follows a curve across the image, which we attribute to the edge of the drop. The blur thus changes shape from one region to the next, and no single blur describes the whole image.
+In the conventional image of the first field (\cref{fig:trio-eyedrop-dense6}, left), most beads appear as coma-like structures rather than spots. Near the top of the field, each bead is spread into a faint, wide arc, while near the bottom the arcs shrink into short bright streaks. The transition between the two roughly follows a curve across the image, which we attribute to the edge of the drop. The blur thus changes shape across the field.
 
-Part of this blur does not reach the light-field capture. Each view collects light through one lenslet, a small part of the pupil, so its depth of field is $N^2$ times that of the conventional image (Eq.~\eqref{eq:dof-lf}), and across one lenslet the aberrated wavefront is close to a tilt (\cref{sec:aberrations-as-shifts}). A bead therefore appears in each view mostly as a shifted copy rather than an arc. Global alignment, which generalizes refocusing, brings these copies together: in the global-stage average $G$ (middle), most arcs and streaks collapse into compact spots, in the upper and lower parts of the field alike. What remains are places where one shift per view could not bring all the copies of a bead together. The orange inset is one of them: $G$ shows a single elongated patch where the conventional image shows two overlapping blurs, visible only on the lower display window of its second inset. After local refinement, the same patch appears in the final rectified image $I_{\mathrm{rect}}$ (right) as three distinct spots. In the cyan inset, where $G$ already shows four separate spots, local refinement only makes them slightly more compact.
+The light-field capture is much less aberrated to begin with. Each view sees the scene through one lenslet, a much smaller part of the pupil, and across such a small part the aberrated wavefront is close to a tilt (\cref{sec:aberrations-as-shifts}). A bead therefore appears in each view as a smaller arc, shifted by a different amount in each view. Global alignment, which generalizes refocusing, brings these arcs together: in the global-stage average $G$ (middle), most of the coma-like structures collapse into compact spots, in the upper and lower parts of the field alike.
+
+What remains are places where one shift per view could not bring all the arcs of a bead together. The orange inset is one of them: $G$ shows a single elongated patch where the conventional image shows two overlapping blurs. After local refinement, the same patch appears in the final rectified image $I_{\mathrm{rect}}$ (right) as three distinct spots. In the cyan inset, where $G$ already shows four separate spots, local refinement only makes them slightly more compact.
 
 \begin{figure}[t]
     \centering
@@ -28,7 +30,7 @@ Part of this blur does not reach the light-field capture. Each view collects lig
     \label{fig:trio-eyedrop-dense6}
 \end{figure}
 
-In the second field (\cref{fig:trio-eyedrop-dense7}), the arcs are larger and the conventional image loses more. Toward the bottom of the image, the arcs of neighboring beads merge into bright streaks in which single beads cannot be told apart (cyan inset), and here too the change in blur follows a curved band across the field. In $G$, the same region already becomes a group of separate spots around one bright bead. Local refinement then tightens the bright bead and its neighbors. In the orange inset, four faint beads that form overlapping arcs in the conventional image appear as small spots in $G$ and as slightly tighter ones in $I_{\mathrm{rect}}$.
+In the second field (\cref{fig:trio-eyedrop-dense7}), the coma-like structures are larger and overlap. Toward the bottom of the image, the arcs of neighboring beads form bright streaks in which single beads cannot be told apart (cyan inset). In $G$, the same region already becomes a group of separate spots around one bright bead. Local refinement then tightens the bright bead and its neighbors. In the orange inset, four faint beads that form overlapping arcs in the conventional image appear as small spots in $G$ and as slightly tighter ones in $I_{\mathrm{rect}}$.
 
 \begin{figure}[t]
     \centering
@@ -37,7 +39,7 @@ In the second field (\cref{fig:trio-eyedrop-dense7}), the arcs are larger and th
     \label{fig:trio-eyedrop-dense7}
 \end{figure}
 
-In both fields, the arcs and streaks give way to spots in the same order. The capture itself contributes first, since each view records the aberration mainly as a shift. Global alignment then removes the part of these shifts that is shared across the field, much as refocusing removes defocus, which is enough where the aberration changes slowly. Local refinement acts where one shift per view is not enough: spots that are elongated or merged in $G$ become compact or separate in $I_{\mathrm{rect}}$, while isolated spots change little. Since $G$ and $I_{\mathrm{rect}}$ average the same views of the same run, these differences come from the local stage alone.
+In both fields, local refinement acts where one shift per view is not enough: spots that are elongated or merged in $G$ become compact or separate in $I_{\mathrm{rect}}$, while isolated spots change little. Since $G$ and $I_{\mathrm{rect}}$ average the same views of the same run, these differences come from the local stage alone.
 
 In the gel, the aberration follows the smooth shape of the drop and changes gradually across the field. In tissue, as we show next, it changes from one bead to the next.
 
@@ -45,7 +47,7 @@ In the gel, the aberration follows the smooth shape of the drop and changes grad
 \label{sec:results-tissue}
 
 % Drafted 2026-11-26 (planning/05-results-plan.md, prose rules from author review). Observations only.
-The second sample replaces the gel with biological tissue. A thin slice of chicken breast, about 100 to 200~$\mu$m thick, lies directly on a bead slide (\cref{sec:app-samples}). The tissue is heterogeneous throughout its thickness, so light from neighboring beads crosses different structures on its way to the objective, and the aberration changes from one bead to the next rather than gradually across the field. We show two fields.
+The second sample replaces the gel with biological tissue. A thin slice of chicken breast, about 100 to 200~$\mu$m thick, lies directly on a bead slide (\cref{sec:app-samples}). The tissue is heterogeneous throughout its thickness, so light from neighboring beads crosses different structures on its way to the objective, as for the two emitters of \cref{fig:aberration-segments}, and the aberration changes from one bead to the next. We show two fields.
 
 In the first field (\cref{fig:trio-chicken-sparse}), the conventional image shows each bead as a soft, wide blur with no clear center. In the cyan inset, two neighboring beads merge into a single elongated patch. Global alignment brings out a bright core in most beads, so that in $G$ each bead appears as a compact center surrounded by a wide, faint halo. Local refinement then sharpens the cores further. In the orange inset, the bead that $G$ shows as a diffuse patch gains a compact center in $I_{\mathrm{rect}}$, and in the cyan inset the elongated patch becomes two distinct cores, one above the other.
 
@@ -64,8 +66,6 @@ The second field (\cref{fig:trio-chicken-dense}) shows the same progression with
     \caption[Beads in chicken-breast tissue, second field.]{Beads in chicken-breast tissue, second field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}.}
     \label{fig:trio-chicken-dense}
 \end{figure}
-
-In both tissue fields, global alignment recovers bead centers that the conventional image blurs out, but the clearest changes come from the local stage, which shifts each region of a view by its own amount. In the second field in particular, the compact cores appear only after local refinement.
 
 \section*{Summary}
 

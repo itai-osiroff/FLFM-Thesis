@@ -1,8 +1,8 @@
 # Chapter 6 plan: Discussion and Conclusions
 
-> **Status:** active — section plan revised by the author (2026-11-29); 6.3 optional, for the supervisor to decide
+> **Status:** active — structure approved by the supervisor (2026-11-29); 6.3 and 6.5 struck by the author the same day
 >
-> **Reviewed:** 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
+> **Reviewed:** 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
 >
 > **Target:** [06_discussion_and_conclusions.tex](../overleaf/main/06_discussion_and_conclusions.tex) (still the template placeholder)
 >
@@ -25,21 +25,19 @@ Yardstick: about 450 words a page, so the 4-page budget is about 1,800 words.
 | Section | Content | Sources it draws on | Cap (words) |
 | --- | --- | --- | --- |
 | Opening | What the four scenes show about correcting aberrations from the views of one FLFM capture; one sentence on the order of the chapter. | — | 70 |
-| 6.1 Why both stages are needed | The central claim: in both sample types, each stage brings a visible improvement, so the method needs both. **Global stage:** under the gel it turns arcs and streaks into spots across the whole field; in tissue it brings out a bead core where the regular camera shows a blur without a center, and separates the dense cluster. **Local stage:** under the gel it separates what $G$ leaves merged (dense6, orange: one elongated patch becomes three spots) and tightens neighbors (dense7); in tissue it turns diffuse beads into compact cores (dense, orange and cyan) and splits an elongated patch into two cores (sparse, cyan). The global stage is also a precondition for the local one: the local search is bounded, so the large common shift of each view must be removed first (Ch. 4). The balance between the stages follows how much the aberration varies across the field: gradually under the gel, from bead to bead in tissue, as the piecewise-linear account of Ch. 4 predicts (fig:aberration-segments). Close with the resolution: the result is at $\Delta x_{LF}=N\Delta x_o$; the method removes aberration blur much larger than that. | Ch. 5 sections 5.2–5.3 and summary; Ch. 4 aberrations as shifts and the assumptions sentence; Ch. 3 eq. lateral-lf | 450 |
-| 6.2 Advantages of single-capture correction | Lead with what the method does better, against the five requirements of Ch. 2. No PSF to model, measure or estimate (vs. 2.1). No wavefront sensor, guide star or corrector (vs. 2.2). A correction that varies across the field, from one capture: the local stage does in post-processing what tiled AO corrections do with repeated hardware correction (vs. 2.2, isoplanatic patch). One exposure of incoherent fluorescence, with no added captures, patterns or coherent light (vs. 2.3). Against the nearest light-field work (Wu 2021: scanning, 3D, iterative), no scanning. The correction is applied after capture, so the same data can be reprocessed. **Last paragraph only:** what is given up, lateral resolution by a factor of $N$ and a correction made of shifts, for 2D scenes. | Ch. 2 sources only (no new citations unless Ch. 2 adds them) | 450 |
-| 6.3 Scope (optional) | One short paragraph, kept only if the supervisor wants it: the conditions the results rest on, as scope rather than failures (a flat scene; aberrations to first order as shifts; scattering not inverted; bead samples). It leads into 6.4, where each condition becomes an extension. If it is dropped, the last paragraph of 6.2 carries the trade-offs alone. | Ch. 4 assumptions sentence | 150 |
-| 6.4 Future work | Extensions, not repairs. **Experimental:** compare reconstructions with different numbers of views from the same capture (centered subsets of the extracted $7\times7$ grid, e.g. $3\times3$ and $5\times5$ against $7\times7$; the pupil spans about $N=7$ lenslets, so larger grids are not available from our captures), trading lateral resolution against angular sampling and correction; biological samples beyond beads, and fast dynamic scenes that single-capture acquisition suits; scenes with depth, combining the correction with FLFM refocusing. **Theoretical:** a per-view model beyond pure shifts for strong aberrations (blur shape as well as position); relating the local shift field to the wavefront error it samples; a design rule for choosing $N$ for a given aberration strength. | Ch. 3 (N trade-offs); Ch. 4; App. C view grid | 400 |
-| 6.5 Conclusions | What the thesis established, one claim per sentence, each traceable to a chapter: the FLFM design account in factors of $N$ (Ch. 3); aberrations as view shifts and their two-stage removal (Ch. 4); recovery of bead scenes under gel and in tissue from a single capture, with both stages contributing in both samples and the local stage adding most where the aberration varies fastest (Ch. 5). | Claim tracker rows marked supported | 260 |
+| 6.1 Why both stages are needed | The central claim, in the supervisor's framing (2026-11-29): the two stages correct aberrations that arise in different places. **Global stage:** one shift per view corrects what every point of the field shares, aberrations far from the source (in the optics, or a layer far from the emitters) and defocus, so it generalizes refocusing. **Local stage:** light from each point inside tissue meets different cells, so the aberration differs from point to point; the local stage corrects what happens within the sample. Tie this to the four scenes without contradicting Chapter 5: under the gel, one smooth surface above the beads varies gradually across the field, so most of it is shared and the global stage does most of the work, with local gains where it varies faster (dense6 orange; slight in dense7); in tissue the aberration varies from bead to bead and the local stage brings the clearest changes (both fields). The global stage is also a precondition for the local one: the local search is bounded, so the large common shift of each view must go first (Ch. 4). This closes the loop with the piecewise-linear account of Ch. 4 (fig:aberration-segments). "Demonstrated" for these four scenes, never "proved". Close with the resolution: the result is at $\Delta x_{LF}=N\Delta x_o$; the method removes aberration blur much larger than that. | Ch. 5 sections and summary; Ch. 4 aberrations as shifts and the assumptions sentence; Ch. 3 eq. lateral-lf | 550 (450 + 100 from 6.3 and 6.5, 2026-11-29) |
+| 6.2 Advantages of single-capture correction | Lead with what the method does better, against the requirements of Ch. 2. No PSF to model, measure or estimate (vs. 2.1). No wavefront sensor, guide star or corrector (vs. 2.2). A correction that varies across the field, from one capture: the local stage does in post-processing what tiled AO corrections do with repeated hardware correction (vs. 2.2, isoplanatic patch). One exposure of incoherent fluorescence, with no scanning. Against the nearest light-field work (Wu 2021: scanning, 3D, iterative; wording after reading it), no scanning. The correction is applied after capture, so the same data can be reprocessed. **Last paragraph only:** what is given up, lateral resolution by a factor of $N$ and a correction made of shifts, for 2D scenes. With 6.5 gone, 6.1 and 6.2 carry the thesis's conclusions in the flow of the discussion. | Ch. 2 sources only (no new citations unless Ch. 2 adds them) | 560 (450 + 110, 2026-11-29) |
+| ~~6.3 Scope~~ | Struck (author, 2026-11-29). The trade-offs close 6.2; the scope conditions reappear only as extensions in 6.4. | — | 0 (was 150) |
+| 6.4 Future work | Extensions, not repairs, in this order. **3D scenes first** (supervisor, 2026-11-29): light fields are mostly used to image 3D scenes, and nothing shown here is 3D; examiners will ask. Correcting sources that are not all at one depth is the most immediate extension and the main advantage of light-field imaging that this thesis has not yet used. **Structured illumination:** illuminating with a pattern (e.g. sinusoids) means not everything is lit at once, so view-to-view matching becomes easier beyond sparse beads; it also gives depth sectioning, since the measured PSF becomes the illumination PSF times the detection PSF (falling as $1/z^4$ rather than $1/z^2$), rejecting other depths like a confocal microscope but with a few patterns (about 9–25) instead of point scanning. **Then:** reconstructions with different numbers of views from the same capture (centered $3\times3$ and $5\times5$ subsets of the $7\times7$ grid), trading lateral resolution against angular sampling and correction; biological samples beyond beads and fast dynamic scenes; a per-view model beyond pure shifts for strong aberrations; a design rule for choosing $N$ for a given aberration strength. | Ch. 3 (N trade-offs); Ch. 4; App. C view grid; supervisor meeting 2026-11-29 (structured illumination; cite Ch. 2 or Ch. 1 sources only if added there) | 600 (400 + 200, 2026-11-29) |
+| ~~6.5 Conclusions~~ | Struck (author, 2026-11-29): a separate summary would repeat 6.1 and 6.2 in shorter form. The chapter title stays "Discussion and Conclusions"; the conclusions are stated within the discussion. | — | 0 (was 260) |
 | **Total** | | | **about 1,780** |
 
-If 6.3 is dropped, about 150 words leave the chapter (about 3.6 pages); the
-author then decides whether to use them in 6.1, 6.2 or 6.4, or leave them to
-the slack. No page target changes without a departure row.
+**Budget (2026-11-29).** The 410 words of 6.3 and 6.5 stay in the chapter
+(author approved): 100 to 6.1, 110 to 6.2, 200 to 6.4. The chapter total is
+unchanged at about 1,780 words (about 4 pages); no page target changes.
 
-Headings: the template's two sections (Discussion, Conclusions) become the
-sections above; 6.1–6.4 are the discussion and 6.5 the conclusions. If the
-supervisor prefers two sections, 6.1–6.4 become subsections of Discussion with
-no change of content.
+Headings: the template's two sections (Discussion, Conclusions) are replaced by
+the opening and sections 6.1, 6.2 and 6.4 (renumbered 6.1–6.3 in the .tex).
 
 ## Evidence check for 6.1 (2026-11-29)
 
@@ -65,7 +63,7 @@ these four scenes" (claim tracker).
 
 ## Rules for drafting
 
-- Every claim in 6.1 and 6.5 must match a claim-tracker row marked supported.
+- Every claim in 6.1 and 6.2 must match a claim-tracker row marked supported.
   Both stages' improvements are "supported visually for these four scenes";
   write them as such, not as a general result.
 - No separability claim (the tracker marks it not safe until line profiles exist).
@@ -73,7 +71,7 @@ these four scenes" (claim tracker).
   (`research-context/method-notes/rectification-pipeline/end-to-end-pipeline-explanation.md`,
   line 1246). "Single capture" is the supported statement.
 - No failure examples (author, 2026-11-26). Trade-offs appear once, at the end
-  of 6.2 (and in 6.3 if kept), tied to the model, not to cases shown or withheld.
+  of 6.2, tied to the model, not to cases shown or withheld.
 - Future work is written as extensions of the method, not as fixes for it.
 - No parameter sweeps or sweep scores (author, 2026-11-26).
 - Apply the [writing standard](writing-standard.md) and the
@@ -90,11 +88,20 @@ these four scenes" (claim tracker).
    accepted, they go in Chapter 5 and 6.1 can cite them. Quantitative
    evaluation is not listed as future work (author, 2026-11-29).
 4. **Sections.** Accepted by the author; the supervisor confirms.
-5. **Order of writing** (author, 2026-11-26). 6.1 and 6.5 first, then 6.2
-   once Chapter 2 is complete, then 6.4 (and 6.3 if kept).
+5. **Order of writing** (author, 2026-11-26). 6.1 first, then 6.2
+   once Chapter 2 is complete, then 6.4 (6.5 struck 2026-11-29).
 6. **Reframing** (author, 2026-11-29). 6.1 argues that both stages are needed
    in both samples; 6.2 is retitled and leads with advantages, with trade-offs
    at its end; the assumptions section shrinks to one optional paragraph, for
    the supervisor to keep or drop; future work is framed as experimental and
    theoretical extensions, including a comparison of different numbers of
    views, and without quantitative evaluation.
+7. **After the supervisor meeting** (2026-11-29). Structure approved by the
+   supervisor. 6.1 takes her framing: the global stage corrects aberrations far
+   from the source (optics; defocus), the local stage what happens inside the
+   sample, where each point meets different cells. Future work leads with 3D
+   scenes, then structured illumination (matching and depth sectioning). The
+   author struck 6.3 (Scope) and 6.5 (Conclusions); their 410 words go to 6.1
+   (+100), 6.2 (+110) and 6.4 (+200), chapter total unchanged. The chapter title
+   stays: the discussion states the conclusions, and a separate summary would
+   only repeat them.

@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-11-25
+> **Reviewed:** 2026-11-29
 
 Earlier entries retain the chapter numbers and source paths valid when written.
 Use the [authoritative migration map](revised-thesis-structure.md) for current
@@ -201,3 +201,4 @@ entries are not current structure or budget instructions.
 | 2026-11-29 | Shift visuals (open question) | Raised for the supervisor: whether to show the estimated shifts (global-shift map per view on the 7x7 grid, possibly with the raw frame; full-view pixelwise fields gel vs tissue; other). Only Fig. 4.2 shows shifts today. Recorded in `open-questions.md` and on the outline page (Q6). | Check that the Chapter 5 runs saved their global shifts before proposing figures from them. |
 | 2026-11-29 | Chapter 2, Section 2.3 | Author: 2.3 (multi-acquisition methods) stays; removed from the supervisor questions on the outline page; Chapter 2 plan and CLAUDE.md updated (CLAUDE.md also corrected to the 270-word 2.1 cap). | None. |
 | 2026-11-29 | Chapter 3 sampling framing (open question closed) | Author: presenting sampling as what sets the field of view is acceptable; it is an explanation chosen for clarity, not a claim about the order in which the design was decided. Recorded in `open-questions.md`; removed from the supervisor agenda on the outline page (content group dropped; six questions remain). | None. |
+| 2026-11-29 | Draft-note boxes (Chapters 3, 4, 5; Appendices B, C) | Author approved: the four stale status/decision boxes cut (Chapter 3 open items, Chapter 5 preface planning, Appendix B prose-pass record, Appendix C creation record; their content is in this log, the plans and `research-context/`); the Chapter 4 box trimmed to one line, waiting on the supervisor's verdict on the aberrations-as-shifts section and figure. `03-light-field-model-plan.md` pointers to the chapter draft notes updated. | Remove the Chapter 4 line once the verdict is in. |

@@ -24,7 +24,7 @@ Part of this blur does not reach the light-field capture. Each view collects lig
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.9\linewidth]{figures/ch05/trio-eyedrop-dense6.pdf}
-    \caption[Beads under eyedrop gel, first field.]{Beads under eyedrop gel, first field (dense6). Left to right: the conventional image, downsampled and registered to the reconstruction; the global-stage average $G$; and the final rectified image $I_{\mathrm{rect}}$, both from one reconstruction run. The insets below each column enlarge the orange and cyan regions. $G$ and $I_{\mathrm{rect}}$ share one linear display window (200.6 to 8853 counts), and the conventional image has its own (0 to 3550 counts). The lower orange inset of the conventional image is rescaled to 101.4 to 478.8 counts to show the faint beads and is not comparable in brightness.}
+    \caption[Beads under eyedrop gel, first field.]{Beads under eyedrop gel, first field. Left to right: the conventional image, downsampled and registered to the reconstruction; the global-stage average $G$; and the final rectified image $I_{\mathrm{rect}}$, both from one reconstruction run. The insets below each column enlarge the orange and cyan regions. $G$ and $I_{\mathrm{rect}}$ share one display window, so their brightness can be compared; the conventional image is scaled separately. The lower orange inset of the conventional image uses a narrower window to show the faint beads. The display windows of all four figures are listed in \cref{tab:display-windows}.}
     \label{fig:trio-eyedrop-dense6}
 \end{figure}
 
@@ -33,7 +33,7 @@ In the second field (\cref{fig:trio-eyedrop-dense7}), the arcs are larger and th
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.9\linewidth]{figures/ch05/trio-eyedrop-dense7.pdf}
-    \caption[Beads under eyedrop gel, second field.]{Beads under eyedrop gel, second field (dense7). Columns and insets as in \cref{fig:trio-eyedrop-dense6}. $G$ and $I_{\mathrm{rect}}$ share one linear display range, from the minimum to the maximum of the two images (152 to 13407 counts), and the conventional image is scaled linearly from its own minimum to its maximum.}
+    \caption[Beads under eyedrop gel, second field.]{Beads under eyedrop gel, second field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}.}
     \label{fig:trio-eyedrop-dense7}
 \end{figure}
 
@@ -45,27 +45,27 @@ In the gel, the aberration follows the smooth shape of the drop and changes grad
 \label{sec:results-tissue}
 
 % Drafted 2026-11-26 (planning/05-results-plan.md, prose rules from author review). Observations only.
-The second sample replaces the gel with biological tissue. A thin slice of chicken breast, about 100 to 200~$\mu$m thick, lies directly on a bead slide (\cref{sec:app-samples}). The tissue is heterogeneous throughout its thickness, so light from neighboring beads crosses different structures on its way to the objective, and the aberration changes from one bead to the next rather than gradually across the field. We show a sparse field and a dense one.
+The second sample replaces the gel with biological tissue. A thin slice of chicken breast, about 100 to 200~$\mu$m thick, lies directly on a bead slide (\cref{sec:app-samples}). The tissue is heterogeneous throughout its thickness, so light from neighboring beads crosses different structures on its way to the objective, and the aberration changes from one bead to the next rather than gradually across the field. We show two fields.
 
-In the sparse field (\cref{fig:trio-chicken-sparse}), the conventional image shows each bead as a soft, wide blur with no clear center. In the cyan inset, two neighboring beads merge into a single elongated patch. Global alignment brings out a bright core in most beads, so that in $G$ each bead appears as a compact center surrounded by a wide, faint halo. Local refinement then sharpens the cores further. In the orange inset, the bead that $G$ shows as a diffuse patch gains a compact center in $I_{\mathrm{rect}}$, and in the cyan inset the elongated patch becomes two distinct cores, one above the other.
+In the first field (\cref{fig:trio-chicken-sparse}), the conventional image shows each bead as a soft, wide blur with no clear center. In the cyan inset, two neighboring beads merge into a single elongated patch. Global alignment brings out a bright core in most beads, so that in $G$ each bead appears as a compact center surrounded by a wide, faint halo. Local refinement then sharpens the cores further. In the orange inset, the bead that $G$ shows as a diffuse patch gains a compact center in $I_{\mathrm{rect}}$, and in the cyan inset the elongated patch becomes two distinct cores, one above the other.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.9\linewidth]{figures/ch05/trio-chicken-sparse.pdf}
-    \caption[Beads in chicken-breast tissue, sparse field.]{Beads in chicken-breast tissue, sparse field. Columns and insets as in \cref{fig:trio-eyedrop-dense6}. $G$ and $I_{\mathrm{rect}}$ share one linear display window (483.6 to 7808 counts) with a display gamma of 1.1, and the conventional image has its own window (0 to 4161 counts).}
+    \caption[Beads in chicken-breast tissue, first field.]{Beads in chicken-breast tissue, first field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}.}
     \label{fig:trio-chicken-sparse}
 \end{figure}
 
-The dense field (\cref{fig:trio-chicken-dense}) shows the same progression with a different balance between the two stages. In the conventional image, the beads are again wide blurs, and a cluster near the bottom of the field forms one bright, irregular patch. In $G$, that cluster already separates into individual beads, but the isolated beads above it remain diffuse, with only a faint center. Here most of the gain comes from local refinement. In $I_{\mathrm{rect}}$, the bead in the orange inset collapses into a bright, compact core, and the bead in the cyan inset gains a clear center as well.
+The second field (\cref{fig:trio-chicken-dense}) shows the same progression with a different balance between the two stages. In the conventional image, the beads are again wide blurs, and a cluster near the bottom of the field forms one bright, irregular patch. In $G$, that cluster already separates into individual beads, but the isolated beads above it remain diffuse, with only a faint center. Here most of the gain comes from local refinement. In $I_{\mathrm{rect}}$, the bead in the orange inset collapses into a bright, compact core, and the bead in the cyan inset gains a clear center as well.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.9\linewidth]{figures/ch05/trio-chicken-dense.pdf}
-    \caption[Beads in chicken-breast tissue, dense field.]{Beads in chicken-breast tissue, dense field. Columns and insets as in \cref{fig:trio-eyedrop-dense6}. $G$ and $I_{\mathrm{rect}}$ share one linear display window (961.7 to 16740 counts), and the conventional image has its own (213.4 to 3911 counts).}
+    \caption[Beads in chicken-breast tissue, second field.]{Beads in chicken-breast tissue, second field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}.}
     \label{fig:trio-chicken-dense}
 \end{figure}
 
-In both tissue fields, global alignment recovers bead centers that the conventional image blurs out, but the clearest changes come from the local stage, which shifts each region of a view by its own amount. In the dense field in particular, the compact cores appear only after local refinement.
+In both tissue fields, global alignment recovers bead centers that the conventional image blurs out, but the clearest changes come from the local stage, which shifts each region of a view by its own amount. In the second field in particular, the compact cores appear only after local refinement.
 
 \section*{Summary}
 

@@ -4,7 +4,7 @@
 \begingroup
 \raggedbottom
 
-\draftnote{\textbf{Waiting on:} the supervisor's verdict on \cref{sec:aberrations-as-shifts} and \cref{fig:aberration-segments}.}
+\draftnote{\textbf{Waiting on:} the author's review of \cref{fig:aberration-segments}, redrawn after the supervisor's comments of 2026-11-29 (she kept \cref{sec:aberrations-as-shifts}).}
 
 % Opening rewritten 2026-11-25 (author: ease the reader in). View extraction and the K-N note moved to the start of the global-and-local section the same day; the assumptions sentence sits after the two stages.
 Chapter~\ref{ch:light-field-microscope} showed that one FLFM capture holds many small images of the scene, one per lenslet, each seen through a different part of the pupil. When the light crosses an aberrating sample, these views no longer line up: the same structure appears at slightly different positions in each. This chapter explains where these displacements come from and how we undo them to recover a single two-dimensional image. In short, we align the views and average them, as in classical light-field rendering \cite{levoyHanrahan1996lightFieldRendering}.
@@ -27,7 +27,7 @@ The views also reveal aberrations that vary across the field. In a complex, hete
 \begin{figure}[tbp]
     \centering
     \resizebox{\textwidth}{!}{\input{figures/ch04/aberration-segments}}
-    \caption[Aberrations as a piecewise-linear fit of the wavefront.]{Aberrations as a piecewise-linear fit of the wavefront. An emitter in a heterogeneous sample sends out spherical wavefronts, which are distorted as they cross refractive-index variations (gray). Behind the objective the wavefront would be plane; instead it reaches the lenslets in the back pupil, one segment per view ($N=7$, gray lines), still distorted. There, the ideal (dashed), real (thin) and approximated (thick) wavefronts are superimposed: within each segment, the approximation is a tilted plane with the segment's mean slope, which shifts that view. (a)~Emitter~1. (b)~Emitter~2, elsewhere in the same sample, meets a different aberration and gets a different fit, so the shifts vary across the field. Schematic, not to scale; the distortions are illustrative and enlarged at the lenslets.}
+    \caption[Aberrations as a piecewise-linear fit of the wavefront.]{Aberrations as a piecewise-linear fit of the wavefront. An emitter in a heterogeneous sample sends out spherical wavefronts. They stay spherical until they cross refractive-index variations (gray), which distort them inside the sample; past the sample, the distortion is carried unchanged. Behind the objective the wavefront would be plane; instead it reaches the lenslets in the back pupil, one segment per view (gray lines; five segments are drawn for clarity), still distorted. There, the ideal (dashed), real (colored) and approximated (green) wavefronts are superimposed: within each segment, the approximation is a tilted plane with the segment's mean slope, which shifts that view. (a)~Emitter~1. (b)~Emitter~2, elsewhere in the same sample, meets a different aberration and gets a different fit, so the shifts vary across the field. Schematic, not to scale; the distortions are illustrative and enlarged at the lenslets.}
     \label{fig:aberration-segments}
 \end{figure}
 

@@ -17,6 +17,15 @@
 % The plot reads the profile CSV (distance, conventional, global, final;
 % each profile normalized to its own maximum).
 
+% Provisional line-profile text (2026-11-30). Every caption sentence and
+% paragraph that describes the line profiles is wrapped in \ProfileText{...}
+% and fenced by "% >>> PROFILE TEXT" / "% <<< PROFILE TEXT" comments in
+% main/05_results.tex. To find it: search for ProfileText. To hide all of it
+% at once (for example to read the chapter without it), change the definition
+% below to \DeclareRobustCommand{\ProfileText}[1]{}. To remove it for good,
+% delete the fenced blocks and this macro.
+\DeclareRobustCommand{\ProfileText}[1]{#1}
+
 \definecolor{profileSegment}{RGB}{255,214,0}
 \definecolor{profileConventional}{gray}{0.55}
 \definecolor{profileGlobal}{RGB}{117,112,179}

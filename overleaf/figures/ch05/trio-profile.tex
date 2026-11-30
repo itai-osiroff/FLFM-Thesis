@@ -1,0 +1,93 @@
+% Trio figure with a line profile underneath (Chapter 5).
+%
+% \TrioProfile{trio pdf}{pdf width pt}{image left pt}{image right pt}
+%             {inset segments}{profile csv}{x max}
+%
+% The trio PDF is placed at 0.9\linewidth, as the other trio figures. Its own
+% PDF coordinates (pt, origin at the lower-left corner of the MediaBox) are
+% reused for the overlay, so each segment is given in the PDF's points.
+% Inset segments: a list of xl/yb/xr/yt/x1/y1/x2/y2 records, one per column:
+% the inset frame (line centers) and that image's fitted segment, both
+% measured from the selected trio PDF and the profile recipe (see
+% research-context/result-provenance/fig_profile_*.yaml). Segments are
+% clipped to their inset.
+% Image left/right: the outer edges of the three main panels, so the plot
+% axis spans exactly the width of the images above it.
+%
+% The plot reads the profile CSV (distance, conventional, global, final;
+% each profile normalized to its own maximum).
+
+\definecolor{profileSegment}{RGB}{255,214,0}
+\definecolor{profileConventional}{gray}{0.55}
+\definecolor{profileGlobal}{RGB}{117,112,179}
+\definecolor{profileFinal}{gray}{0}
+
+\pgfplotsset{
+    trio profile axis/.style={
+        scale only axis,
+        height=3.6cm,
+        xmin=0,
+        ymin=0, ymax=1.05,
+        ytick={0,0.5,1},
+        yticklabels={0,0.5,1},
+        tick align=outside,
+        tick style={black, line width=0.4pt},
+        tick label style={font=\footnotesize},
+        label style={font=\footnotesize},
+        axis line style={line width=0.4pt},
+        xlabel={Distance along the segment (pixels)},
+        ylabel={Normalized intensity},
+        ylabel style={yshift=-0.4em},
+        xlabel style={yshift=0.3em},
+        ymajorgrids, grid style={black!12, line width=0.3pt},
+        axis x line*=bottom, axis y line*=left,
+        clip=false,
+        legend style={
+            at={(0.5,1.04)}, anchor=south,
+            draw=none, fill=none,
+            font=\footnotesize,
+            legend columns=3,
+            /tikz/every even column/.append style={column sep=0.8em},
+        },
+        legend cell align=left,
+    },
+}
+
+\newcommand{\TrioProfile}[7]{%
+    \begingroup
+    \pgfmathsetlengthmacro{\trioW}{0.9\linewidth}%
+    \pgfmathsetmacro{\trioUnit}{0.9\linewidth/#2}% cm-free scale: TeX pt per PDF pt
+    \begin{tikzpicture}[x=\trioUnit pt, y=\trioUnit pt]
+        \node[anchor=south west, inner sep=0pt] (trio) at (0,0)
+            {\includegraphics[width=\trioW]{#1}};
+        \foreach \xl/\yl/\xr/\yu/\xa/\ya/\xb/\yc in {#5} {
+            \begin{scope}
+                \clip (\xl,\yl) rectangle (\xr,\yu);
+                \draw[profileSegment, line width=0.7pt, line cap=round]
+                    (\xa,\ya) -- (\xb,\yc);
+            \end{scope}
+        }
+        \pgfmathsetlengthmacro{\axisW}{(#4-#3)*\trioUnit pt}%
+        \begin{axis}[
+            trio profile axis,
+            width=\axisW,
+            xmax=#7,
+            at={(#3,-0.95cm)}, anchor=north west,
+        ]
+            \addplot[profileConventional, line width=1pt, dashed, dash pattern=on 3.5pt off 2pt]
+                table[x=distance, y=conventional, col sep=comma] {#6};
+            \addlegendentry{Conventional image}
+            \addplot[profileGlobal, line width=1pt]
+                table[x=distance, y=global, col sep=comma] {#6};
+            \addlegendentry{After global alignment ($G$)}
+            \addplot[profileFinal, line width=1.2pt]
+                table[x=distance, y=final, col sep=comma] {#6};
+            \addlegendentry{After local refinement ($I_{\mathrm{rect}}$)}
+        \end{axis}
+        % Keep the figure centered on the trio: the axis labels may use the
+        % margin the trio PDF leaves around its images.
+        \pgfresetboundingbox
+        \path (trio.north west) rectangle ([yshift=-5.6cm]trio.south east);
+    \end{tikzpicture}%
+    \endgroup
+}

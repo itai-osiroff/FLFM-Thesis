@@ -1,6 +1,6 @@
 figure_id: fig_profile_eyedrop_dense6
-chapter: "5 (Results), candidate only: to show the supervisor on 2026-11-29; no thesis file references it"
-status: candidate (segment approved by the author 2026-11-26)
+chapter: "5 (Results): plotted under the trio figure fig:trio-eyedrop-dense6 (overleaf/main/05_results.tex), from 2026-11-30"
+status: "in the thesis (author selection 2026-11-30; departure recorded in planning/revised-thesis-structure.md)"
 parent_trio_figure: research-context/result-provenance/fig_trio_eyedrop_dense6.yaml
 
 scene:
@@ -33,3 +33,8 @@ limitations:
   - "The regular-camera and G segments are moved by measured local offsets and then fitted through the bead peaks of each image, so they cross the same beads; the regular-camera offset reflects the local aberration displacement and is estimated, not known. The three segments may differ slightly in direction."
   - "Distances are in reconstruction pixels; the object-space pixel size is not confirmed."
   - "Inherits the parent trio record's provenance gaps (inferred algo commit, OneDrive timestamps)."
+
+thesis_rendering:
+  data: "overleaf/figures/ch05/profile-eyedrop-dense6.csv (columns distance, conventional, global, final copied from profiles.csv of the selected generation, segment 1, the *_norm columns)"
+  plot: "overleaf/figures/ch05/trio-profile.tex (pgfplots, typeset in the thesis fonts; the MATLAB figure.pdf is not used)"
+  inset_segments: "each image's fitted segment drawn on its cyan inset of the selected trio PDF; inset frames measured from a 720 dpi raster of that PDF (pdftoppm), segment ends mapped through the trio crop and 4x nearest upsampling; accurate to about 0.2 pt of the PDF"

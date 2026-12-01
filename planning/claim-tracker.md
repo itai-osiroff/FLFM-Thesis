@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-11-30 (line-profile claim); 2026-11-26 (Results evidence: four selected trios); 2026-11-25 (chapter numbers updated to the six-chapter structure); 2026-11-23
+> **Reviewed:** 2026-12-01 (line-profile text approved); 2026-11-30 (line-profile claim); 2026-11-26 (Results evidence: four selected trios); 2026-11-25 (chapter numbers updated to the six-chapter structure); 2026-11-23
 
 Use this file to connect thesis claims to literature support, internal
 implementation evidence, and result provenance. Keep claims conservative until
@@ -33,7 +33,7 @@ Chapter 5; system and acquisition details are in Appendix D.
 | FLFM plus rectification recovers useful 2D fluorescent bead scenes under tested eyedrop and chicken-breast media. | Chapter 5 (Figs. 5.1–5.4), Chapter 6 | Result evidence | Four selected trio figures (regular camera, global-stage average, final rectified image from one run): eyedrop dense6 and dense7, chicken sparse and dense; provenance in `research-context/result-provenance/fig_trio_{eyedrop_dense6,eyedrop_dense7,chicken_sparse,chicken_dense}.yaml` (algo main commits inferred from run timestamps; working-tree state unknown). | Supported visually for these four scenes (2026-11-26). Evaluation is visual by author decision; the scenes were chosen by eye, which Chapter 5 states. |
 | Local refinement can improve selected scenes relative to the intermediate global-stage average from the same two-stage run. | Chapter 5, Chapter 6 | Result evidence | The four Chapter 5 trios compare $G$ and $I_{\mathrm{rect}}$ from the same run; insets show elongated or merged patches in $G$ becoming compact or separate in $I_{\mathrm{rect}}$ (eyedrop dense6 orange, chicken sparse cyan, chicken dense orange and cyan). | Supported visually for these four scenes (2026-11-26); worded as observations of the insets, with no metric. |
 | ThorCam and Validation Camera comparisons provide downstream evaluation context for completed rectification outputs. | — | Protocol and result evidence | Retired 2026-11-26: the regular-camera image is shown beside each reconstruction as the conventional-microscope comparison (visual only), and the Validation Camera is used nowhere in the body (Appendix D only). | Retired. |
-| Close-bead separability or compactness can improve in selected cases. | Chapter 5 (provisional profile text, `\ProfileText`) | Result evidence | Line profiles under the first gel and first tissue figures (`fig_profile_eyedrop_dense6.yaml`, `fig_profile_chicken_sparse.yaml`): dip between two beads, as a fraction of the maximum, gel 0.72 (conventional), 0.60 (G), 0.45 (I_rect); tissue no dip (one hump peaking between the beads), 0.74 (G), 0.58 (I_rect). | Safe for these two segments, chosen by inspection, as stated values; not a field-wide or statistical claim. Text marked provisional (2026-11-30). |
+| Close-bead separability or compactness can improve in selected cases. | Chapter 5 (line-profile paragraphs and captions) | Result evidence | Line profiles under the first gel and first tissue figures (`fig_profile_eyedrop_dense6.yaml`, `fig_profile_chicken_sparse.yaml`): dip between two beads, as a fraction of the maximum, gel 0.72 (conventional), 0.60 (G), 0.45 (I_rect); tissue no dip (one hump peaking between the beads), 0.74 (G), 0.58 (I_rect). | Safe for these two segments, chosen by inspection, as stated values; not a field-wide or statistical claim. Text approved by the supervisor (2026-12-01). |
 
 ## Claim Status Rules
 

@@ -23,21 +23,15 @@ The light-field capture is much less aberrated to begin with. Each view sees the
 
 What remains are places where one shift per view could not bring all the arcs of a bead together. The orange inset is one of them: $G$ shows a single elongated patch where the conventional image shows two overlapping blurs. After local refinement, the same patch appears in the final rectified image $I_{\mathrm{rect}}$ (right) as three distinct spots. In the cyan inset, where $G$ already shows four separate spots, local refinement only makes them slightly more compact.
 
-% >>> PROFILE TEXT (provisional, 2026-11-30; may be edited or removed; see figures/ch05/trio-profile.tex)
-\ProfileText{The line profile under \cref{fig:trio-eyedrop-dense6} follows a segment through two neighboring beads of the cyan inset. In the conventional image, the two beads form one wide hump: between them, the intensity falls only to about 0.72 of the maximum, hardly below the fainter bead itself. In $G$, the dip between the beads reaches about 0.60, and in $I_{\mathrm{rect}}$ about 0.45. Thus, even where $G$ already separates the beads, local refinement deepens the gap between them.}
-% <<< PROFILE TEXT
+The line profile under \cref{fig:trio-eyedrop-dense6} follows a segment through two neighboring beads of the cyan inset. In the conventional image, the two beads form one wide hump: between them, the intensity falls only to about 0.72 of the maximum, hardly below the fainter bead itself. In $G$, the dip between the beads reaches about 0.60, and in $I_{\mathrm{rect}}$ about 0.45. Thus, even where $G$ already separates the beads, local refinement deepens the gap between them.
 
 \begin{figure}[p]
     \centering
-    % Trio with the line profile through the cyan inset (2026-11-30); profile caption text to follow.
+    % Trio with the line profile through the cyan inset.
     \TrioProfile{figures/ch05/trio-eyedrop-dense6.pdf}{404.374}{8.9}{395.1}
         {71.5/85.1/128.7/135.2/103.29/118.94/124.29/103.21,204.7/85.1/261.9/135.2/241.29/116.66/262.71/101.49,338.1/85.1/395.1/135.2/374.82/116.83/396.02/101.47}
         {figures/ch05/profile-eyedrop-dense6.csv}{13.75}
-    \caption[Beads under eyedrop gel, first field.]{Beads under eyedrop gel, first field. Left to right: the conventional image, downsampled and registered to the reconstruction; the global-stage average $G$; and the final rectified image $I_{\mathrm{rect}}$, both from one reconstruction run. The insets below each column enlarge the orange and cyan regions. $G$ and $I_{\mathrm{rect}}$ share one display window, so their brightness can be compared; the conventional image is scaled separately. The lower orange inset of the conventional image uses a narrower window to show the faint beads. The display windows of all four figures are listed in \cref{tab:display-windows}.%
-        % >>> PROFILE TEXT (provisional, 2026-11-30)
-        \ProfileText{ The plot below the images shows the intensity along the yellow segment in the cyan insets, which crosses two neighboring beads; the segment is placed on the same beads in each image, and each profile is normalized to its own maximum. Distances are in pixels of the reconstruction.}%
-        % <<< PROFILE TEXT
-        }
+    \caption[Beads under eyedrop gel, first field.]{Beads under eyedrop gel, first field. Left to right: the conventional image, downsampled and registered to the reconstruction; the global-stage average $G$; and the final rectified image $I_{\mathrm{rect}}$, both from one reconstruction run. The insets below each column enlarge the orange and cyan regions. $G$ and $I_{\mathrm{rect}}$ share one display window, so their brightness can be compared; the conventional image is scaled separately. The lower orange inset of the conventional image uses a narrower window to show the faint beads. The display windows of all four figures are listed in \cref{tab:display-windows}. The plot below the images shows the intensity along the yellow segment in the cyan insets, which crosses two neighboring beads; the segment is placed on the same beads in each image, and each profile is normalized to its own maximum. Distances are in pixels of the reconstruction.}
     \label{fig:trio-eyedrop-dense6}
 \end{figure}
 
@@ -62,21 +56,15 @@ The second sample replaces the gel with biological tissue. A thin slice of chick
 
 In the first field (\cref{fig:trio-chicken-sparse}), the conventional image shows each bead as a soft, wide blur with no clear center. In the cyan inset, two neighboring beads merge into a single elongated patch. Global alignment brings out a bright core in most beads, so that in $G$ each bead appears as a compact center surrounded by a wide, faint halo. Local refinement then sharpens the cores further. In the orange inset, the bead that $G$ shows as a diffuse patch gains a compact center in $I_{\mathrm{rect}}$, and in the cyan inset the elongated patch becomes two distinct cores, one above the other.
 
-% >>> PROFILE TEXT (provisional, 2026-11-30; may be edited or removed; see figures/ch05/trio-profile.tex)
-\ProfileText{The line profile under \cref{fig:trio-chicken-sparse} crosses these two beads. In the conventional image, it shows a single broad hump whose maximum lies between the beads. In $G$, two peaks appear at the bead positions, about 9 pixels apart, with a dip to about 0.74 of the maximum between them. Local refinement deepens this dip to about 0.58.}
-% <<< PROFILE TEXT
+The line profile under \cref{fig:trio-chicken-sparse} crosses these two beads. In the conventional image, it shows a single broad hump whose maximum lies between the beads. In $G$, two peaks appear at the bead positions, about 9 pixels apart, with a dip to about 0.74 of the maximum between them. Local refinement deepens this dip to about 0.58.
 
 \begin{figure}[tp]
     \centering
-    % Trio with the line profile through the cyan inset (2026-11-30); profile caption text to follow.
+    % Trio with the line profile through the cyan inset.
     \TrioProfile{figures/ch05/trio-chicken-sparse.pdf}{401.053}{5.7}{391.7}
         {68.3/2.7/125.3/61.6/98.11/57.06/104.53/10.24,201.5/2.7/258.5/61.6/227.84/53.42/235.33/6.74,334.7/2.7/391.7/61.6/361.59/53.44/367.74/6.57}
         {figures/ch05/profile-chicken-sparse.csv}{19}
-    \caption[Beads in chicken-breast tissue, first field.]{Beads in chicken-breast tissue, first field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}.%
-        % >>> PROFILE TEXT (provisional, 2026-11-30)
-        \ProfileText{ The plot below the images shows the intensity along the yellow segment through the two beads of the cyan insets, as in \cref{fig:trio-eyedrop-dense6}.}%
-        % <<< PROFILE TEXT
-        }
+    \caption[Beads in chicken-breast tissue, first field.]{Beads in chicken-breast tissue, first field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}. The plot below the images shows the intensity along the yellow segment through the two beads of the cyan insets, as in \cref{fig:trio-eyedrop-dense6}.}
     \label{fig:trio-chicken-sparse}
 \end{figure}
 

@@ -2,7 +2,7 @@
 
 > **Status:** reference
 >
-> **Reviewed:** 2026-11-11
+> **Reviewed:** 2026-12-01
 
 ## Citation
 
@@ -11,6 +11,8 @@ T.-L. Liu, S. Upadhyayula, D. E. Milkie, V. Singh, K. Wang, I. A. Swinburne, K. 
 ## What was read
 
 C4a_09.txt, which is 14 printed pages of the article (page footers "1 of 13" to "13 of 13") plus a one-page research summary at the start and a one-page Science editor's summary at the end (16 PDF pages in total; article page N of 13 is PDF page N+1). Read: the research summary, the introduction and AO system description (p. 1), the first results on PSF correction and deconvolution (pp. 2-3), the whole "Tiled acquisition for aberrations varying in space and time" section (pp. 6-7), the Discussion and its caveats (pp. 11-12), and the Methods on the AO subsystem (pp. 12-13). The biology results sections (clathrin, mitosis, axon growth cones, immune and cancer cells, roughly pp. 3-5 and 7-11) were only searched by keyword for aberration, wavefront and Shack-Hartmann statements, not read in full. The supplementary material (supplementary notes 1-6, figs. S1-S20, table S1, movies) is NOT in the file and was NOT read; the main text only points to it. Figures were read through captions only.
+
+Second reading (2026-12-01), from the PDF `literature/c4a/Liu et al., ... Science 360, eaaq1392, 2018.pdf` (15 PDF pages; same offset, article page N of 13 is PDF page N+1). Read directly: the research summary, article pp. 1-3 (including the Fig. 1 images: schematic and PSF/OTF panels) and pp. 10-12 (Fig. 6, Discussion, Methods on the lattice and AO subsystems). The questions were how the two AO arms differ, whether they share a guide star, and why the Discussion lists guide-star limits. The additions are under "AO subsystems in detail" below.
 
 ## Why This Matters
 
@@ -31,6 +33,19 @@ The state-of-the-art example of hardware AO in a high-resolution fluorescence mi
 - **Tile maps determined empirically (p. 11).** Wavefront variation across a specimen can at present only be determined empirically for each specimen type and developmental stage to decide how to tile; tile maps tend to be consistent between specimens of the same type and age. C. elegans may need a denser mesh of corrections. [anchor: "determined empirically for each specimen type"]
 - **Cost and complexity (pp. 11-12).** For conventional wide-field light-sheet microscopes, one AO correction gives only partial correction, tiling would negate their high-speed, large-field advantage, and simultaneous full-field correction would likely need multiconjugate AO, substantially increasing cost and complexity. [anchor: "would negate the high-speed, large-"] and [anchor: "tially increasing cost and complexity"]
 
+## AO subsystems in detail (second reading, 2026-12-01)
+
+- **One laser, two guide stars, measured in turn (Methods p. 12; p. 1).** A single Ti:Sapphire femtosecond laser is switched by galvanometer SG1 into either the excitation or the detection arm. Detection: the guide star is scanned across the focal plane of the detection objective (DO), its fluorescence is collected through DO, descanned and sent to the detection Shack-Hartmann (DSH). Excitation: the guide star is generated and collected through the excitation objective (EO), descanned and sent to a second sensor (ESH). Each guide star's light therefore follows the path of the arm it corrects. [anchor: "was ported to either the excitation or detection arm"]
+- **What the guide star is (p. 1; p. 11).** A localized spot of two-photon-excited fluorescence (TPEF) inside the specimen, a point-like reference whose wavefront the Shack-Hartmann sensor measures. It comes from the specimen's fluorescent labels; the Discussion says sparse or weak targets may need co-labelling with a brighter second colour channel to give enough guide-star signal. [anchor: "may require colabeling with a second, brighter color"]
+- **Correction time (p. 1).** Correction times as short as 70 ms are stated as compatible with the speed and noninvasiveness of LLSM. [anchor: "correction times as short as 70 ms"]
+- **Detection corrector placement (p. 1).** The inverse aberration goes on a DM conjugate to both the DSH and the DO rear pupil; in imaging mode the light-sheet fluorescence travels the same path as the guide-star light and reflects off the same DM before the camera. [anchor: "placed conjugate to both the DSH and the rear pupil"]
+- **Excitation correction on the SLM (p. 2).** The measured phase aberration is subtracted from the phase of the Fourier transform of the ideal, aberration-free SLM pattern, and the result is inverse-transformed back to the sample-conjugate SLM plane (supplementary note 3, fig. S2, not read). [anchor: "subtract the measured phase aberration from the"]
+- **Why excitation correction is needed despite low NA (Methods p. 12).** Aberrations decrease with NA, excitation NA is at most 0.6 versus 1.1 for detection, and only aberrations within the thin pupil annulus affect the sheet; still, simulated random combinations of the 55 lowest-order Zernike modes at 2λ RMS expanded a 0.7 µm lattice sheet to as much as 20 µm and displaced it by up to ±8 µm (fig. S19, not read). [anchor: "could expand a 0.7-µm-thick lattice light sheet"]
+- **Division of labour in the PSF (p. 2, Fig. 1B).** On a 200 nm bead in aberrating agarose, excitation-only correction mainly restores axial resolution (sheet back to its original width), detection-only correction mainly improves lateral performance, and both together return the bead image to diffraction-limited form with an eightfold recovery of peak intensity; the correction held over a 30 µm field of beads (movie S1). [anchor: "with an eightfold recovery to its"]
+- **Light-sheet alignment (autofocus) (pp. 2, 12).** The sheet must coincide with the DO focal plane to within about 0.46 µm over the field; only displacement (not tip/tilt) was found to matter over typical LLSM fields. It is measured by imaging, edge-on through EO on camera CAM4, the light-sheet fluorescence and the plane of guide-star TPEF, and correcting the offset (supplementary note 5, not read). [anchor: "less than ~0.46 µm over the entire field of view"]
+- **Autofocus alone is not enough (p. 3, Fig. 1E, organoid).** Without AO no clathrin-coated pits are visible; autofocus alone shows larger clathrin and dynamin patches; only full AO correction (with deconvolution) resolves individual pits. [anchor: "Autofocus alone (upper right) reveals larger patches"]
+- **Motion invalidates corrections (p. 11).** After muscle development specimens must be anaesthetised and immobilized, or a new correction must be measured whenever specimen motion exceeds the size of an isoplanatic patch. [anchor: "whenever specimen motion exceeds the size"]
+
 ## Relevance to the thesis
 
 - Supports: G24 (sample refractive-index heterogeneity, plus mounting media and microscope imperfections, p. 1 and p. 11). G26 (a Shack-Hartmann sensor with a two-photon guide star driving a DM or SLM, pp. 1 and 12). G27 (spatially varying correction: a single correction is valid only over an isoplanatic patch of tens of micrometres, tiled per-region correction is used, and the authors say full-field simultaneous correction would substantially increase cost and complexity, pp. 6 and 11-12). Note that the cost and complexity sentence refers to multiconjugate AO for large-field light-sheet systems, not to deformable mirrors in general.
@@ -47,7 +62,7 @@ The state-of-the-art example of hardware AO in a high-resolution fluorescence mi
 
 - The supplementary notes (1 to 6), figs. S1 to S20 and table S1 are not in the file (notes on system design, descanning, tile geometry, simulated aberration effects, fig. S19) and were not read.
 - Biology results sections (pp. 3-5, 7-11) were keyword-searched only.
-- Figure image content was not inspected.
+- Figure image content was inspected only for Fig. 1 and Fig. 6 (2026-12-01); the other figures were read through captions.
 
 ## Safe Wording
 

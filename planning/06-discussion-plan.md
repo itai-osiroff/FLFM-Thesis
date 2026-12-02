@@ -1,6 +1,6 @@
 # Chapter 6 plan: Discussion and Conclusions
 
-> **Status:** active — structure approved by the supervisor (2026-11-29); paragraph plan revised by the author 2026-12-02, not yet drafted
+> **Status:** active — structure approved by the supervisor (2026-11-29); paragraph plan revised by the author 2026-12-02; opening and 6.1 drafted 2026-12-02
 >
 > **Reviewed:** 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
 >
@@ -28,7 +28,7 @@ inside the approved section caps.
 | Section | Cap (words) |
 | --- | --- |
 | Opening | 70 |
-| 6.1 Why both stages are needed | 550 |
+| 6.1 The roles of the two stages | 550 |
 | 6.2 Advantages of single-capture correction | 560 |
 | 6.3 Future work (including the closing paragraph) | 600 |
 | **Total** | **about 1,780** |
@@ -40,7 +40,7 @@ capture, with no PSF, corrector or scanning. One sentence on the order of the
 chapter: why both stages, what this offers over prior methods, where it goes
 next.
 
-### 6.1 Why both stages are needed (550)
+### 6.1 The roles of the two stages (550)
 
 | ¶ | Content | Words |
 | --- | --- | --- |
@@ -167,3 +167,115 @@ these four scenes" (claim tracker).
      short "In summary" paragraph, the chapter ends with a closing paragraph of
      about 60 words, taken from inside the 6.3 cap (paragraphs 2 and 4
      shortened); no new section and no cap change.
+9. **Review of the 6.1 draft** (author, 2026-12-02). Opening: no claim that
+   blurs become compact spots, and no "needs both stages". 6.1 is presented as
+   an interpretation, a useful framework rather than a tested claim, with
+   overlapping roles; retitled "The roles of the two stages". The shared
+   aberration is argued with the footprint of each emitter's light on a thin
+   layer (a second emitter's pupil phase is shifted by about
+   $\Delta/(2z\tan\theta_{max})$ of the pupil). Results are referenced by
+   figure, without inset details or line-profile numbers (improved contrast,
+   more compact spots). The gel inference softened ("suggests ... much of");
+   "proportions that follow how much of the aberration the field shares"
+   kept. The AO paragraph reworded. 6.1 approved after these edits.
+10. **Second review of 6.1** (author, 2026-12-02). No statements of what the
+    thesis does not claim; precise claims instead ("This is a framework…, not
+    a claim that the thesis tests" and "the two roles overlap" removed). The
+    shared-aberration argument is relied on, but the thesis body carries it in
+    three sentences; the full version is kept below. "Not limited to
+    aberrations far from the sample" folded into "wherever it arises". The AO
+    paragraph explains the isoplanatic patch and the mapping to the two stages
+    (about 40 words more), ending on what the method does differently.
+
+11. **Audit of the shared-aberration argument and the AO mapping** (author's
+    request, 2026-12-02). The argument was corrected (item 5 of the section
+    above): sharing depends on the emitter spacing against the scale of the
+    structure, not on footprint overlap. The 6.1 sentences were fixed to match.
+    The AO paragraph now maps the global stage to one corrector's
+    field-wide correction, and the local stage to the per-patch corrections it
+    replaces.
+
+12. **Segue and citations for the shared-aberration paragraph** (author's
+    request, 2026-12-02). The paragraph now opens from the section's question
+    (what each stage contributes depends on how much of the aberration is
+    common to the field) and reaches the physics through adaptive optics' own
+    question of how far one correction extends. The sharing claim is cited to
+    Mertz et al. 2015 (one correction holds over a region set by the lateral
+    scale of the layer's structure, independent of its depth; laterally
+    invariant aberrations are common to the whole field), which is the
+    microscopy form of the astronomy result (Fried 1982) and matches item 5
+    below. The shift claim is cited to Ji 2010 and Chapter 4. The patch-width
+    formula and "near the emitters" were dropped from the thesis text; the
+    depth regimes (item 6) stay here, uncited. Note:
+    `literature/notes/mertz-2015-conjugate-ao-field-of-view.md`.
+
+## Shared-aberration argument (kept outside the thesis body; audited 2026-12-02)
+
+The full version of the argument that 6.1 condenses into three sentences.
+Idea-level, not a derivation. **Assumptions:** a thin phase layer $\varphi(x)$
+at distance $z$ from in-focus emitters; ray (geometric) mapping between the
+layer and the pupil, paraxial; phase small enough that layers add; no multiple
+scattering. Write $u=\tan\theta$ for the pupil coordinate,
+$W=2z\tan\theta_{max}$ for the footprint of one emitter's light on the layer,
+$w=W/N$ for the patch one view's segment covers, and $\ell$ for the scale of
+the layer's structure.
+
+1. **Mapping.** A ray leaving emitter $e$ at $u$ crosses the layer at
+   $x_e+zu$, so the emitter's pupil phase is $\Phi_e(u)=\varphi(x_e+zu)$.
+2. **View shift.** A view's shift is proportional to the mean slope of
+   $\Phi_e$ over its segment (Ch. 4). Since $d\Phi_e/du=z\,\varphi'$, this is $z$
+   times the mean of $\varphi'$ over the view's patch of width $w$, centered at
+   $x_e+zu_{ij}$.
+3. **Three regimes, by $\ell$ against $W$ and $w$.**
+   - $\ell\gg W$: the phase is nearly linear across the whole pupil, so all
+     views shift alike. That only displaces the emitter's image (a distortion
+     of the scene), with no blur, and neither stage has anything to undo.
+   - $w\lesssim\ell\lesssim W$: the phase is nearly linear within each
+     segment but not across the pupil, so the views shift by different
+     amounts. The conventional image is blurred, and view shifts correct it.
+     This is the regime the method addresses.
+   - $\ell\lesssim w$: the phase varies within a segment, so each view is
+     blurred. The mean slope then depends only on the phase at the patch
+     edges, and its shift is small, about the phase amplitude in waves times
+     one resolution element $\Delta x_{LF}$. This is the residual of Ch. 4 ("up
+     to the phase variation within each segment"; Chung et al. 2019), and
+     neither stage removes it.
+4. **Sharing between emitters (the audited step).** A second emitter, a
+   distance $\Delta$ away, samples the same layer at positions offset by
+   $\Delta$, at every $z$. Its view shifts equal the first emitter's when
+   $\varphi'$, smoothed over $w$, changes little over $\Delta$. In the regime
+   that produces shifts ($\ell\gtrsim w$), that means $\Delta\ll\ell$. The
+   differential shift is about $\Delta/\ell$ of the shift itself.
+5. **Correction of the first version.** The first version said emitters share
+   their shifts when their footprints overlap almost entirely ($\Delta\ll W$),
+   or when they are closer than the patch ($\Delta\ll w$). Both are wrong. In
+   pupil coordinates the offset is $\Delta/W$ of the pupil, but the layer's
+   features shrink by the same factor, to $\ell/W$. So the comparison is always
+   $\Delta$ against $\ell$, and $z$ cancels from it. Overlapping footprints do
+   not imply sharing: two emitters whose patches overlap but whose patch edges
+   fall on different features of a fine layer get uncorrelated shifts.
+6. **Where $z$ does matter.** It sets which regime a given structure falls in.
+   For a structure of scale $\ell$, the regime that produces shifts spans
+   $\ell/(2\tan\theta_{max})\lesssim z\lesssim N\ell/(2\tan\theta_{max})$.
+   Closer than that, the structure only distorts. Farther, it blurs each view.
+7. **Pupil-fixed aberrations.** An aberration in the optics near a pupil
+   plane, and defocus, give $\Phi(u)$ independent of $x_e$. They are shared
+   exactly (in object space, $\ell\to\infty$).
+8. **Conclusion, as stated in 6.1.**
+   - The global stage corrects shifts with $\ell$ much larger than the field:
+     the optics, smooth layers, and defocus.
+   - The local stage corrects shifts with $\ell$ comparable to the emitter
+     spacing. In tissue these come from cell-sized structures at depths in the
+     range of item 6, which for cell-sized $\ell$ lie near the emitters.
+   - Illustration only, with assumed $\tan\theta_{max}\approx0.4$, $N=7$ and
+     $\ell\approx10~\mu$m: that range is about 12–90 µm above the beads, inside
+     a 100–200 µm slice.
+   - Cell-sized structures farther away blur the views rather than shift them.
+     This is the precise sense of the "far from the source" framing: distance
+     alone does not make an aberration shared, smoothness does.
+9. **Limits of the argument.**
+   - It ignores diffraction between the layer and the emitter (it needs
+     features much larger than the wavelength), multiple scattering, and
+     changes in intensity.
+   - The local stage also needs $\ell$ larger than its matching window.
+   - Gel: the thesis states only the observation (Decision 8).

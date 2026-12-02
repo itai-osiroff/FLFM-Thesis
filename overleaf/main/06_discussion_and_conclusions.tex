@@ -1,13 +1,16 @@
 \chapter{Discussion and Conclusions}
 \label{ch:discussion-conclusions}
 
-\section{Discussion}
+% Opening and 6.1 drafted 2026-12-02 from planning/06-discussion-plan.md (paragraph plan, Decision 8); revised twice the same day after the author's reviews (gentler claims, figure references instead of result details; the shared-aberration argument condensed to the text below, full version in the plan file). Interpretation only; no new evidence.
+We corrected aberrations in 2D fluorescent scenes from the views of one FLFM capture, with no PSF, wavefront corrector or scanning. In the four scenes of Chapter~\ref{ch:results}, aligning and averaging the views made the beads more compact and easier to tell apart than in the conventional images. We now discuss what each stage contributes, what the method offers over those described in Chapter~\ref{ch:literature-review}, and where it can go next.
 
-This chapter interprets the results, limitations, and practical implications.
+\section{The roles of the two stages}
+\label{sec:disc-both-stages}
 
-\section{Conclusions}
+What each stage contributes depends on how much of the aberration is common to all emitters of the field. Adaptive optics faces the same question when it asks how far one wavefront correction extends. For an aberrating layer in the sample, the extent scales with the lateral size of the layer's refractive-index structure, not with the layer's depth. Aberrations that do not vary across the field, such as a refractive-index mismatch, are common to all of it~\cite{mertz2015conjugateAoFieldOfView}. In our setting, the aberration reaches each view through one pupil segment, and structure coarse enough to tilt the light across a segment shifts the view (\cref{sec:aberrations-as-shifts})~\cite{ji2010adaptiveOpticsPupilSegmentation}. Thus, structure much coarser than the spacing between emitters shifts the views alike across the field, whereas finer structure gives neighboring emitters shifts of their own (\cref{fig:aberration-segments}b). We expect the structure of the optics and of the gel to be much coarser than that of chicken breast tissue.
 
-This chapter summarizes the thesis contributions and future directions.
+The global stage corrects the shared part. One shift per view undoes any aberration that displaces each view as a whole, wherever it arises, defocus included, so global alignment generalizes refocusing. Under the gel, the global stage alone brought most of the improvement in both fields (\cref{fig:trio-eyedrop-dense6,fig:trio-eyedrop-dense7}). This suggests that, over these fields, much of each view's displacement was common, even though the blur of the conventional images changed shape across them.
 
+The local stage corrects what one shift per view leaves, the part of the aberration that varies across the field. Under the gel, this part was small and confined to a few regions. In tissue, where the aberration changes from one bead to the next, local refinement brought the clearest changes (\cref{fig:trio-chicken-sparse,fig:trio-chicken-dense}). Even where the global-stage average already separates neighboring beads, local refinement raised the contrast between them and made each spot more compact, as the line profiles show. Thus, for these four scenes, both stages improved both samples, in proportions that follow how much of the aberration the field shares.
 
-
+The global stage is also what makes the local stage possible. The local search covers only a bounded range of displacements, so the large common shift of each view must be removed first (\cref{sec:global-local-alignment}). The two stages thus mirror how adaptive optics treats a large field (\cref{sec:lit-adaptive-optics}). A single AO corrector applies the same correction to the light of the whole field, so the correction holds only within an isoplanatic patch, the region over which the aberration is nearly the same. A larger field needs a separate measurement and correction for each patch. Our global stage is the counterpart of one such correction, applied to the whole field. The local stage takes the place of the per-patch corrections: it lets the correction change across the field, here from pixel to pixel, and computes it from the views of the same capture, with no corrector and no repeated measurement.

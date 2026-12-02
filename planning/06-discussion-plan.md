@@ -29,7 +29,7 @@ inside the approved section caps.
 | --- | --- |
 | Opening | 70 |
 | 6.1 The roles of the two stages | 550 |
-| 6.2 Advantages of single-capture correction | 560 |
+| 6.2 Advantages over existing methods | 560 |
 | 6.3 Future work (including the closing paragraph) | 600 |
 | **Total** | **about 1,780** |
 
@@ -49,7 +49,7 @@ next.
 | 3 | **Local stage.** What one shift per view leaves is the part that differs across the field. Under the gel it remains in a few places (dense6 orange: a patch becomes three spots; slight in dense7). In tissue, where the aberration changes from bead to bead, the local stage brings the clearest changes (both fields). The two line profiles: the dip between two beads deepens from 0.60 in $G$ to 0.45 in $I_{\mathrm{rect}}$ under the gel, and from 0.74 to 0.58 in tissue, even where $G$ already separates them. Conclusion, worded "demonstrated for these four scenes": both stages improve both samples, in different proportions. | ~150 |
 | 4 | **Order of the stages; link to AO.** The global stage is also a precondition: the local search is bounded, so the large common shift of each view must go first (Ch. 4; an argument from the method, since no run skipped the global stage). Close with the AO parallel: the global stage is one correction for the whole field, like a single AO correction within an isoplanatic patch; the local stage corrects pixel by pixel, from the same capture. | ~130 |
 
-### 6.2 Advantages of single-capture correction (560)
+### 6.2 Advantages over existing methods (560)
 
 Organized by the three requirements of the Chapter 2 opening: a known or
 estimated PSF, added hardware or extra captures, and one correction across the
@@ -71,7 +71,7 @@ Extensions, not repairs, in this order.
 | 1 | **3D scenes first.** Light fields exist mainly to image 3D scenes, and nothing shown here is 3D; examiners will ask. Relaxing the flat-scene assumption means separating parallax from aberration in the view shifts, per depth: the direct extension of the global stage's link to refocusing. | ~160 |
 | 2 | **Structured illumination.** A patterned illumination lights only part of the scene at a time, so views could be matched beyond sparse beads (the supervisor's proposal, 2026-11-29; stated as a proposal, no source). It also gives optical sectioning in a wide-field microscope from a few images (three grid positions) instead of point scanning, comparable to confocal sectioning, because only the in-focus part of the pattern is imaged efficiently (Neil et al. 1997, `neil1997structuredLightSectioning`; Wilson 2011 for wide-field giving no sectioning and confocal needing scanning, to add to `thesis.bib`). The $1/z^4$ fall-off and the 9–25 pattern count are dropped: no inspected source states them. | ~180 |
 | 3 | **Number of views.** Centered $3\times3$ and $5\times5$ subsets of the $7\times7$ grid from the same capture trade lateral resolution against angular sampling and correction. | ~100 |
-| 4 | **Further extensions.** A per-view model beyond pure shifts for strong aberration (Chung et al.); biological samples beyond beads, and dynamic scenes; a design rule for choosing $N$ for a given aberration strength. | ~100 |
+| 4 | **Further extensions.** A per-view model beyond pure shifts for strong aberration (Chung et al.); reprocessing the same capture after acquisition, for example with other search bounds (moved from 6.2, author, 2026-12-02); biological samples beyond beads, and dynamic scenes; a design rule for choosing $N$ for a given aberration strength. | ~100 |
 | 5 | **Closing paragraph** ("In summary", after Hadar's thesis, whose last chapter ends with a short summary paragraph that restates the main results and points to the most promising direction). Two or three sentences: what was demonstrated (aberrations in 2D fluorescent scenes corrected from one FLFM capture by aligning and averaging its views, globally and then locally, for four scenes under gel and tissue) and that 3D scenes are the next step. No new claims and no repetition of 6.1–6.2 beyond one sentence. | ~60 |
 
 ## Rules for drafting
@@ -208,6 +208,28 @@ these four scenes" (claim tracker).
     formula and "near the emitters" were dropped from the thesis text; the
     depth regimes (item 6) stay here, uncited. Note:
     `literature/notes/mertz-2015-conjugate-ao-field-of-view.md`.
+
+13. **6.2 drafted** (2026-12-02, about 440 words of 560). Follows the paragraph
+    plan, with two changes. The resolution cost moved to ¶1 as the
+    counterpart of needing no PSF, so ¶4 opens with the shift-only model. The
+    flat-scene assumption is called "shared by any correction that treats the
+    scene as a single plane", uncited: no inspected source states it for a
+    named method. The section ends by pointing to relaxing it, without a
+    reference to 6.3 (not drafted yet). Added claim: the same capture can be
+    reprocessed with other search bounds (true of the method; no experiment
+    cited).
+
+14. **6.2 revised after the author's review** (2026-12-02). Retitled
+    "Advantages over existing methods" (the old title stressed single capture,
+    but the section opens with the PSF). Reworded the regularization and
+    Shack--Hartmann phrases. Dropped the claim that nothing is remeasured when
+    the specimen moves (no video or real-time claim in this thesis). Moved the
+    reprocessing point to 6.3 ¶4 as an extension. The flat-scene assumption
+    is now explained from Chapter 3: the scene must be flat on the scale of
+    the axial resolution $\Delta z_{LF}$ (3.4 µm), not the depth of field
+    (25.8 µm), because a depth difference of $\Delta z_{LF}$ already displaces
+    two emitters by $\Delta x_{LF}$ in the outermost views. The trade-off and
+    the assumptions are now separate paragraphs.
 
 ## Shared-aberration argument (kept outside the thesis body; audited 2026-12-02)
 

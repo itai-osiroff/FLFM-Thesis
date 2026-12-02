@@ -2,7 +2,7 @@
 
 > **Status:** draft
 >
-> **Reviewed:** 2026-11-11
+> **Reviewed:** 2026-12-01 (Tao 2011 added); 2026-11-11
 
 Phase 3 progress: the C2 core list is read (see the status table in the C2
 section), and the two further C2 candidates from Wu's reference list (Ji 2010,
@@ -284,7 +284,7 @@ the [gap audit](bibliography-gap-audit.md).
 | `wallace2001deconvolutionGuide` | Wallace et al. 2001 | Core for practical PSF and artefact statements |
 | `agard1984opticalSectioning` | Agard 1984 | Core for defocus series as the basis of 3D reconstruction (G30) |
 
-**Read but not added (15):** Rodríguez and Ji 2018, Rueckel 2006, Tao 2011, Marsh
+**Read but not added (15):** Rodríguez and Ji 2018, Rueckel 2006, Tao 2011 (added 2026-12-01 as `tao2011fluorescentProteinGuideStars` for the Chapter 2.2 benefit sentence; no DOI printed, none added), Marsh
 2003, Neil 2000, Booth 2006 (all optional AO papers whose points Hampson, Booth
 2007, Wang and Azucena already cover); Richardson 1972 (an origin citation that
 only makes sense with Lucy 1974, which we do not have), Holmes 1992, Kim and

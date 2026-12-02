@@ -2,7 +2,7 @@
 
 > **Status:** draft — section plan updated, awaiting author and supervisor review
 >
-> **Reviewed:** 2026-11-29 (2.3 removed after the supervisor meeting; its 100 words split between 2.2 and 2.4); 2026-11-29 (2.3 settled: it stays); 2026-11-26 (opening rewritten; Ng and Hanrahan venue marked resolved; section plan and status table added for the 2026-11-29 meeting; chapter numbers current); 2026-11-12
+> **Reviewed:** 2026-12-02 (gap moved from the closing to the opening, opening cap 200, closing removed; comparison table dropped; Decisions 3 and 11); 2026-12-02 (sections retitled Deconvolution, Adaptive Optics, Light-Field Microscopy; Decision 10); 2026-12-02 (2.1 cap 290 words from the slack for the ill-posed sentence, chapter about 2.47 pages); 2026-12-01 (Decision 7 settled; light-field section rewritten as two paragraphs, compiled as 2.3); 2026-12-01 (2.2 drafted; cap 280 words from the slack, chapter about 2.43 pages); 2026-11-29 (2.3 removed after the supervisor meeting; its 100 words split between 2.2 and 2.4); 2026-11-29 (2.3 settled: it stays); 2026-11-26 (opening rewritten; Ng and Hanrahan venue marked resolved; section plan and status table added for the 2026-11-29 meeting; chapter numbers current); 2026-11-12
 >
 > **Target:** [02_literature_review.tex](../overleaf/main/02_literature_review.tex)
 >
@@ -16,12 +16,12 @@ Yardstick: about 450 words a page, so the 2-page budget is about 900 words.
 
 | Section | Content | Cap (words) | State |
 | --- | --- | --- | --- |
-| Opening | The chapter question; the five requirement axes (known or estimated PSF, added hardware, added captures, coherent light, one correction per field); the order of the sections; since 2026-11-26 also the problem itself (sample-induced aberrations that vary across the field; Ji 2017, Kam 2001) | 110 (raised from 75, author, 2026-11-26) | Drafted (102); rewritten in the voice of Hadar's Related Work and review openings (2026-11-26) |
-| 2.1 PSF-based computational correction | Deconvolution needs a PSF; the routes (model, measurement, blind) and their limits; artifacts from a wrong PSF; noise and computation; a spatially varying aberration needs a PSF per region (Kam) | 270 (raised from 135 to 250, author, 2026-11-26; to 270, author, 2026-11-27) | Rewritten 2026-11-27 as two connected paragraphs (the PSF and how to obtain it, then noise; spatial variation and Kam), 270 words; the depth-dependent spherical aberration example (Preza) dropped as a 3D point |
-| 2.2 Hardware adaptive optics | P1 sensing (direct with a guide star, or indirect from trial images) and a corrector; P2 one correction holds over an isoplanatic patch, so a large field needs tiled corrections (Furieri) | 220 (180 + 40 from 2.3, 2026-11-29) | Not written |
+| Opening | The chapter question; the five requirement axes (known or estimated PSF, added hardware, added captures, coherent light, one correction per field); the order of the sections; since 2026-11-26 also the problem itself (sample-induced aberrations that vary across the field; Ji 2017, Kam 2001); since 2026-12-02 also the gap and the pointers to Chapters 3 and 4, moved from the closing (Decision 11) | 200 (raised from 75 to 110, author, 2026-11-26; to 200 with the closing's 90, author, 2026-12-02) | Drafted; about 193 words with the gap (2026-12-02) |
+| 2.1 Deconvolution (titled "PSF-based computational correction" until 2026-12-02) | Deconvolution needs a PSF; the routes (model, measurement, blind) and their limits; artifacts from a wrong PSF; noise and computation; a spatially varying aberration needs a PSF per region (Kam) | 290 (raised from 135 to 250, author, 2026-11-26; to 270, author, 2026-11-27; to 290 from the slack, author, 2026-12-02) | Rewritten 2026-11-27 as two connected paragraphs (the PSF and how to obtain it, then noise; spatial variation and Kam), 270 words; the depth-dependent spherical aberration example (Preza) dropped as a 3D point |
+| 2.2 Adaptive Optics (titled "Adaptive Optics (AO)" until 2026-12-02) | P1 sensing (direct with a guide star, or indirect from trial images) and a corrector; P2 one correction holds over an isoplanatic patch, so a large field needs tiled corrections (Furieri) | 280 (180 + 40 from 2.3, 2026-11-29; + 60 from the slack, 2026-12-01) | Drafted 2026-12-01 (about 277 words) |
 | ~~2.3 Methods that add acquisitions~~ | Removed 2026-11-29 (supervisor: ptychography serves super-resolution, not aberration correction; author removed the section). Heading and opening clause deleted from the .tex. | 0 (was 100) | Removed |
-| 2.4 Light-field data and aberrations | P1 what LFM/FLFM reconstruction assumes (calibrated, aberration-free PSF; Lu, Broxton, Guo); P2 correction from angular data: digital AO in scanning LFM (Wu 2021, 3D, iterative; read it and brief the supervisor first), Ng and Hanrahan, pupil segmentation (Ji 2010), zonal sensorless AO from image shifts (Hampson), and the limit of a pure shift (Chung 2019). Pupil segmentation and zonal sensorless AO are not light-field methods: see Decision 7. Candidates are kept only after reading (supervisor, 2026-11-29) | 375 (315 + 60 from 2.3, 2026-11-29) | A 176-word LFM paragraph exists as section 2 (out of order, older style, no aberration content); rewrite |
-| Closing | The gap against the axes: no single-capture, post-processing correction of a spatially varying aberration in a 2D fluorescent scene from FLFM views; Chapter 3 explains the microscope, Chapter 4 the shifts and their removal | 90 | Not written |
+| 2.4 Light-Field Microscopy (titled "Light-field imaging and aberrations" until 2026-12-02) | P1 what LFM/FLFM reconstruction assumes (calibrated, aberration-free PSF; Lu, Broxton, Guo); P2 correction from angular data: digital AO in scanning LFM (Wu 2021, 3D, iterative; read it and brief the supervisor first), Ng and Hanrahan, pupil segmentation (Ji 2010), zonal sensorless AO from image shifts (Hampson), and the limit of a pure shift (Chung 2019). Pupil segmentation and zonal sensorless AO are not light-field methods: see Decision 7. Candidates are kept only after reading (supervisor, 2026-11-29) | 375 (315 + 60 from 2.3, 2026-11-29) | Rewritten 2026-12-01 as two paragraphs (P1 the PSF assumption, P2 correction from angular data); Ji 2010 and Scrimgeour 2012 kept here for the shift principle, Hampson's zonal AO dropped (Decision 7). Compiles as section 2.3 since 2.3 was removed; plan labels kept as 2.4 |
+| ~~Closing~~ | Removed 2026-12-02 (Decision 11): the gap and the chapter pointers moved to the end of the opening; the "each family pays" sentence was dropped as a repeat of the opening's axes. The chapter ends on the FLFM sentence of 2.3. | 0 (was 90; moved to the opening) | Removed |
 | **Total** | | **about 1,065** | 556 drafted; about 509 still to write |
 
 **Budget (2026-11-26).** With 2.1 at 250 and 2.3 kept, the section caps
@@ -40,7 +40,9 @@ stays about 1,065 words (about 2.3 pages).
 2. **Overlap with Chapter 1.** Resolved 2026-11-26 (author): keep it. Chapter 1,
    paragraph 3, is a very brief reference; 2.1–2.2 are the detailed version.
    Chapter 1 is not reduced to a pointer (Section 6, item 5, closed).
-3. **Comparison table.** Adopted for now (author, 2026-11-26): one table,
+3. **Comparison table.** Dropped 2026-12-02 (author: "it's clutter"; the
+   opening alone gives the whole picture). Earlier wording, kept for the
+   record: adopted for now (author, 2026-11-26): one table,
    method family against the five requirements, outside the prose count, so
    2.1–2.4 can drop repeated "requires…" sentences. It stays part of this plan;
    the supervisor may decide otherwise later, but it is not raised as a
@@ -57,7 +59,15 @@ stays about 1,065 words (about 2.3 pages).
    on the supervisor; 2.4 carries the gap and 2.2 is already tight. Chapter total
    unchanged (about 1,045 words, about 2.3 pages). If 2.3 is dropped, its 100
    words leave the chapter and the opening loses its "(2.3)" clause.
-7. **2.4 scope (open; settle before writing 2.4).** The 2.4 row includes
+7. **2.4 scope.** Settled 2026-12-01 (author approved the assistant's
+   proposal): pupil segmentation (Ji 2010) and segmented-pupil interferometry
+   (Scrimgeour 2012) stay in 2.4, because they matter here for the shift
+   principle, not for their hardware; 2.2 keeps sensing and the isoplanatic
+   patch. Hampson's zonal sensorless AO is dropped (same idea, no new point).
+   The section was titled "Light-field imaging and aberrations" (retitled
+   "Light-Field Microscopy" on 2026-12-02, Decision 10); the opening's
+   "light-field methods exploit angular information" still fits. Earlier
+   wording, kept for the record: **2.4 scope (open; settle before writing 2.4).** The 2.4 row includes
    pupil segmentation (Ji 2010) and zonal sensorless AO from image shifts
    (Hampson), which use angular information but are not light-field methods.
    Before 2.4 is written, record whether they stay in 2.4 (and retitle it, e.g.
@@ -73,13 +83,31 @@ stays about 1,065 words (about 2.3 pages).
    requirements that limit its family. The sections answer the binding axes in
    prose (2.1: the PSF, per region; it states it needs no added hardware), and
    the comparison table (Decision 3) answers all five for every family. When the
-   table exists, the opening should point to it.
+   table exists, the opening should point to it. [2026-12-02: the table is
+   dropped (Decision 3), so nothing answers the extra-captures and
+   coherent-light axes for every family. Later on 2026-12-02 the author had
+   the ptychography remnant dropped: the opening no longer lists coherent
+   light. Extra captures stays, since sensorless AO (2.2) and pupil
+   segmentation and scanning LFM (2.3) need them.]
 9. **2.3 removed** (supervisor meeting and author, 2026-11-29). Fourier
    ptychography is a super-resolution method, not aberration correction, so the
    multi-acquisition section goes. Its 100 words go to 2.2 (+40) and 2.4 (+60);
    chapter total unchanged. The heading and the opening's "(2.3)" clause are
    deleted. Supersedes the "2.3 stays" settlement in Decisions 1 and 6. Sections
    3 and 4 below still describe 2.3 as historical planning.
+10. **Section titles** (author, 2026-12-02). Short titles in title case that
+    name the three method families, as the opening does: 2.1 "Deconvolution",
+    2.2 "Adaptive Optics" (the acronym is defined in the text), 2.3 (plan 2.4)
+    "Light-Field Microscopy". Section labels unchanged. Sections 1–7 below keep
+    the old titles as historical planning.
+11. **Gap moved to the opening** (author, 2026-12-02). Under the last section
+    heading the closing paragraph read as part of the light-field section, and
+    a heading of its own was too much for one paragraph. Its gap statement
+    ("As these sections show, none of the methods…"), the thesis sentence and
+    the pointers to Chapters 3 and 4 now end the opening; its first sentence
+    ("Each family pays…") is dropped. The closing's 90 words go to the opening
+    (110 → 200); chapter total unchanged. Sections 3, 4, 6 and 7 below still
+    describe a closing paragraph and a table as historical planning.
 
 ## 1. Why a rebuild
 
@@ -148,7 +176,7 @@ otherwise; the claim is a positioning, not a priority claim.
 | --- | --- | --- |
 | Opening | Chapter question; the requirement axes used throughout | 0.1 |
 | 2.1 PSF-based computational correction | Deconvolution with a measured, modelled or blind PSF | 0.3 |
-| 2.2 Hardware adaptive optics | Direct and indirect sensing, correctors, isoplanatic patch | 0.4 |
+| 2.2 Hardware adaptive optics | Direct and indirect sensing, correctors, isoplanatic patch | 0.6 (0.4 until 2026-12-01) |
 | 2.3 Methods that add acquisitions | Fourier ptychography, structured illumination | 0.3 |
 | 2.4 Light-field imaging and aberrations | Paragraph 1: what LFM/FLFM reconstruction assumes. Paragraph 2: digital correction from angular data and the shift principle | 0.7 |
 | Closing | The gap, and what Chapters 3–5 take from here | 0.2 |
@@ -198,7 +226,7 @@ so do not claim all software methods amplify noise. Kam 2001 is computational AO
 but predicts the aberration from a refractive-index map, is "intractable" in full
 3D, and was shown on beads only.
 
-### 2.2 Hardware adaptive optics (0.4 p, 2 paragraphs)
+### 2.2 Hardware adaptive optics (0.6 p, 280 words, 2 paragraphs)
 
 Point: AO corrects physically and very well, but needs a sensor or many trial
 images plus a corrector, and one correction holds only inside an isoplanatic
@@ -264,8 +292,10 @@ iterative, tiled; never "2D" or "single-shot"), `ngHanrahan2006digitalCorrection
 `ji2010adaptiveOpticsPupilSegmentation`, `scrimgeour2012segmentedPupilInterferometry`
 (widefield, system aberration, one static correction), `levoy2009recordingControlling4d`
 (limited correction), `chung2019cacaoFb` (p. 657: severe aberration changes PSF
-shape, not only shift; state the approximation), `hampson2021adaptiveOpticsPrimer`
-(PDF p. 11: zonal sensorless AO from image shifts). Optional, one clause:
+shape, not only shift; state the approximation). `hampson2021adaptiveOpticsPrimer`
+(zonal sensorless AO from image shifts) dropped from 2.4 (Decision 7, 2026-12-01).
+Ji and Scrimgeour state the principle only; the argument for the thesis is
+Chapter 4's ("Aberrations as shifts"). Optional, one clause:
 `swoger2007multiviewFusion`, `preibisch2010beadRegistration`,
 `preibisch2014bayesianMultiview` (multiview registration analogy);
 `tao2013defocusCorrespondence`, `jeon2015lensletDepthEstimation` (light-field

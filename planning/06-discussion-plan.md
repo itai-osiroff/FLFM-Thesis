@@ -2,7 +2,7 @@
 
 > **Status:** active — structure approved by the supervisor (2026-11-29); paragraph plan revised by the author 2026-12-02; opening and 6.1 drafted 2026-12-02
 >
-> **Reviewed:** 2026-12-03 (6.3 revised after the author's review); 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
+> **Reviewed:** 2026-12-03 (6.1 and 6.2 wording, item 20); 2026-12-03 (6.3 cut to its cap, item 19); 2026-12-03 (scientific review fixes, item 18; Decision 8 gel wording changed); 2026-12-03 (6.3 revised after the author's review); 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
 >
 > **Target:** [06_discussion_and_conclusions.tex](../overleaf/main/06_discussion_and_conclusions.tex) (still the template placeholder)
 >
@@ -148,9 +148,12 @@ these four scenes" (claim tracker).
    (+100), 6.2 (+110) and the future-work section (+200), chapter total
    unchanged. The chapter title stays.
 8. **Paragraph plan revised** (author, 2026-12-02; not yet drafted).
-   - *Gel wording.* The fields lie near the edge of the drop, so 6.1 does not
-     call the drop smooth on the scale of the field; it rests on what $G$
-     shows, that most of the aberration was shared.
+   - *Gel wording.* Superseded 2026-12-03 (item 18): the drop is
+     homogeneous and its surface smooth to some extent, so 6.1 says its
+     aberration changes gradually, as Chapter 5 does. (Original: the fields lie
+     near the edge of the drop, so 6.1 does not call the drop smooth on the
+     scale of the field; it rests on what $G$ shows, that most of the
+     aberration was shared.)
    - *Flat scene.* An assumption, stated with the other assumptions of Ch. 4
      and as one the method shares with other 2D corrections, not as a harsh
      limitation.
@@ -264,6 +267,55 @@ these four scenes" (claim tracker).
     depth of field (Ch. 3) instead of numeric values. The sectioning paragraph
     opens on sectioning as a way to image volumes with the same method, one
     flat layer at a time.
+18. **Scientific review fixes** (author, 2026-12-03, Section A of the chapter
+    review). 6.1: Mertz sentence no longer circular (a uniform index mismatch
+    gives an aberration one correction removes across the field; "distance
+    from the focal plane", not "depth"); gel reconciled with Chapter 5 (the
+    sample was built to vary the aberration, the drop is homogeneous with a
+    smooth surface, so the change is gradual and one shift per view absorbed
+    most of it; Decision 8 gel wording changed by the author); line-profile
+    claim limited to the two bead pairs, with figure references. 6.2: "the two
+    difficulties that come from the PSF and its inversion"; the resolution
+    cost attributed to the light field, not to working without a PSF; the
+    shift-only trade-off states that under severe aberration a point's image
+    takes a different shape in each view, which no alignment reconciles
+    (Chung). 6.3: depth and aberration told apart by their shift patterns
+    (parallax linear in view position, set by one depth; aberration not),
+    except the defocus-like part; sectioning states its costs (one capture
+    per layer, three with the grid) and that the aberration degrades the
+    illumination (Liu 2018, Débarre 2008, `debarre2008adaptiveOpticsSim`);
+    the 0.7 µm sheet thickness dropped; the number-of-views paragraph divides
+    the whole pupil into $3\times3$, $5\times5$ or $7\times7$ views (only the
+    segment size changes), by simulation, replacing central subsets, which
+    use only part of the pupil. Section 6.3 with the closing is now about 665
+    words against its 600 cap (6.1 about 510 of 550, 6.2 about 473 of 560,
+    chapter about 1,719 of 1,780): an overrun to resolve by cutting or an
+    approved departure.
+19. **6.3 cut back to its cap** (author, 2026-12-03: "Cut within 6.3"; about
+    598 words with the closing, chapter about 1,652). Lead-in names the four
+    directions (3D scenes, realistic samples, number of views, processing);
+    "Equally important" became "A second direction"; beads described as
+    bright, point-like and on a dark background, and the "scenes it is meant
+    for" clause dropped; the "refined afterwards with other search bounds"
+    sentence dropped (already true of the method, not an extension);
+    "thick samples" became "3D scenes"; closing scoped to the bead scenes,
+    without the repeated "no PSF, corrector or scanning", with the grammar of
+    the last sentence fixed. No cap change.
+20. **6.1 and 6.2 wording after the author's review** (2026-12-03). 6.1 ¶1:
+    no rebuttal of an unstated claim ("not with its distance from the focal
+    plane" dropped); the view-shift link stated as general reasoning (each
+    view shifts by the mean tilt over its segment; emitters close together
+    compared with the structure's scale shift alike), with no claim about the
+    structure of our layers; gel and tissue scales as an expectation ("We
+    expect"). ¶2: "mitigates" instead of "undoes any aberration"; the gel
+    point made once. ¶3: tissue described as changing much more between
+    neighboring beads than the gel (expected), not as changing bead to bead.
+    6.2 ¶1: resolution is the only price, stated as N times coarser, with
+    the frequency point as its explanation and no $\Delta x_{LF}$ formula.
+    ¶2: two sentences, one message (pupil-conjugate lenslets record each
+    capture's own aberration, the scene in place of the guide star). ¶4:
+    shift-only correction called the main limitation, not a trade-off.
+    6.1 about 496 of 550, 6.2 about 451 of 560, chapter about 1,616.
 
 ## Shared-aberration argument (kept outside the thesis body; audited 2026-12-02)
 
@@ -334,4 +386,4 @@ the layer's structure.
      features much larger than the wavelength), multiple scattering, and
      changes in intensity.
    - The local stage also needs $\ell$ larger than its matching window.
-   - Gel: the thesis states only the observation (Decision 8).
+   - Gel: since 2026-12-03 the thesis says the homogeneous, smooth drop changes the aberration gradually (item 18).

@@ -48,12 +48,12 @@ All samples use Thermo Fisher Invitrogen FluoSpheres carboxylate-modified micros
 \section{View extraction}
 \label{sec:app-view-extraction}
 
-The physical array has $10\times10$ lenslets, but only a $K\times K$ grid of views is extracted (\cref{sec:global-local-alignment}). The grid of each run is fixed by its center, pitch and orientation on the sensor and by the set of retained views, together with the preprocessing of the sensor image (raw, dark-subtracted or normalized). All acquisitions in this thesis use the same grid: $7\times7$ views spaced 400~pixels apart, centered at pixel (2723,~2346).
+The physical array has $10\times10$ lenslets, but only a $K\times K$ grid of views is extracted (\cref{sec:global-local-alignment}). The grid of each run is fixed by its center, pitch and orientation on the sensor and by the set of retained views. All acquisitions in this thesis use the same grid: $7\times7$ views spaced 400~pixels apart, centered at pixel (2723,~2346). Each sensor image was dark-subtracted before the views were cut, and the reconstruction aligns, warps and averages these dark-subtracted intensities. Normalized copies were used only in intermediate processing and for display.
 
 \section{Acquisitions}
 \label{sec:app-acquisitions}
 
-\Cref{tab:acquisitions} lists the captures behind the figures of \cref{ch:image-reconstruction,ch:results}. Each scene has one light-field capture and, for the scenes of \cref{ch:results}, one conventional image of the same field, taken separately through the flip mirror. The exposure was set for each capture separately.
+\Cref{tab:acquisitions} lists the captures behind the figures of \cref{ch:image-reconstruction,ch:results}. Each scene has one light-field capture and, for the scenes of \cref{ch:results}, one conventional image of the same field, taken separately through the flip mirror. The exposure was set for each capture separately. The reconstruction settings of each figure are in \cref{tab:reconstruction-settings}.
 
 \begin{table}[tbp]
     \centering

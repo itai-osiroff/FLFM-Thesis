@@ -16,7 +16,7 @@ The reconstruction pipeline takes as input the full light-field capture, a set o
 
 The reconstruction stages use shared scene information in the sub-aperture images to estimate shifts before averaging, but operate at different spatial scales. The global stage assigns one uniform translation to each view, bringing the views into broad alignment and producing an intermediate global-stage average. This corrects overall offsets, but cannot account for spatially varying displacements across a single view. The local stage therefore follows by estimating a separate shift per pixel in each globally aligned view. This finer correction addresses residual, spatially varying shifts before the views are recombined. The average after local refinement is the final rectified image (the local average). Together, the global and local stages form the complete reconstruction pipeline.
 
-This registration relies on corresponding scene structure being visible in enough views, the relevant shifts falling within the search bounds, and the chosen reference providing a suitable target. For this reconstruction, the fluorescent scene is treated as nominally two-dimensional. The output combines registered views into one image. Figure~\ref{fig:reconstruction-sequence} traces the two-stage path. It begins with extracted views, while the timing of exposure assembly, when enabled, depends on the execution path. \Cref{sec:app-view-extraction} describes the extraction geometry.
+This registration relies on corresponding scene structure being visible in enough views, the relevant shifts falling within the search bounds, and the chosen reference providing a suitable target. For this reconstruction, the fluorescent scene is treated as nominally two-dimensional. The output combines registered views into one image. Figure~\ref{fig:reconstruction-sequence} traces the two-stage path. It begins with the extracted views. \Cref{sec:app-view-extraction} describes the extraction geometry.
 
 \begin{figure}[tbp]
     \centering
@@ -25,7 +25,25 @@ This registration relies on corresponding scene structure being visible in enoug
     \label{fig:reconstruction-sequence}
 \end{figure}
 
-There are several default choices that we use in the proposed pipeline, which can be changed, but the following settings should be used to reproduce the results in this thesis. One of the first choices made in the pipeline is that the reference view in the global stage is the central view. Two more central ones are the threshold fractional values for each of the stages, which are set to $0.15$ in the global stage and $0.05$ in the local stage, which represents the fraction of the maximum intensity used as a threshold beneath which every pixel is set to zero. The Gaussian smoothing width in the local stage is $\sigma_\ell$ and set to $11.5$ pixels (before upsampling, if used), while the entire Gaussian is truncated to 5 standard deviations.
+The method has a few settings, chosen for each run; \cref{tab:reconstruction-settings} lists the values behind each figure. In every run, the reference view of the global stage is the central view, and the Gaussian of the local score is truncated at five standard deviations. Each stage has a threshold fraction: pixels below that fraction of an image's maximum intensity are set to zero in its matching copy. The other settings are the width $\sigma_\ell$ of the local Gaussian, the bounds of the global and local searches, the upsampling factor and the matching-intensity power, all defined below.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Reconstruction settings of each figure: the threshold fractions of the global and local stages, the width $\sigma_\ell$ of the local Gaussian, the largest local displacement $m$, the upsampling factor $q$, the bound $b$ of the global search, and the matching-intensity exponent $\beta$ (applied to both the reference and the shifted candidate). Lengths are in original-view pixels. The captures are listed in \cref{tab:acquisitions}.}
+    \label{tab:reconstruction-settings}
+    \small
+    \begin{tabular}{@{}lccccccc@{}}
+        \toprule
+        Figure & Global threshold & Local threshold & $\sigma_\ell$ & $m$ & $q$ & $b$ & $\beta$ \\
+        \midrule
+        \Cref{fig:single-view-alignment} & 0.15 & 0.05 & 11.5 & 8 & 1 & 88 & 1 \\
+        \Cref{fig:trio-eyedrop-dense6} & 0.15 & 0.05 & 11.5 & 8 & 1 & 88 & 1 \\
+        \Cref{fig:trio-eyedrop-dense7} & 0.15 & 0.05 & 11.5 & 8 & 1 & 88 & 1 \\
+        \Cref{fig:trio-chicken-sparse} & 0.15 & 0.05 & 15 & 8 & 1 & 54 & 1 \\
+        \Cref{fig:trio-chicken-dense} & 0.10 & 0.05 & 20 & 8 & 1 & 54 & 2 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 Let $V_{ij}(y,x)$ denote view $(i,j)$, where $i,j\in\{1,\ldots,K\}$ and $(y,x)$ is a row-column position on the original $H\times W$ pixel grid $\Omega$. In the global stage, the central view $R^g=V_{cc}$ serves as the reference, with $c$ its view-grid index.
 To estimate each view's translation, the method creates thresholded matching copies $\widetilde R^g$ and $\widetilde V_{ij}$: pixels below a chosen fraction of each image's own maximum intensity are set to zero.
@@ -34,10 +52,10 @@ The method computes raw cross-correlation over a bounded range of integer shifts
 
 \begin{equation}
     C^g_{ij}(s)=\sum_{(y,x)\in\Omega}\widetilde R^g(y,x)\,\widetilde V_{ij}(y-s_y,x-s_x),
-    \qquad d^g_{ij}=\operatorname*{arg\,max}_{s\in\{-p,\ldots,p\}^2} C^g_{ij}(s),
+    \qquad d^g_{ij}=\operatorname*{arg\,max}_{s\in\{-b,\ldots,b\}^2} C^g_{ij}(s),
 \end{equation}
 
-where $s=(s_y,s_x)$ is an integer row-column translation in pixels and $p$ is the correlation-padding width. In both matching stages, values outside a view are zero. The selected $d^g_{ij}$ is one translation for the entire view; the central reference has $d^g_{cc}=(0,0)$.
+where $s=(s_y,s_x)$ is an integer row-column translation in pixels and $b$ bounds the search in each direction. In both matching stages, values outside a view are zero. The selected $d^g_{ij}$ is one translation for the entire view; the central reference has $d^g_{cc}=(0,0)$.
 
 The estimated translations are applied to the original, unthresholded intensities. Let $V^g_{ij}$ be view $V_{ij}$ translated by $d^g_{ij}$ onto the reference grid, so that an output position $(y,x)$ samples the input near $(y-d^g_{ij,y},x-d^g_{ij,x})$; the central view is copied unchanged. The aligned views remain a stack of $K^2$ images. Their pixelwise arithmetic mean is the intermediate global-stage average:
 
@@ -68,7 +86,7 @@ to the choice of shift, but the maximizing displacement is selected
 independently at each location. A separate option can smooth the resulting
 shift maps, but it is disabled by default.
 
-The local score can also use powered matching intensities. Before scoring, each value $z$ of the thresholded copies $\widetilde R^\ell$ and $\widetilde V^g_{ij,s}$ is replaced by $\operatorname{sign}(z)\,|z|^{p}$ for a chosen exponent $p>0$; the power is applied after thresholding and any upsampling. By default it is applied to both the reference and each shifted candidate, and a separate setting restricts it to the shifted candidate. The equations above are written for $p=1$, where the mapping has no effect. For $p\neq1$, every thresholded intensity in $D_{ij}$, $M_{ij}$, and $J_{ij}$ is read as its powered value. An exponent above one raises the weight of bright pixels relative to dim ones, so the selected displacements tend to follow bright structure, possibly at the expense of dim features; an exponent below one compresses that contrast. The power affects only which displacements are selected. The global stage, the unthresholded views that are warped, and both averages use the original intensities. Non-finite values in the powered copies are set to zero.
+The local score can also use powered matching intensities. Before scoring, each value $z$ of the thresholded copies $\widetilde R^\ell$ and $\widetilde V^g_{ij,s}$ is replaced by $\operatorname{sign}(z)\,|z|^{\beta}$ for a chosen exponent $\beta>0$; the power is applied after thresholding and any upsampling. By default it is applied to both the reference and each shifted candidate, and a separate setting restricts it to the shifted candidate. The equations above are written for $\beta=1$, where the mapping has no effect. For $\beta\neq1$, every thresholded intensity in $D_{ij}$, $M_{ij}$, and $J_{ij}$ is read as its powered value. An exponent above one raises the weight of bright pixels relative to dim ones, so the selected displacements tend to follow bright structure, possibly at the expense of dim features; an exponent below one compresses that contrast. The power affects only which displacements are selected. The global stage, the unthresholded views that are warped, and both averages use the original intensities. Non-finite values in the powered copies are set to zero.
 
 Before selecting an index, the code rescales each pixel's scores across candidate shifts. This preserves the maximizing shift when the finite score range exceeds $10^{-12}$. For a finite range no larger than $10^{-12}$, all candidates receive the same normalized score, and an exact tie selects the first candidate in array order. A separate check sets the displacement to zero when the absolute raw intensity score is finite and no larger than $10^{-12}$ for every candidate. For a blank view, $M_{ij}=0$ and the denominator can vanish.
 
@@ -79,7 +97,7 @@ The displacement field $d^\ell_{ij}$ warps the unthresholded globally aligned vi
     \qquad I_{\mathrm{rect}}(y,x)=\frac{1}{K^2}\sum_{i=1}^{K}\sum_{j=1}^{K}V^\ell_{ij}(y,x).
 \end{equation}
 
-Figure~\ref{fig:single-view-alignment} follows one noncentral view through both stages and connects the image changes to the displacement fields. Each arrow starts at a location in the view being warped and ends at the output position where the warp places that content, so it points in the direction the content moves. Two regions of the same view show that the global translation is identical in both, whereas the local displacement differs. The warp implements this by reading, for each output pixel $p$, the intensity at the source location $p-d^\ell(p)$. A full-view panel shows where the two regions lie in the scene.
+Figure~\ref{fig:single-view-alignment} follows one noncentral view through both stages and connects the image changes to the displacement fields. Each arrow starts at a location in the view being warped and ends at the output position where the warp places that content, so it points in the direction the content moves. Two regions of the same view show that the global translation is identical in both, whereas the local displacement differs. The warp implements this by reading, for each output pixel $(y,x)$, the intensity at the source location $(y,x)-d^\ell_{ij}(y,x)$. A full-view panel shows where the two regions lie in the scene.
 
 
 Thus, $G$ and $I_{\mathrm{rect}}$ are averages of the same views at successive alignment stages. Comparing them within one run assesses the added effect of local refinement.

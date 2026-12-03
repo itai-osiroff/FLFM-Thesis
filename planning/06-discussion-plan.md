@@ -2,7 +2,7 @@
 
 > **Status:** active — structure approved by the supervisor (2026-11-29); paragraph plan revised by the author 2026-12-02; opening and 6.1 drafted 2026-12-02
 >
-> **Reviewed:** 2026-12-03 (6.1 and 6.2 wording, item 20); 2026-12-03 (6.3 cut to its cap, item 19); 2026-12-03 (scientific review fixes, item 18; Decision 8 gel wording changed); 2026-12-03 (6.3 revised after the author's review); 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
+> **Reviewed:** 2026-12-03 (review items 11, 16, 18-20, item 22); 2026-12-03 (review items 6, 9, 10, item 21); 2026-12-03 (6.1 and 6.2 wording, item 20); 2026-12-03 (6.3 cut to its cap, item 19); 2026-12-03 (scientific review fixes, item 18; Decision 8 gel wording changed); 2026-12-03 (6.3 revised after the author's review); 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
 >
 > **Target:** [06_discussion_and_conclusions.tex](../overleaf/main/06_discussion_and_conclusions.tex) (still the template placeholder)
 >
@@ -316,6 +316,28 @@ these four scenes" (claim tracker).
     capture's own aberration, the scene in place of the guide star). ¶4:
     shift-only correction called the main limitation, not a trade-off.
     6.1 about 496 of 550, 6.2 about 451 of 560, chapter about 1,616.
+
+21. **Review items 6, 9 and 10** (author, 2026-12-03). 6.2 ¶1: "avoids both
+    the artifacts of an inaccurate PSF and the noise that the inversion
+    amplifies", without naming deconvolution and the PSF twice. 6.1 ¶4: the
+    local stage matches every aligned view to $G$ (Ch. 4); "This order
+    resembles" replaces "thus mirror"; "a single corrector in the pupil"; the
+    isoplanatic patch no longer redefined (Ch. 2); the "no corrector, no
+    repeated measurement" clause left to 6.2. 6.2 ¶5 ends by pointing to the
+    future work instead of a second "natural next step". Headings and the
+    placement of the closing paragraph stay as they are (author, review
+    item 12).
+
+22. **Review items 11, 16, 18-20** (author, 2026-12-03). 6.3: the
+    sectioning paragraph moved directly after the 3D paragraph, as the second
+    route to 3D scenes, so the order follows the lead-in and puts structured
+    illumination second (supervisor, 2026-11-29); its last sentence (less
+    contrast than beads) now leads into realistic samples. Opening: "over the
+    methods of Chapter 2". 6.1 ¶1: the gel described once (¶2). 6.1 ¶2-¶3:
+    the stages "act on" the shared and varying parts, the global stage "only
+    by shifting the views", so the text does not claim full correction.
+    Sectioning: "one capture per layer, or three per layer with the grid".
+    Review item 17 declined (author).
 
 ## Shared-aberration argument (kept outside the thesis body; audited 2026-12-02)
 

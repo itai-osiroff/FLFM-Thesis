@@ -2,7 +2,7 @@
 
 > **Status:** active (review list; tick items as they are resolved)
 >
-> **Reviewed:** 2026-12-03 (C3-04 to C3-07 done; A1 274/270 and A2 278/270 now over their section caps, Part A within its total); 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (C3-01 to C3-03 done; B1 now 266 words against 229); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
+> **Reviewed:** 2026-12-03 (C3-08 to C3-12 done; A2 back to 233/270, A3 338/363, B1 290/229 before the C3-14 closing, 346 with it); 2026-12-03 (C3-04 to C3-07 done; A1 274/270 and A2 278/270 now over their section caps, Part A within its total); 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (C3-01 to C3-03 done; B1 now 266 words against 229); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
 
 Target: [03_light_field_microscope.tex](../overleaf/main/03_light_field_microscope.tex).
 Line numbers refer to the file at commit `6c559d6`. Budget authority:
@@ -66,7 +66,7 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
 
 ## B. Cross-linkage
 
-- [ ] **C3-08** Missing links out of the chapter.
+- [x] **C3-08** (done 2026-12-03: (a) 3.2 opens "A light-field microscope records the direction of the rays with a microlens array, at the cost of spatial resolution (Section 2.3)", the microlens-LFM and trade-off sentences cut; (b) B1 "Appendix C gives the parts, the limits behind each choice and the design table (Table C.1)"; (c) covered by the Appendix B.2 pointers added for C3-04 and C3-05, and no pointer to B.3, which holds the pixel term the body leaves out (2026-11-25 decision); (d) Appendix C.1: the spot is "sized to light the 550 µm field of view: about 500 µm across at the focal plane in the design, or about 550 µm when the design includes a 0.15 mm coverslip", from the illumination ray trace in `research-context/physical-system-composition.md`) Missing links out of the chapter.
   (a) Chapter 2: never referenced. The first two sentences of 3.2 (`:39`,
   microlens-based LFM and its spatial-angular trade-off) repeat Section 2.3 and
   Chapter 1. Replace them with "As described in Section 2.3, ..." (about -30
@@ -78,22 +78,22 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
   and the whole-view fill (covers C3-04b and C3-05).
   (d) Side check: Appendix C.1 says the 500 µm illumination spot "covers the
   field of view", but B1 images about 550 µm. Reconcile the wording there.
-- [ ] **C3-09** Parallax in proportion to the view's position. Chapter 4
+- [x] **C3-09** (done 2026-12-03: a view sees the emitters along rays at $\theta$, with $\sin\theta$ proportional to the distance of its sub-aperture from the pupil center, displaced by $\Delta z\tan\theta$; the parallax is zero in the central view, grows with that distance, in proportion to it paraxially, and is largest in the outermost view; Chapters 4 and 6 unchanged, now consistent) Parallax in proportion to the view's position. Chapter 4
   (`04_image_reconstruction.tex:19`, "the parallax of Section 3.3") and
   Chapter 6 (`06_discussion_and_conclusions.tex:38`) cite Section 3.3 for shifts
   that grow with the view's position, but 3.3 treats only the outermost view.
   Add one clause at `:75`: a view at angle $\theta$ sees the displacement
   $\Delta z\tan\theta$, largest in the outermost view. About +15 words.
-- [ ] **C3-10** "$N$ views" is ambiguous. $N$ counts views across the pupil
+- [x] **C3-10** (done 2026-12-03, author: "$N\times N$ views": the definition adds "so that the array forms $N\times N$ views"; "the number of views across the pupil"; "For $7\times7$ views"; "We chose $N=7$, that is, $7\times7$ views"; "Seven views across the 22.5 mm pupil image"; "Across the projected pupil, the $N$ views together span ...") "$N$ views" is ambiguous. $N$ counts views across the pupil
   (49 views in total; Chapter 4 uses $K\times K$ and $K^2$), but the text says
   "the number of views the FLFM produces" (`:56`), "For $N=7$ views" (`:98`),
   "We chose $N=7$ views" and "Seven views over the 22.5 mm pupil image"
   (`:142`). Write "views across the pupil" or "$7\times7$ views" at each.
-- [ ] **C3-11** One name for the comparison microscope. "Conventional" (3.1,
+- [x] **C3-11** (done 2026-12-03, author: "conventional" is the name: six uses in Chapter 3 and one in Appendix B.2; kept the defining "conventional wide-field fluorescence microscope" in 3.1, and "wide-field" in Chapters 2 and 6, where it names the imaging modality against scanning or confocal) One name for the comparison microscope. "Conventional" (3.1,
   Chapter 5) against "wide-field microscope" (`:56`, `:66`, `:75`, `:92`, `:98`)
   and "traditional microscope" (`:142`). The FLFM is itself wide-field, so use
   "conventional microscope" throughout.
-- [ ] **C3-12** Unused notation (`:41`). $(x_o,y_o)$, the sign of $z$ and
+- [x] **C3-12** (done 2026-12-03: sentence cut; nothing moved, since Chapter 4 and Appendix A work in pixel coordinates $(y,x)$ and use neither) Unused notation (`:41`). $(x_o,y_o)$, the sign of $z$ and
   $(u,v)$ are defined and never used anywhere in the thesis. Cut the sentence
   (about -35 words).
 

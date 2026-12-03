@@ -1,7 +1,7 @@
 \chapter{System and acquisition details}
 \label{app:system}
 
-This appendix records the hardware of our instrument, the limits behind the design choices of \cref{sec:design-parameters}, how the samples were prepared and the views extracted, and the settings of each capture. None of it is needed to follow the main text.
+This appendix records the hardware of our instrument, the limits behind the design choices of \cref{sec:design-parameters} and the design as a table, how the samples were prepared and the views extracted, and the settings of each capture. None of it is needed to follow the main text.
 
 \section{Optical layout}
 \label{sec:app-optical-layout}
@@ -26,13 +26,52 @@ All lenses are 2-inch achromats. The part numbers of the tube lens and the 400~m
     f_{MLA} \le \frac{d_{MLA}\,f_{FL}}{FOV\,M} = \frac{3\cdot750}{0.55\cdot50}\ \mathrm{mm} \approx 82~\mathrm{mm}.
     \label{eq:app-fmla-cap}
 \end{equation}
-Amus offers 55~mm lenslets at a 3~mm pitch, so the field fills about two thirds of each view's cell (\cref{sec:app-sampling}) and the sampling drops from about 1.9 to about 1.3.
+Advanced Microoptics Systems offers 55~mm lenslets at a 3~mm pitch, so the field fills about two thirds of each view's cell (\cref{sec:app-sampling}) and the sampling drops from about 1.9 to about 1.3.
 
 \paragraph{Objective field.} With a field number of 25~mm, the objective's own field is about $25/40\approx0.63$~mm, which exceeds the 550~$\mu$m of our design and is below the 818~$\mu$m no-overlap limit of the lenslets.
 
 \paragraph{Fourier lens.} The pupil image and the image of the field both pass through the Fourier lens. A 2-inch lens of diameter $D_{opt}=50.8$~mm therefore requires $D_{proj}+M\,FOV\le D_{opt}$, which with a 550~$\mu$m field limits the pupil image to about 23.3~mm. Since $D_{proj}=2\,NA\,f_{FL}/M$, this caps $f_{FL}$ at about 777~mm; the stock 750~mm lens nearly fills the cap, giving $D_{proj}=22.5$~mm and a footprint of 50.0~mm.
 
 \paragraph{Vignetting.} The emission filters sit on the mount of the Fourier lens, so the light meets them with practically the same 50.0~mm footprint. This exceeds the minimum specified clear aperture of a 2-inch achromat (45.7~mm) and of the filters (45.2~mm), so the outermost views lose part of the field edge. We observed this in the data: the outermost views show a smaller field than the central ones. The loss was not measured.
+
+\section{The design chain as a table}
+\label{sec:app-design-table}
+
+\Cref{tab:design-parameters} lists the design of \cref{sec:design-parameters} step by step: the relation behind each step and the value it gave in our instrument.
+
+\begin{table}[tbp]
+    \centering
+    \caption{The design of our instrument as a sequence: what was given, the choice of $N$, the choice of field and sampling, and the values as built. Paraxial relations; every number is a design value, not a measurement.}
+    \label{tab:design-parameters}
+    \small
+    \begin{tabular}{@{}p{\dimexpr0.23\linewidth-1.5\tabcolsep\relax}p{\dimexpr0.29\linewidth-1.5\tabcolsep\relax}p{\dimexpr0.315\linewidth-1.5\tabcolsep\relax}p{\dimexpr0.165\linewidth-1.5\tabcolsep\relax}@{}}
+        \toprule
+        Quantity & Set by & Relation & Ours \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Given}} \\
+        \raggedright Objective $NA$, $f_{obj}$ & \raggedright hardware & $\Delta x_o$, $\Delta z_o$, Eq.~\eqref{eq:conventional} & 0.75, 5~mm \\
+        \raggedright Wavelength $\lambda$ & \raggedright fluorophore & & 515~nm \\
+        \raggedright Tube lens $f_{TL}$, magnification $M$ & \raggedright room after the objective & $M=f_{TL}/f_{obj}$ & 250~mm, 50 \\
+        \raggedright Fourier lens $f_{FL}$, pupil image $D_{proj}$ & \raggedright table room; the pupil image and the field share the 2-inch lens (\cref{sec:app-design-limits}) & $D_{proj}=2NA\,f_{FL}/M\le D_{opt}-M\,FOV$ & 750~mm (cap 777), 22.5~mm \\
+        \raggedright Camera pixel $P$, count $N_{px}$ & \raggedright off-the-shelf camera & $D_{cam}=N_{px}P$ & 2.74~$\mu$m, 4600 (12.6~mm) \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Choice: the number of views}} \\
+        \raggedright Views across the pupil $N$ (odd) & \raggedright wavefront sampling against the resolution of a view & $NA_{view}\approx NA/N$ & 7, 0.1 \\
+        \raggedright Lenslet pitch $d_{MLA}$ & \raggedright the pupil image divided into $N$ views; stock array & $d_{MLA}\approx D_{proj}/N$,\newline $NA_{view}=M\,d_{MLA}/(2f_{FL})$, Eq.~\eqref{eq:app-lateral-focal} & 3~mm (3.2 ideal) \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Choice: the field and its sampling}} \\
+        \raggedright Sampling target $\alpha$ & \raggedright top of $1\le\alpha\le2$ & $\alpha=\Delta x_{LF}/p$ & 2 \\
+        \raggedright Camera relay $M_{cam}$, sensor fill $\eta$ & \raggedright stock lenses; the pupil image fits the sensor & $\eta=M_{cam}D_{proj}/D_{cam}\le1$ & 0.375, 0.67 \\
+        \raggedright Field $FOV$ & \raggedright the sampling target (Eq.~\eqref{eq:app-sampling}) & $\alpha=\eta\kappa\,N_{px}\Delta x_o/FOV$ & 530~$\mu$m allowed, 550~$\mu$m imaged \\
+        \raggedright Lenslet focal length $f_{MLA}$ & \raggedright views must not overlap; stock at the 3~mm pitch & $f_{MLA}\le d_{MLA}f_{FL}/(FOV\,M)$ & 55~mm (cap 82) \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{As built}} \\
+        \raggedright Maximal field $FOV_{max}$, filled fraction $\kappa$ & \raggedright $f_{MLA}$ below its cap leaves a guard band & $FOV_{max}=d_{MLA}f_{FL}/(f_{MLA}M)$,\newline $\kappa=FOV/FOV_{max}$ & 818~$\mu$m, 0.67 \\
+        \raggedright Magnification $M_T$, object pixel $p$ & \raggedright the full path & $M_T=M\,f_{MLA}M_{cam}/f_{FL}$,\newline $p=P/M_T$ & 1.38, 1.99~$\mu$m \\
+        \raggedright Sampling $\alpha$ & \raggedright all of the above & $\alpha=\Delta x_{LF}/p$ & 1.29 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \section{Samples}
 \label{sec:app-samples}
@@ -88,45 +127,6 @@ The physical array has $10\times10$ lenslets, but only a $K\times K$ grid of vie
         \Cref{fig:trio-eyedrop-dense7} & 152 to 13407 & minimum to maximum \\
         \Cref{fig:trio-chicken-sparse} & 483.6 to 7808, gamma 1.1 & 0 to 4161 \\
         \Cref{fig:trio-chicken-dense} & 961.7 to 16740 & 213.4 to 3911 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\section{The design chain as a table}
-\label{sec:app-design-table}
-
-\Cref{tab:design-parameters} lists the design of \cref{sec:design-parameters} step by step: the relation behind each step and the value it gave in our instrument.
-
-\begin{table}[tbp]
-    \centering
-    \caption{The design of our instrument as a sequence: what was given, the choice of $N$, the choice of field and sampling, and the values as built. Paraxial relations; every number is a design value, not a measurement.}
-    \label{tab:design-parameters}
-    \small
-    \begin{tabular}{@{}p{0.21\textwidth}p{0.27\textwidth}p{0.29\textwidth}p{0.15\textwidth}@{}}
-        \toprule
-        Quantity & Set by & Relation & Ours \\
-        \midrule
-        \multicolumn{4}{@{}l}{\textit{Given}} \\
-        \raggedright Objective $NA$, $f_{obj}$ & \raggedright hardware & $\Delta x_o$, $\Delta z_o$, Eq.~\eqref{eq:conventional} & 0.75, 5~mm \\
-        \raggedright Wavelength $\lambda$ & \raggedright fluorophore & & 515~nm \\
-        \raggedright Tube lens $f_{TL}$, magnification $M$ & \raggedright room after the objective & $M=f_{TL}/f_{obj}$ & 250~mm, 50 \\
-        \raggedright Fourier lens $f_{FL}$, pupil image $D_{proj}$ & \raggedright table room; the pupil image and the field share the 2-inch lens (\cref{sec:app-design-limits}) & $D_{proj}=2NA\,f_{FL}/M\le D_{opt}-M\,FOV$ & 750~mm (cap 777), 22.5~mm \\
-        \raggedright Camera pixel $P$, count $N_{px}$ & \raggedright off-the-shelf camera & $D_{cam}=N_{px}P$ & 2.74~$\mu$m, 4600 (12.6~mm) \\
-        \midrule
-        \multicolumn{4}{@{}l}{\textit{Choice: the number of views}} \\
-        \raggedright Views across the pupil $N$ (odd) & \raggedright wavefront sampling against the resolution of a view & $NA_{view}\approx NA/N$ & 7, 0.1 \\
-        \raggedright Lenslet pitch $d_{MLA}$ & \raggedright the pupil image divided into $N$ views; stock array & $d_{MLA}\approx D_{proj}/N$,\newline $NA_{view}=M\,d_{MLA}/(2f_{FL})$, Eq.~\eqref{eq:app-lateral-focal} & 3~mm (3.2 ideal) \\
-        \midrule
-        \multicolumn{4}{@{}l}{\textit{Choice: the field and its sampling}} \\
-        \raggedright Sampling target $\alpha$ & \raggedright top of $1\le\alpha\le2$ & $\alpha=\Delta x_{LF}/p$ & 2 \\
-        \raggedright Camera relay $M_{cam}$, sensor fill $\eta$ & \raggedright stock lenses; the pupil image fits the sensor & $\eta=M_{cam}D_{proj}/D_{cam}\le1$ & 0.375, 0.67 \\
-        \raggedright Field $FOV$ & \raggedright the sampling target (Eq.~\eqref{eq:app-sampling}) & $\alpha=\eta\kappa\,N_{px}\Delta x_o/FOV$ & 530~$\mu$m allowed, 550~$\mu$m imaged \\
-        \raggedright Lenslet focal length $f_{MLA}$ & \raggedright views must not overlap; stock at the 3~mm pitch & $f_{MLA}\le d_{MLA}f_{FL}/(FOV\,M)$ & 55~mm (cap 82) \\
-        \midrule
-        \multicolumn{4}{@{}l}{\textit{As built}} \\
-        \raggedright Maximal field $FOV_{max}$, filled fraction $\kappa$ & \raggedright $f_{MLA}$ below its cap leaves a guard band & $FOV_{max}=d_{MLA}f_{FL}/(f_{MLA}M)$,\newline $\kappa=FOV/FOV_{max}$ & 818~$\mu$m, 0.67 \\
-        \raggedright Magnification $M_T$, object pixel $p$ & \raggedright the full path & $M_T=M\,f_{MLA}M_{cam}/f_{FL}$,\newline $p=P/M_T$ & 1.38, 1.99~$\mu$m \\
-        \raggedright Sampling $\alpha$ & \raggedright all of the above & $\alpha=\Delta x_{LF}/p$ & 1.29 \\
         \bottomrule
     \end{tabular}
 \end{table}

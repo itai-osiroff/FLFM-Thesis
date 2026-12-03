@@ -18,7 +18,7 @@
 A Fourier light-field microscope divides the objective's pupil among small lenslets and records one view through each. This chapter derives what these views gain in depth and cost in resolution and field of view, and how these trade-offs set the design of our instrument.
 
 % ------------------------------------------------------------------ A1
-\section{Reminders: the conventional microscope}
+\section{The conventional microscope}
 \label{sec:conventional-reminders}
 
 Consider a conventional wide-field fluorescence microscope whose objective has numerical aperture $NA$, imaging emission of wavelength $\lambda$. We describe it by its lateral resolution $\Delta x_o$, its axial resolution $\Delta z_o$, and its depth of field $\mathrm{Range}_{z,o}$, using the criteria of Goodman \cite[pp.~217--218, 231--233]{goodman2017fourierOptics} for a square pupil, to match the square lenslets of \cref{sec:flfm-principle}. Two incoherent point sources are resolved when their separation reaches the Rayleigh distance with the circular-pupil factor 1.22 replaced by unity, and the depth of field is the defocus at which the geometric blur equals this distance. Taking both sides of focus and referring the result to object space, for a dry objective,
@@ -50,7 +50,7 @@ Designing an FLFM therefore starts from two choices: $N$, and the field of view 
 \end{figure}
 
 % ------------------------------------------------------------------ A3
-\section{Resolution and depth of field in factors of $N$}
+\section{Resolution and depth of field of the views}
 \label{sec:factors-of-n}
 
 As discussed in \cref{sec:flfm-principle}, the resolution of FLFM differs from the corresponding conventional microscope mainly through $N$, the number of views across the pupil. In Eq.~\eqref{eq:factors-of-n} the tradeoff is apparent: the more views produced, the coarser each one is. The axial resolution scales like the lateral one, by $N$, while the depth of field (DOF), or range that is imaged well, scales with $N^2$, so $N$ different planes can be resolved using a single capture of the FLFM system.
@@ -96,7 +96,7 @@ Like the lateral resolution, the depth of field of the FLFM follows from that of
 This is the diffraction limit of each view. For $7\times7$ views that exactly fill our objective's pupil, the depth of field grows from about 0.46~$\mu$m in the equivalent conventional microscope to about 22.4~$\mu$m in each view, and one capture separates seven depth planes.
 
 % ------------------------------------------------------------------ A4
-\section{Field of view and sensor specifications}
+\section{Field of view and sampling}
 \label{sec:fov-sensor-spec}
 
 Having chosen $N$, we follow the full light path of \cref{fig:flfm-full-path} from the objective to the sensor. Each component fixes one design quantity: the pupil relay sets the lenslet pitch, the lenslets their focal length, and the camera the field of view.

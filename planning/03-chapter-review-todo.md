@@ -122,13 +122,16 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
   that $N$ cancels: at fixed sampling the field does not depend on the number of
   views. The current "for a given $N$" hides this; Appendix B.1 already makes the
   point. About +10 words.
-- [ ] **C3-17** Section titles. 3.1 "Reminders: the conventional microscope":
+- [x] **C3-17** Section titles. 3.1 "Reminders: the conventional microscope":
   drop "Reminders". 3.3 "Resolution and depth of field in factors of $N$": the
   idiom is unusual and the math triggers two hyperref warnings in `thesis.log`
   (use, for example, "Resolution and depth of field of the views", or
   `\texorpdfstring`). 3.4 "Field of view and sensor specifications": the section
   specifies no sensor; the plan calls it "Field of view and sampling". 3.5 is
   fine. The chapter title is fixed by the structure file.
+  Done 2026-12-03: "The conventional microscope", "Resolution and depth of
+  field of the views", "Field of view and sampling"; labels unchanged; the
+  hyperref warnings are gone.
 
 ## D. Equations and notation
 

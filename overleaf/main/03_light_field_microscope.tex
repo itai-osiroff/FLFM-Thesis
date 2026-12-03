@@ -21,7 +21,7 @@ This chapter starts from the conventional microscope and derives what the views 
 \section{Reminders: the conventional microscope}
 \label{sec:conventional-reminders}
 
-Consider a conventional wide-field fluorescence microscope whose objective has numerical aperture $NA$, imaging emission of wavelength $\lambda$. We describe it by its lateral resolution $\Delta x_o$, its axial resolution $\Delta z_o$, and its depth of field $\mathrm{Range}_{z,o}$, using the criteria of Goodman for a square pupil \cite[pp.~217--218, 231--233]{goodman2017fourierOptics}. Two incoherent point sources are resolved when their separation reaches the Rayleigh distance with the circular-pupil factor 1.22 replaced by unity, and the depth of field is the defocus at which the geometric blur equals this distance. Taking both sides of focus and referring the result to object space, for a dry objective,
+Consider a conventional wide-field fluorescence microscope whose objective has numerical aperture $NA$, imaging emission of wavelength $\lambda$. We describe it by its lateral resolution $\Delta x_o$, its axial resolution $\Delta z_o$, and its depth of field $\mathrm{Range}_{z,o}$, using the criteria of Goodman \cite[pp.~217--218, 231--233]{goodman2017fourierOptics} for a square pupil, to match the square lenslets of \cref{sec:flfm-principle}. Two incoherent point sources are resolved when their separation reaches the Rayleigh distance with the circular-pupil factor 1.22 replaced by unity, and the depth of field is the defocus at which the geometric blur equals this distance. Taking both sides of focus and referring the result to object space, for a dry objective,
 \begin{equation}
     \Delta x_o = \frac{\lambda}{2\,NA}, \qquad
     \Delta z_o = \mathrm{Range}_{z,o} = \frac{\lambda}{2\,NA^2}.
@@ -38,7 +38,7 @@ Equation~\eqref{eq:conventional} implies that narrowing the aperture deepens the
 
 In microlens-based LFM, a microlens array at an image plane lets the camera record local angular samples of the light in a single exposure \cite{levoy2006lightFieldMicroscopy,levoy2009recordingControlling4d,broxton2013waveOpticsLfm}. The price is a spatial--angular sampling trade-off: more angular samples leave fewer spatial samples per view. Fourier light-field microscopy (FLFM) instead places the lenslet array at a plane conjugate to the pupil of the objective \cite{guo2019fourierLightField}. Each lenslet then passes one square sub-aperture of the pupil and forms one view, so the system is a set of small-aperture microscopes looking at the same specimen from different directions. In the idealized path of \cref{fig:flfm-path}, the array sits in the back pupil of the objective and the sensor in the focal plane of the lenslets; the relays that a real instrument needs are added in \cref{sec:fov-sensor-spec}.
 
-We denote by $N$ the number of whole views across the pupil, an odd integer when the array is centered on the optical axis. We denote by $NA_{view}=NA\,d_{MLA}/D_{pupil}$ the numerical aperture of one sub-aperture, where $d_{MLA}$ is the lenslet pitch and $D_{pupil}=2NA\,f_{obj}$ the diameter of the back pupil, with $f_{obj}$ the focal length of the objective. Each view sees roughly one $N$-th of the pupil, so $NA_{view}\approx NA/N$, about 0.1 for our setup. The coordinates $(x_o,y_o)$ lie on the nominal specimen plane $z=0$, with $z$ positive toward the objective, and $(u,v)$ lie on the pupil plane, with axes along the lenslet grid.
+We denote by $N$ the number of whole views across the pupil, an odd integer when the array is centered on the optical axis. We denote by $NA_{view}=NA\,d_{MLA}/D_{pupil}$ the numerical aperture of one sub-aperture, where $d_{MLA}$ is the lenslet pitch and $D_{pupil}=2NA\,f_{obj}$ the diameter of the back pupil, with $f_{obj}$ the focal length of the objective. For simplicity, we assume that the $N$ lenslets exactly fill the pupil, so that $NA_{view}=NA/N$, about 0.1 for our setup (Appendix~\ref{sec:app-resolution} treats a partial fill). The coordinates $(x_o,y_o)$ lie on the nominal specimen plane $z=0$, with $z$ positive toward the objective, and $(u,v)$ lie on the pupil plane, with axes along the lenslet grid.
 
 Designing an FLFM therefore starts from two choices: $N$, and the field of view (FOV), the specimen width each view records. $N$ sets its performance, and the field, with the given hardware, sets the optics that realize it.
 
@@ -63,16 +63,14 @@ As discussed in \cref{sec:flfm-principle}, the resolution of FLFM differs from t
     \frac{\mathrm{Range}_{z,LF}}{\Delta z_{LF}} = N \quad \text{separable depth planes} \notag
 \end{gather}
 
-Each view is a wide-field microscope with a square aperture of numerical aperture $NA_{view}\approx NA/N$. Replacing $NA$ by $NA_{view}$ in Eq.~\eqref{eq:conventional} gives its lateral resolution:
+Each view is a wide-field microscope with a square aperture of numerical aperture $NA_{view}=NA/N$ \cite[p.~25585]{guo2019fourierLightField}. Replacing $NA$ by $NA_{view}$ in Eq.~\eqref{eq:conventional} gives its lateral resolution:
 
 \begin{equation}
-    NA_{view} \approx \frac{NA}{N}
-    \quad\Rightarrow\quad
     \Delta x_{LF} = \frac{\lambda}{2\,NA_{view}} = \frac{N\lambda}{2\,NA} = N\,\Delta x_o
     \label{eq:lateral-lf}
 \end{equation}
 
-The axial resolution follows from parallax (\cref{fig:axial-parallax}). Two point emitters on the optical axis, $\Delta z$ apart, are seen by the outermost view along rays up to $\theta_{max}$, the largest angle the objective accepts, $\sin\theta_{max}\approx NA=N\,NA_{view}$, since the $N$ views of width $2NA_{view}$ in $\sin\theta$ fill the pupil. In this view the emitters appear displaced by $\Delta z\tan\theta_{max}$ at the focal plane, and they are resolved when this displacement reaches $\Delta x_{LF}$. Taking $\tan\theta_{max}\approx\sin\theta_{max}$ paraxially, Eq.~\eqref{eq:axial-lf} shows that the axial resolution is then $N$ times coarser than in a wide-field microscope.
+The axial resolution follows from parallax (\cref{fig:axial-parallax}). Two point emitters on the optical axis, $\Delta z$ apart, are seen by the outermost view along rays up to $\theta_{max}$, the largest angle the objective accepts, with $\sin\theta_{max}\approx NA=N\,NA_{view}$. In this view the emitters appear displaced by $\Delta z\tan\theta_{max}$ at the focal plane \cite[p.~14]{cong2017xlfmZebrafish}, and they are resolved when this displacement reaches $\Delta x_{LF}$ \cite[p.~25586]{guo2019fourierLightField}. In the paraxial approximation, $\tan\theta_{max}\approx\sin\theta_{max}$, and Eq.~\eqref{eq:axial-lf} shows that the axial resolution is then $N$ times coarser than in a wide-field microscope. At $NA=0.75$, $\tan\theta_{max}$ exceeds $\sin\theta_{max}$ by half, so this estimate is conservative (Appendix~\ref{sec:app-resolution}).
 
 \begin{equation}
     \Delta z_{LF} = \frac{\Delta x_{LF}}{\tan\theta_{max}}
@@ -106,9 +104,9 @@ Having chosen $N$, we divide the pupil among the views, so the lenslet pitch is 
     D_{proj} = \frac{2NA\,f_{FL}}{M},
     \label{eq:d-proj}
 \end{equation}
-where $f_{FL}$ is the focal length of the Fourier lens and $M$ the magnification of the objective and tube lens. The array divides this projected pupil, so the pitch is $d_{MLA}=D_{proj}/N$, and $f_{obj}$ becomes $f_{FL}/M$ in the relations below. This magnification also makes the lenslets practical to build, since in the pupil of our objective they would be about 1~mm across.
+where $f_{FL}$ is the focal length of the Fourier lens and $M$ the magnification of the objective and tube lens \cite[p.~25592]{guo2019fourierLightField}. The array divides this projected pupil, so the pitch is $d_{MLA}=D_{proj}/N$, and $f_{obj}$ becomes $f_{FL}/M$ in the relations below. Since $f_{FL}$ can be chosen, the relay also lets the pitch match an available lenslet array; in the pupil of our objective itself, the lenslets would be about 1~mm across.
 
-Every lenslet forms an image of the whole field (orange bars in \cref{fig:flfm-path}), and neighboring views must not overlap on the sensor. The image of the field, magnified by $f_{MLA}/f_{obj}$ with $f_{MLA}$ the focal length of the lenslets, must therefore fit within one pitch, which bounds the focal length of the lenslets:
+Every lenslet forms an image of the whole field (orange bars in \cref{fig:flfm-path}), and neighboring views must not overlap on the sensor. The image of the field, magnified by $f_{MLA}/f_{obj}$ with $f_{MLA}$ the focal length of the lenslets, must therefore fit within one pitch, which bounds the focal length of the lenslets \cite[p.~25588]{guo2019fourierLightField}:
 \begin{equation}
     FOV\,\frac{f_{MLA}}{f_{obj}} \le d_{MLA}
     \quad\Longleftrightarrow\quad
@@ -117,7 +115,7 @@ Every lenslet forms an image of the whole field (orange bars in \cref{fig:flfm-p
 \end{equation}
 We take $f_{MLA}$ at this bound, so that the image of the field fills its pitch on the sensor and no pixel is left between the views.
 
-The camera, in turn, bounds the field. With each view filling its pitch on the sensor (Eq.~\eqref{eq:fov-mla-f}) and the views filling the sensor, each view spans $N_{px}/N$ of the $N_{px}$ pixels across its short side (\cref{fig:flfm-path}, inset). We denote by $p$ the width of a pixel in object space and by $\alpha=\Delta x_{LF}/p$ the number of pixels per resolution element of a view. We target $1\le\alpha\le2$: the views are already coarse, and an FLFM is chosen for the angular data of a single capture, not for lateral resolution, so pixels beyond $\alpha=2$ would cost field without adding detail. The field of a view is then its pixel count times $p$:
+The camera, in turn, bounds the field. With each view filling its pitch on the sensor (Eq.~\eqref{eq:fov-mla-f}) and the views filling the sensor, each view spans $N_{px}/N$ of the $N_{px}$ pixels across its short side (\cref{fig:flfm-path}, inset). We denote by $p$ the width of a pixel in object space and by $\alpha=\Delta x_{LF}/p$ the number of pixels per resolution element of a view \cite[p.~25582]{guo2019fourierLightField}. We target $1\le\alpha\le2$: the views are already coarse, and an FLFM is chosen for the angular data of a single capture, not for lateral resolution, so pixels beyond $\alpha=2$ would cost field without adding detail. The field of a view is then its pixel count times $p$:
 \begin{equation}
     FOV = \frac{N_{px}\,p}{N} = \frac{\Delta x_{LF}\,N_{px}}{N\,\alpha}.
     \label{eq:fov-pixels}
@@ -143,4 +141,4 @@ We chose $N=7$ views. More views sample the wavefront more finely (\cref{sec:abe
 
 We aimed at $\alpha\approx2$, the top of the targeted range. On our full light path, this sampling allows a field of about 530~$\mu$m (Eq.~\eqref{eq:app-sampling}), and we image about 550~$\mu$m. No overlap then caps $f_{MLA}$ at about 82~mm (Eq.~\eqref{eq:fov-mla-f}). We used stock 55~mm lenslets at the 3~mm pitch. Shorter lenslets form smaller views on the sensor, so the field spans fewer pixels, and $\alpha$ falls to about 1.3, still within the target.
 
-The stock 3~mm pitch fits 7.5 lenslets across the pupil image rather than seven, so $NA_{view}=0.1$, slightly below $NA/7$ (\cref{tab:app-ideal-fill}). Our views therefore have an optical lateral resolution of 2.58~$\mu$m, comparable to the 2~$\mu$m beads in \cref{ch:results}. Their axial resolution (3.4~$\mu$m) and depth of field (25.8~$\mu$m, against 22.4~$\mu$m for the ideal fill) are about 7.5 and 56 times the objective's (Eq.~\eqref{eq:factors-of-n}).
+The stock 3~mm pitch fits 7.5 lenslets across the pupil image rather than seven, so $NA_{view}=0.1$, slightly below $NA/7$ (\cref{tab:app-ideal-fill}). Our views therefore have an optical lateral resolution of 2.58~$\mu$m, comparable to the 2~$\mu$m beads in \cref{ch:results}. Their axial resolution (3.4~$\mu$m) and depth of field (25.8~$\mu$m, against 22.4~$\mu$m for the ideal fill) are about 7.5 and 56 times the objective's (Eq.~\eqref{eq:factors-of-n}, with 7.5 in place of $N$).

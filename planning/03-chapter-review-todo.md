@@ -2,7 +2,7 @@
 
 > **Status:** active (review list; tick items as they are resolved)
 >
-> **Reviewed:** 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (C3-01 to C3-03 done; B1 now 266 words against 229); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
+> **Reviewed:** 2026-12-03 (C3-04 to C3-07 done; A1 274/270 and A2 278/270 now over their section caps, Part A within its total); 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (C3-01 to C3-03 done; B1 now 266 words against 229); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
 
 Target: [03_light_field_microscope.tex](../overleaf/main/03_light_field_microscope.tex).
 Line numbers refer to the file at commit `6c559d6`. Budget authority:
@@ -36,7 +36,7 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
   4 µm at $\alpha\approx1.3$ and calls 2.58 µm the optical value. Write "have an
   optical resolution of 2.58 µm". This respects the 2026-11-25 decision (no
   pixel term in the body; body numbers are optical design values).
-- [ ] **C3-04** Name the two simplifications up front.
+- [x] **C3-04** (done 2026-12-03: "for a square pupil, to match the square lenslets of Section 3.2"; "For simplicity, we assume that the $N$ lenslets exactly fill the pupil, so that $NA_{view}=NA/N$ ... (Appendix B.2 treats a partial fill)"; = used after it, the Eq. 3.3 prefix and the "N views fill the pupil" clause dropped; B1 "with 7.5 in place of $N$") Name the two simplifications up front.
   (a) Square pupil (`:24`): Goodman's square-pupil criteria are used without
   saying why; the objective's pupil is round. "For simplicity, and to match the
   square sub-apertures of the views, we use...".
@@ -47,17 +47,17 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
   sentence ("we assume the $N$ lenslets exactly fill the pupil; Appendix B.2
   treats a non-integer fill"), use = consistently after it, and in B1 say that
   $NA/NA_{view}=7.5$ takes the place of $N$. About +35 words.
-- [ ] **C3-05** Paraxial step at NA 0.75 (`:75`). "Taking
+- [x] **C3-05** (done 2026-12-03: "In the paraxial approximation ... At $NA=0.75$, $\tan\theta_{max}$ exceeds $\sin\theta_{max}$ by half, so this estimate is conservative (Appendix B.2)") Paraxial step at NA 0.75 (`:75`). "Taking
   $\tan\theta_{max}\approx\sin\theta_{max}$ paraxially": at
   $\theta_{max}\approx48.6^\circ$, tan is 1.13 against sin 0.75. Appendix B.2
   quantifies it (3.20 µm paraxial against 2.12 µm). Call the result a
   conservative estimate and point to Appendix B.2. About +10 words.
-- [ ] **C3-06** Uncited design relations. Sections 3.3 and 3.4 cite nothing.
+- [x] **C3-06** (done 2026-12-03, checked in the local PDFs: Guo p. 25585 lateral, p. 25586 axial, p. 25588 no overlap, p. 25592 pupil image, p. 25582 sampling rate; Cong p. 14 displacement $\Delta z\tan\theta$; no citation on the depth of field, whose convention differs from Guo's) Uncited design relations. Sections 3.3 and 3.4 cite nothing.
   The claim tracker (rows 23 to 25) names the inspected sources: Guo 2019
   (App. B, C, D, H) for per-view resolution, depth of field, no overlap and
   sampling; Cong 2017 (PDF p. 14) for $d_z\approx d_{xy}/\tan\theta_{max}$.
   Both keys are in `thesis.bib`. Do not cite Galdón 2022 (not read in full).
-- [ ] **C3-07** Unsupported claim (`:109`): "This magnification also makes the
+- [x] **C3-07** (done 2026-12-03: no source found for lenslet manufacturability; replaced by the design freedom Guo App. H uses: "Since $f_{FL}$ can be chosen, the relay also lets the pitch match an available lenslet array; in the pupil of our objective itself, the lenslets would be about 1 mm across.") Unsupported claim (`:109`): "This magnification also makes the
   lenslets practical to build, since in the pupil of our objective they would be
   about 1 mm across." Arrays of 1 mm pitch are common; the stated first reason
   (the pupil lies inside the objective) already carries the point. Reword (for

@@ -53,32 +53,29 @@ Designing an FLFM therefore starts from two choices: $N$, and the field of view 
 \section{Resolution and depth of field of the views}
 \label{sec:factors-of-n}
 
-As discussed in \cref{sec:flfm-principle}, the resolution of FLFM differs from the corresponding conventional microscope mainly through $N$, the number of views across the pupil. In Eq.~\eqref{eq:factors-of-n} the tradeoff is apparent: the more views produced, the coarser each one is. The axial resolution scales like the lateral one, by $N$, while the depth of field (DOF), or range that is imaged well, scales with $N^2$, so $N$ different planes can be resolved using a single capture of the FLFM system.
-
-\begin{gather}
+The more views divide the pupil, the coarser each view is, but the deeper its focus. Relative to the conventional microscope of Eq.~\eqref{eq:conventional}, the lateral resolution, axial resolution and depth of field of the FLFM are
+\begin{equation}
     \Delta x_{LF} = N\,\Delta x_o, \qquad
     \Delta z_{LF} = N\,\Delta z_o, \qquad
-    \mathrm{Range}_{z,LF} = N^2\,\mathrm{Range}_{z,o}
-    \label{eq:factors-of-n} \\
-    \frac{\mathrm{Range}_{z,LF}}{\Delta z_{LF}} = N \quad \text{separable depth planes} \notag
-\end{gather}
+    \mathrm{Range}_{z,LF} = N^2\,\mathrm{Range}_{z,o}.
+    \label{eq:factors-of-n}
+\end{equation}
 
-Each view is a conventional microscope with a square aperture of numerical aperture $NA_{view}=NA/N$ \cite[p.~25585]{guo2019fourierLightField}. Replacing $NA$ by $NA_{view}$ in Eq.~\eqref{eq:conventional} gives its lateral resolution:
-
+Each view is a conventional microscope of aperture $NA_{view}$ \cite{guo2019fourierLightField}, so Eq.~\eqref{eq:conventional} with $NA_{view}$ in place of $NA$ gives its lateral resolution:
 \begin{equation}
-    \Delta x_{LF} = \frac{\lambda}{2\,NA_{view}} = \frac{N\lambda}{2\,NA} = N\,\Delta x_o
+    \Delta x_{LF} = \frac{\lambda}{2\,NA_{view}} = \frac{N\lambda}{2\,NA} = N\,\Delta x_o.
     \label{eq:lateral-lf}
 \end{equation}
 
-The axial resolution follows from parallax (\cref{fig:axial-parallax}). Consider two point emitters on the optical axis, $\Delta z$ apart. A view sees them along rays at an angle $\theta$ to the axis, with $\sin\theta$ proportional to the distance of its sub-aperture from the center of the pupil, and at the focal plane it sees them displaced by $\Delta z\tan\theta$ \cite[p.~14]{cong2017xlfmZebrafish}. This parallax is zero in the central view and grows with the distance of the sub-aperture from the center, in proportion to it in the paraxial approximation, $\tan\theta\approx\sin\theta$. It is largest in the outermost view, whose rays reach $\theta_{max}$, the largest angle the objective accepts, with $\sin\theta_{max}\approx NA=N\,NA_{view}$. The two emitters are resolved when this largest displacement reaches $\Delta x_{LF}$ \cite[p.~25586]{guo2019fourierLightField}. Applying the paraxial approximation at $\theta_{max}$, Eq.~\eqref{eq:axial-lf} shows that the axial resolution is then $N$ times coarser than in a conventional microscope. At $NA=0.75$, $\tan\theta_{max}$ exceeds $\sin\theta_{max}$ by half, so this estimate is conservative (Appendix~\ref{sec:app-resolution}).
-
+The axial resolution follows from parallax (\cref{fig:axial-parallax}). Consider two point emitters on the optical axis, $\Delta z$ apart. A view sees them along rays at an angle $\theta$ to the axis, and at the focal plane it sees them displaced by $\Delta z\tan\theta$ \cite[p.~14]{cong2017xlfmZebrafish}. Since $\sin\theta$ is proportional to the distance of the view's sub-aperture from the center of the pupil, this parallax is zero in the central view and, in the paraxial approximation $\tan\theta\approx\sin\theta$, grows in proportion to that distance. It is largest in the outermost view, whose rays reach $\theta_{max}$, the largest angle the objective accepts, with $\sin\theta_{max}\approx NA=N\cdot NA_{view}$. The two emitters are resolved when this largest displacement reaches $\Delta x_{LF}$ \cite[p.~25586]{guo2019fourierLightField}. With the paraxial approximation at $\theta_{max}$, the axial resolution is
 \begin{equation}
     \Delta z_{LF} = \frac{\Delta x_{LF}}{\tan\theta_{max}}
     \approx \frac{\Delta x_{LF}}{N\,NA_{view}}
     = \frac{N\lambda}{2\,NA^2}
-    = N\,\Delta z_o
+    = N\,\Delta z_o.
     \label{eq:axial-lf}
 \end{equation}
+At $NA=0.75$, $\tan\theta_{max}$ exceeds $\sin\theta_{max}$ by half, so this estimate is conservative (Appendix~\ref{sec:app-resolution}).
 
 \begin{figure}[tbp]
     \centering
@@ -87,13 +84,12 @@ The axial resolution follows from parallax (\cref{fig:axial-parallax}). Consider
     \label{fig:axial-parallax}
 \end{figure}
 
-Like the lateral resolution, the depth of field of the FLFM follows from that of an equivalent conventional microscope: replacing $NA$ by $NA_{view}$ in Eq.~\eqref{eq:conventional} shows that it grows by $N^2$:
-
+The depth of field of a view follows from Eq.~\eqref{eq:conventional} in the same way as its lateral resolution:
 \begin{equation}
-    \mathrm{Range}_{z,LF} = \frac{\lambda}{2\,NA_{view}^2} = \frac{N^2\lambda}{2\,NA^2} = N^2\,\mathrm{Range}_{z,o}
+    \mathrm{Range}_{z,LF} = \frac{\lambda}{2\,NA_{view}^2} = \frac{N^2\lambda}{2\,NA^2} = N^2\,\mathrm{Range}_{z,o}.
     \label{eq:dof-lf}
 \end{equation}
-This is the diffraction limit of each view. For $7\times7$ views that exactly fill our objective's pupil, the depth of field grows from about 0.46~$\mu$m in the equivalent conventional microscope to about 22.4~$\mu$m in each view, and one capture separates seven depth planes.
+This is the diffraction limit of each view. Unlike in the conventional microscope (\cref{sec:conventional-reminders}), the depth of field is no longer the axial resolution but $N$ times larger, so one capture separates $N$ depth planes. For $7\times7$ views that exactly fill our objective's pupil, the depth of field grows from about 0.46~$\mu$m in the conventional microscope to about 22.4~$\mu$m in each view, while the axial resolution is about 3.2~$\mu$m.
 
 % ------------------------------------------------------------------ A4
 \section{Field of view and sampling}

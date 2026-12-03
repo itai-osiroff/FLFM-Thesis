@@ -2,7 +2,7 @@
 
 > **Status:** active (review list; tick items as they are resolved)
 >
-> **Reviewed:** 2026-12-03 (C3-08 to C3-12 done; A2 back to 233/270, A3 338/363, B1 290/229 before the C3-14 closing, 346 with it); 2026-12-03 (C3-04 to C3-07 done; A1 274/270 and A2 278/270 now over their section caps, Part A within its total); 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (C3-01 to C3-03 done; B1 now 266 words against 229); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
+> **Reviewed:** 2026-12-03 (Part F rechecked after the edits: C3-24 and C3-25 replaced by F1 to F8); 2026-12-03 (C3-18 and C3-23 done: Section 3.3 repetition cut, A3 338 to 288/363); 2026-12-03 (C3-08 to C3-12 done; A2 back to 233/270, A3 338/363, B1 290/229 before the C3-14 closing, 346 with it); 2026-12-03 (C3-04 to C3-07 done; A1 274/270 and A2 278/270 now over their section caps, Part A within its total); 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (C3-01 to C3-03 done; B1 now 266 words against 229); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
 
 Target: [03_light_field_microscope.tex](../overleaf/main/03_light_field_microscope.tex).
 Line numbers refer to the file at commit `6c559d6`. Budget authority:
@@ -135,7 +135,7 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
 
 ## D. Equations and notation
 
-- [ ] **C3-18** Equation hygiene.
+- [x] **C3-18** Done 2026-12-03 (author: "lower the amount of repetition"): (a) already done with C3-04; (b) Eqs. (3.2) to (3.5) punctuated, and the blank lines before the displays in 3.3 dropped; (c) Eq. (3.2) is one line; (d) each statement now appears once: the lead-in names the trade-off without listing the factors; "$N$ times coarser" and "grows by $N^2$" after Eqs. (3.4) and (3.5) cut (the supervisor's rule, plan row A3); "Eq. (3.1) with $NA_{view}$ in place of $NA$" said once, the depth of field "in the same way"; the doubled distance-from-center clause in the parallax paragraph merged; $N$ separable planes said once, after Eq. (3.5), as the answer to 3.1's "the light field separates these two quantities", with the $7\times7$ numbers (22.4 µm depth of field against 3.2 µm axial resolution) in place of "seven depth planes". Section 3.3 338 to 288 words. Equation hygiene.
   (a) Eq. (3.3) repeats "$NA_{view}\approx NA/N\Rightarrow$", stated in the
   sentence before it; drop it.
   (b) Eqs. (3.2) to (3.5) end without punctuation; Eqs. (3.1) and (3.6) to
@@ -174,26 +174,56 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
 
 ## F. Prose
 
-- [ ] **C3-23** Rewrite the 3.3 lead-in (`:56`). It reads in another register:
+- [x] **C3-23** Done 2026-12-03 with C3-18: the lead-in is two sentences into Eq. (3.2); "As discussed", "tradeoff", "the more views produced", "DOF" and "FLFM system" are gone. Rewrite the 3.3 lead-in (`:56`). It reads in another register:
   "As discussed in Section 3.2" (3.2 does not discuss it), "In Eq. (3.2) the
   tradeoff is apparent", "the more views produced", "depth of field (DOF), or
   range that is imaged well" (defined in 3.1; DOF is never used again), "FLFM
   system"; "tradeoff" against "trade-off" at `:39`.
-- [ ] **C3-24** Split the four sentences over 40 words (mean 23.9 against the
-  group's 20 to 21): `:56` (42), `:75` (41), `:104` (47), `:111` (57).
-- [ ] **C3-25** Small wording.
-  "an odd integer when the array is centered on the optical axis" (`:41`): an
-  array centered on a lenslet boundary gives an even $N$; write "when a lenslet
-  is centered on the axis".
-  "Designing an FLFM therefore starts from two choices" (`:43`): "therefore"
-  does not follow from the paragraph before.
-  "across its short side" (`:120`): "across the sensor's short side".
-  "This is the diffraction limit of each view" (`:98`): "This is the depth of
-  field set by diffraction alone" (no pixel term, per the 2026-11-25 decision).
-  B1 (`:140`): "sized for our table" and "The views divide this image; the
-  field divides the camera's pixels" are cryptic.
-  B1 (`:142`): "fine enough to compare the reconstruction with a traditional
-  microscope" is vague about what the comparison needs.
+- [x] **C3-24** Superseded 2026-12-03 by the Part F recheck below: of the four
+  long sentences, only the closing (F1) is left; the other lint hits run across
+  a displayed equation.
+- [ ] **C3-25** Superseded 2026-12-03 by F2 to F7 below ("the sensor's short
+  side" is done; "traditional" became "conventional").
+
+### Part F recheck (2026-12-03, after the C3-01 to C3-23 edits)
+
+Lint now: mean 23.4 words (was 23.9), one real sentence over 40 words.
+Line numbers refer to the working copy of 2026-12-03.
+
+- [ ] **F1** Closing (`:144`, 54 words). Split after "depth of field" and
+  start a new sentence for the parallax. In the last sentence "undoes it" can
+  read as undoing Chapter 4; write "undoes the aberration".
+- [ ] **F2** `:41` "an odd integer when the array is centered on the optical
+  axis, so that the array forms $N\times N$ views". An array centered on a
+  lenslet boundary gives an even $N$, and oddness does not cause the
+  $N\times N$ grid. Write "odd when a lenslet sits on the optical axis" and
+  make the $N\times N$ views a separate clause.
+- [ ] **F3** `:43` "Designing an FLFM therefore starts from two choices":
+  "therefore" does not follow from the fill assumption before it; and in
+  "$N$ sets its performance", "its" has no clear owner. Drop "therefore";
+  write "$N$ sets the performance of the views".
+- [ ] **F4** `:98` "the pupil relay sets the lenslet pitch, the lenslets their
+  focal length, and the camera the field of view". The focal length is set by
+  the no-overlap condition, not by the lenslets, and the camera relay of
+  `:123` is missing from the list. Make the list match the section's four
+  steps: pupil relay sets the pitch, the field sets $f_{MLA}$, the camera relay
+  sets the pixel size, the sensor bounds the field.
+- [ ] **F5** `:92` "This is the diffraction limit of each view." Reads as the
+  lateral limit. Write "This is the depth of field set by diffraction alone"
+  (no pixel term, per the 2026-11-25 decision).
+- [ ] **F6** B1 opening (`:136`). The Appendix C pointer sits between "We start
+  from the objective" and the tube lens, breaking the chain of given parts;
+  move it to the end of the paragraph. "sized for our table" and "The views
+  divide this image; the field divides the camera's pixels" stay cryptic;
+  say what each choice fixes, in plain words.
+- [ ] **F7** `:138` "each stays fine enough to compare the reconstruction with
+  a conventional microscope imaging the same scene" does not say what the
+  comparison needs. Name the criterion (for example, a view resolution of the
+  order of the 2 µm beads, which `:142` already gives), or cut the clause.
+- [ ] **F8** Optional, parallax paragraph (`:70`, six sentences). "A view sees
+  them ... it sees them displaced" repeats "sees", and "the paraxial
+  approximation" is introduced twice. Tighten without losing the
+  $\Delta z\tan\theta$ relation or the citations.
 
 ## G. Budget and bookkeeping
 

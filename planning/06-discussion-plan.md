@@ -2,7 +2,7 @@
 
 > **Status:** active — structure approved by the supervisor (2026-11-29); paragraph plan revised by the author 2026-12-02; opening and 6.1 drafted 2026-12-02
 >
-> **Reviewed:** 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
+> **Reviewed:** 2026-12-03 (6.3 revised after the author's review); 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
 >
 > **Target:** [06_discussion_and_conclusions.tex](../overleaf/main/06_discussion_and_conclusions.tex) (still the template placeholder)
 >
@@ -230,6 +230,40 @@ these four scenes" (claim tracker).
     (25.8 µm), because a depth difference of $\Delta z_{LF}$ already displaces
     two emitters by $\Delta x_{LF}$ in the outermost views. The trade-off and
     the assumptions are now separate paragraphs.
+
+15. **6.3 drafted with the closing paragraph** (2026-12-02, about 460 words of
+    600). Five paragraphs: 3D scenes (parallax vs aberration; aligning to each
+    of the $N$ separable depth planes as a starting point); structured
+    illumination (easier matching, the supervisor's proposal, stated with
+    "could"; sectioning cited to Wilson 2011 and Neil 1997, new bib entry
+    `wilson2011opticalSectioningFluorescence`; tied back to the flat-scene
+    assumption); number of views (central subsets of the same capture, plus
+    arrays of other pitch for a rule for $N$); smaller extensions (richer
+    per-view model, refinement after capture, biological structures); "In
+    summary" closing. Note: a subset of views does not change each view's
+    resolution, so the plan's "trade lateral resolution against angular
+    sampling" was not used for subsets; the resolution side needs arrays of
+    other pitch.
+16. **6.3 revised after the author's review** (2026-12-03, about 590 words of
+    600). A two-sentence lead-in. 3D paragraph no longer says light fields are
+    "mainly" for volumes: it credits both abilities (volume imaging; recording
+    the aberration, as Wu et al. use it), states the flatness requirement
+    ($\Delta z_{LF}\approx3.4~\mu$m) next to the 26 µm depth of field of each
+    view, and proposes the extension. Realistic samples promoted to its own
+    paragraph, second (thin labeled samples under tissue layers of increasing
+    thickness). Structured illumination widened to optical sectioning: light
+    sheet (Liu et al. 2018, a 0.7 µm lattice sheet through a second
+    objective) and structured illumination (Neil 1997), with the matching
+    benefit kept for the pattern. Number of views: subsets of one capture,
+    then simulation for the per-view resolution; arrays of other pitch
+    dropped (replacing MLAs is costly and gives little). Closing names 3D and
+    biological samples as next steps.
+17. **6.3 second revision** (2026-12-03, 600 words of 600). Lead-in names
+    three directions instead of implying unused light-field information. The
+    3D paragraph uses the factor-$N$ relation between $\Delta z_{LF}$ and the
+    depth of field (Ch. 3) instead of numeric values. The sectioning paragraph
+    opens on sectioning as a way to image volumes with the same method, one
+    flat layer at a time.
 
 ## Shared-aberration argument (kept outside the thesis body; audited 2026-12-02)
 

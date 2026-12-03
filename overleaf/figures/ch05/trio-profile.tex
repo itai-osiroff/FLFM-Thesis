@@ -1,16 +1,31 @@
 % Trio figure with a line profile underneath (Chapter 5).
 %
 % \TrioProfile{trio pdf}{pdf width pt}{image left pt}{image right pt}
-%             {inset segments}{profile csv}{x max}
+%             {inset geometry}{profile insets}{inset images}{profile csv}{x max}
 %
 % The trio PDF is placed at 0.9\linewidth, as the other trio figures. Its own
 % PDF coordinates (pt, origin at the lower-left corner of the MediaBox) are
-% reused for the overlay, so each segment is given in the PDF's points.
-% Inset segments: a list of xl/yb/xr/yt/x1/y1/x2/y2 records, one per column:
-% the inset frame (line centers) and that image's fitted segment, both
-% measured from the selected trio PDF and the profile recipe (see
-% research-context/result-provenance/fig_profile_*.yaml). Segments are
-% clipped to their inset.
+% reused for the layout.
+% Profile insets: under each column's cyan inset, a cut of it around the
+% profiled bead pair (from the same image file the trio used), framed in
+% cyan, with the profile segment drawn in yellow. The cyan insets of the
+% trio stay clean. Where the trio leaves empty space under its cyan insets,
+% the cuts sit inside it and the figure does not grow.
+% One record per column, r/u0/v0/u1/v1/u2/v2: the column's right edge in the
+% trio PDF (the cut is right-aligned with it, under the cyan inset); the
+% lower-left corner of the cut; and that image's fitted segment. All are
+% fractions of the inset image (u from the left, v from the bottom); the
+% segment is mapped from the profile recipe through the trio crop,
+% upsampling and zoom region (see
+% research-context/result-provenance/fig_profile_*.yaml) and clipped to the
+% cut.
+% Inset geometry: aspect/width/top/zoom/cut width/cut height/y min: the
+% height/width of the cyan inset image in pixels; the width of a cyan inset
+% in the trio PDF (frame line centers); the top edge of the cuts in the trio
+% PDF; the enlargement of the cuts relative to the cyan insets; the size of
+% the cut as fractions of the inset image (the same in every column); and the
+% lower limit of the plot's intensity axis.
+% Inset images: file prefix; -regular, -global and -final are appended.
 % Image left/right: the outer edges of the three main panels, so the plot
 % axis spans exactly the width of the images above it.
 %
@@ -18,18 +33,25 @@
 % each profile normalized to its own maximum).
 
 \definecolor{profileSegment}{RGB}{255,214,0}
-\definecolor{profileConventional}{gray}{0.55}
+\definecolor{profileConventional}{gray}{0.35}
 \definecolor{profileGlobal}{RGB}{117,112,179}
 \definecolor{profileFinal}{gray}{0}
+
+% Gap between the lowest image or inset and the plot legend, and the plot height.
+\newcommand{\trioPlotGap}{0.95cm}
+\newcommand{\trioPlotHeight}{3.6cm}
+\def\TrioParseGeometry#1/#2/#3/#4/#5/#6/#7\relax{%
+    \def\insetAspect{#1}\def\insetW{#2}\def\insetTop{#3}\def\insetZoom{#4}%
+    \def\cutW{#5}\def\cutH{#6}\def\plotYMin{#7}}
 
 \pgfplotsset{
     trio profile axis/.style={
         scale only axis,
-        height=3.6cm,
+        height=\trioPlotHeight,
         xmin=0,
-        ymin=0, ymax=1.05,
-        ytick={0,0.5,1},
-        yticklabels={0,0.5,1},
+        ymax=1.05,
+        ytick distance=0.2,
+        yticklabel style={/pgf/number format/fixed},
         tick align=outside,
         tick style={black, line width=0.4pt},
         tick label style={font=\footnotesize},
@@ -53,41 +75,64 @@
     },
 }
 
-\newcommand{\TrioProfile}[7]{%
+% \TrioProfileImage{prefix}{1|2|3}: prefix-regular, prefix-global, prefix-final.
+\newcommand{\TrioProfileImage}[2]{%
+    #1-\ifcase#2\or regular\or global\or final\fi}
+
+\newcommand{\TrioProfile}[9]{%
     \begingroup
     \pgfmathsetlengthmacro{\trioW}{0.9\linewidth}%
-    \pgfmathsetmacro{\trioUnit}{0.9\linewidth/#2}% cm-free scale: TeX pt per PDF pt
+    \pgfmathsetmacro{\trioUnit}{0.9\linewidth/#2}% TeX pt per PDF pt
+    \TrioParseGeometry#5\relax
+    % Full inset image as drawn (enlarged), and the cut shown of it.
+    \pgfmathsetmacro{\fullW}{\insetW*\insetZoom}%
+    \pgfmathsetmacro{\fullH}{\fullW*\insetAspect}%
+    \pgfmathsetlengthmacro{\fullWlen}{\fullW*\trioUnit pt}%
+    \pgfmathsetmacro{\cutWidth}{\cutW*\fullW}%
+    \pgfmathsetmacro{\insetBottom}{\insetTop-\cutH*\fullH}%
+    \pgfmathsetmacro{\figureLow}{min(0, \insetBottom)}%
     \begin{tikzpicture}[x=\trioUnit pt, y=\trioUnit pt]
         \node[anchor=south west, inner sep=0pt] (trio) at (0,0)
             {\includegraphics[width=\trioW]{#1}};
-        \foreach \xl/\yl/\xr/\yu/\xa/\ya/\xb/\yc in {#5} {
+        \foreach \cr/\cu/\cv/\ua/\va/\ub/\vb [count=\i] in {#6} {
+            \pgfmathsetmacro{\insetLeft}{\cr-\cutWidth}%
+            % Lower-left corner of the whole (enlarged) inset image.
+            \pgfmathsetmacro{\imageX}{\insetLeft-\cu*\fullW}%
+            \pgfmathsetmacro{\imageY}{\insetBottom-\cv*\fullH}%
             \begin{scope}
-                \clip (\xl,\yl) rectangle (\xr,\yu);
-                \draw[profileSegment, line width=0.7pt, line cap=round]
-                    (\xa,\ya) -- (\xb,\yc);
+                \clip (\insetLeft, \insetBottom) rectangle (\cr, \insetTop);
+                \node[anchor=south west, inner sep=0pt] at (\imageX, \imageY)
+                    {\includegraphics[width=\fullWlen]{\TrioProfileImage{#7}{\i}}};
+                \draw[profileSegment, line width=0.8pt, line cap=round]
+                    ({\imageX+\ua*\fullW}, {\imageY+\va*\fullH}) --
+                    ({\imageX+\ub*\fullW}, {\imageY+\vb*\fullH});
             \end{scope}
+            \draw[cyan, very thick] (\insetLeft, \insetBottom) rectangle (\cr, \insetTop);
         }
         \pgfmathsetlengthmacro{\axisW}{(#4-#3)*\trioUnit pt}%
+        \path (#3, \figureLow) ++(0, -\trioPlotGap) coordinate (axisTop);
         \begin{axis}[
             trio profile axis,
             width=\axisW,
-            xmax=#7,
-            at={(#3,-0.95cm)}, anchor=north west,
+            xmax=#9,
+            ymin=\plotYMin,
+            at={(axisTop)}, anchor=north west,
         ]
-            \addplot[profileConventional, line width=1pt, dashed, dash pattern=on 3.5pt off 2pt]
-                table[x=distance, y=conventional, col sep=comma] {#6};
+            \addplot[profileConventional, line width=1.1pt, dashed, dash pattern=on 4pt off 1.5pt]
+                table[x=distance, y=conventional, col sep=comma] {#8};
             \addlegendentry{Conventional image}
             \addplot[profileGlobal, line width=1pt]
-                table[x=distance, y=global, col sep=comma] {#6};
+                table[x=distance, y=global, col sep=comma] {#8};
             \addlegendentry{After global alignment ($G$)}
             \addplot[profileFinal, line width=1.2pt]
-                table[x=distance, y=final, col sep=comma] {#6};
+                table[x=distance, y=final, col sep=comma] {#8};
             \addlegendentry{After local refinement ($I_{\mathrm{rect}}$)}
         \end{axis}
         % Keep the figure centered on the trio: the axis labels may use the
         % margin the trio PDF leaves around its images.
         \pgfresetboundingbox
-        \path (trio.north west) rectangle ([yshift=-5.6cm]trio.south east);
+        \path (axisTop) ++(0, -\trioPlotHeight-1.05cm) coordinate (figureBottom);
+        \path (trio.north west) rectangle (figureBottom -| trio.south east);
     \end{tikzpicture}%
     \endgroup
 }

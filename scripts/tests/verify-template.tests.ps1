@@ -46,7 +46,7 @@ function New-Fixture {
     }
     $body += '\appendix', '\include{main/a_reconstruction_method}', '\include{main/b_derivations}','\include{main/d_system_details}', '\end{document}'
     Set-Content -LiteralPath (Join-Path $root 'main/a_reconstruction_method.tex') -Value '\chapter{Reconstruction method in detail}' -Encoding UTF8
-    Set-Content -LiteralPath (Join-Path $root 'main/b_derivations.tex') -Value '\chapter{Additional Derivations}' -Encoding UTF8
+    Set-Content -LiteralPath (Join-Path $root 'main/b_derivations.tex') -Value '\chapter{Additional derivations}' -Encoding UTF8
     Set-Content -LiteralPath (Join-Path $root 'main/d_system_details.tex') -Value '\chapter{System and acquisition details}' -Encoding UTF8
     Set-Content -LiteralPath (Join-Path $root 'thesis.tex') -Value $body -Encoding UTF8
     return $root

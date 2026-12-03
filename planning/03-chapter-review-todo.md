@@ -164,10 +164,13 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
   the field fills its pitch on the sensor and no pixel is left between the
   views". Draw it filling the pitch in Fig. 3.1, or add "drawn with a gap for
   clarity" to the caption.
-- [ ] **C3-22** Fig. 3.3 legibility (`figures/ch03/flfm-full-path.tex`). The
+- [x] **C3-22** Fig. 3.3 legibility (`figures/ch03/flfm-full-path.tex`). The
   $f_{obj}$ and $f_{MLA}$ labels are wider than their dimension segments, so the
   arrowheads run into the text; the top arrowhead of $D_{proj}$ touches the
   $d_{MLA}$ label. Check at print size (the drawing is scaled to text width).
+  Done 2026-12-03: focal lengths marked with ticks at the planes and labels
+  between them; $D_{proj}$ moved left of the $d_{MLA}$ label; smaller heads on
+  the $d_{MLA}$ arrow. Checked at 300 dpi in the built page.
 
 ## F. Prose
 

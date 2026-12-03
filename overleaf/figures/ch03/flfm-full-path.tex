@@ -15,6 +15,8 @@
     plane/.style={draw=black!45,dashed,line width=0.5pt},
     subimg/.style={draw=orange!75!black,line width=2.2pt,opacity=0.55},
     dim/.style={<->,>={Stealth[length=1.6mm]},draw=black!70,line width=0.5pt},
+    dimsmall/.style={<->,>={Stealth[length=1.0mm]},draw=black!70,line width=0.5pt},
+    span/.style={{Bar[width=1.8mm]}-{Bar[width=1.8mm]},draw=black!70,line width=0.5pt},
     bracket/.style={draw=black!60,line width=0.5pt},
     lab/.style={font=\footnotesize,ink,inner sep=1.5pt,align=center}
 ]
@@ -103,25 +105,25 @@
 % dimensions
 \draw[dim] (\xp+0.45,-\hp) -- (\xp+0.45,\hp);
 \node[lab,anchor=west,fill=white,inner sep=1pt] at (\xp+0.5,-0.35) {$D_{pupil}$};
-\draw[dim] (8.8,-\hq) -- (8.8,\hq);
-\node[lab,anchor=east,fill=white,inner sep=1pt] at (8.75,0.0) {$D_{proj}$};
-\draw[dim] (\xm-0.4,{1.5*\dm}) -- (\xm-0.4,{2.5*\dm});
+% D_proj left of the d_MLA label, so neither touches the other (review C3-22)
+\draw[dim] (8.5,-\hq) -- (8.5,\hq);
+\node[lab,anchor=east,fill=white,inner sep=1pt] at (8.45,0.0) {$D_{proj}$};
+\draw[dimsmall] (\xm-0.4,{1.5*\dm}) -- (\xm-0.4,{2.5*\dm});
 \node[lab,anchor=east,fill=white,inner sep=1pt] at (\xm-0.45,{2.0*\dm}) {$d_{MLA}$};
 \draw[dim] (\xs+0.35,-1.0) -- (\xs+0.35,1.0);
 \node[lab,anchor=west,inner sep=1pt] at (\xs+0.4,0) {$D_{cam}$};
 
-% focal lengths along the bottom
+% focal lengths along the bottom: ticks at the planes, labels between them,
+% so short spans (f_obj, f_MLA, f_c2) keep their labels clear (review C3-22)
 \def\yb{-2.85}
-\draw[dim] (0,\yb) -- (\xo,\yb);        \node[lab,fill=white] at ({0.5*\xo},\yb) {$f_{obj}$};
-\draw[dim] (\xp,\yb) -- (\xt,\yb);      \node[lab,fill=white] at ({0.5*(\xp+\xt)},\yb) {$f_{TL}$};
-\draw[dim] (\xt,\yb) -- (\xn,\yb);      \node[lab,fill=white] at ({0.5*(\xt+\xn)},\yb) {$f_{TL}$};
-\draw[dim] (\xn,\yb) -- (\xf,\yb);      \node[lab,fill=white] at ({0.5*(\xn+\xf)},\yb) {$f_{FL}$};
-\draw[dim] (\xf,\yb) -- (\xm,\yb);      \node[lab,fill=white] at ({0.5*(\xf+\xm)},\yb) {$f_{FL}$};
-\draw[dim] (\xm,\yb) -- (\xq,\yb);      \node[lab,fill=white] at ({0.5*(\xm+\xq)},\yb) {$f_{MLA}$};
-\draw[dim] (\xq,\yb) -- (\xa,\yb);      \node[lab,fill=white] at ({0.5*(\xq+\xa)},\yb) {$f_{c1}$};
-\draw[dim] (\xa,\yb) -- (\xa+\fa,\yb);  \node[lab,fill=white] at ({\xa+0.5*\fa},\yb) {$f_{c1}$};
-\draw[dim] (\xa+\fa,\yb) -- (\xb,\yb);  \node[lab,fill=white] at ({\xa+\fa+0.5*\fb},\yb) {$f_{c2}$};
-\draw[dim] (\xb,\yb) -- (\xs,\yb);      \node[lab,fill=white] at ({\xb+0.5*\fb},\yb) {$f_{c2}$};
+\foreach \a/\b/\t in {0/\xo/obj, \xp/\xt/TL, \xt/\xn/TL, \xn/\xf/FL, \xf/\xm/FL,
+                      \xm/\xq/MLA, \xq/\xa/c1}
+    {\draw[span] (\a,\yb) -- (\b,\yb);
+     \node[lab,fill=white,inner sep=0.5pt] at ({0.5*(\a+\b)},\yb) {$f_{\t}$};}
+\pgfmathsetmacro{\xr}{\xa+\fa}
+\foreach \a/\b/\t in {\xa/\xr/c1, \xr/\xb/c2, \xb/\xs/c2}
+    {\draw[span] (\a,\yb) -- (\b,\yb);
+     \node[lab,fill=white,inner sep=0.5pt] at ({0.5*(\a+\b)},\yb) {$f_{\t}$};}
 
 % names
 \node[lab,anchor=south] at (0,1.55) {object\\plane};

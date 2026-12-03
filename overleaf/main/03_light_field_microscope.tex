@@ -38,9 +38,9 @@ Equation~\eqref{eq:conventional} implies that narrowing the aperture deepens the
 
 A light-field microscope records the direction of the rays with a microlens array, at the cost of spatial resolution (\cref{sec:lit-light-field-microscopy}). Fourier light-field microscopy (FLFM) places the array at a plane conjugate to the pupil of the objective \cite{guo2019fourierLightField}. Each lenslet then passes one square sub-aperture of the pupil and forms one view, so the system is a set of small-aperture microscopes looking at the same specimen from different directions. In the idealized path of \cref{fig:flfm-path}, the array sits in the back pupil of the objective and the sensor in the focal plane of the lenslets; the relays that a real instrument needs are added in \cref{sec:fov-sensor-spec}.
 
-We denote by $N$ the number of whole views across the pupil, an odd integer when the array is centered on the optical axis, so that the array forms $N\times N$ views. We denote by $NA_{view}=NA\,d_{MLA}/D_{pupil}$ the numerical aperture of one sub-aperture, where $d_{MLA}$ is the lenslet pitch and $D_{pupil}=2NA\,f_{obj}$ the diameter of the back pupil, with $f_{obj}$ the focal length of the objective. For simplicity, we assume that the $N$ lenslets exactly fill the pupil, so that $NA_{view}=NA/N$, about 0.1 for our setup (Appendix~\ref{sec:app-resolution} treats a partial fill).
+We denote by $N$ the number of whole views across the pupil, an odd integer when a lenslet sits on the optical axis. The array thus forms $N\times N$ views. We denote by $NA_{view}=NA\,d_{MLA}/D_{pupil}$ the numerical aperture of one sub-aperture, where $d_{MLA}$ is the lenslet pitch and $D_{pupil}=2NA\,f_{obj}$ the diameter of the back pupil, with $f_{obj}$ the focal length of the objective. For simplicity, we assume that the $N$ lenslets exactly fill the pupil, so that $NA_{view}=NA/N$, about 0.1 for our setup (Appendix~\ref{sec:app-resolution} treats a partial fill).
 
-Designing an FLFM therefore starts from two choices: $N$, and the field of view (FOV), the specimen width each view records. $N$ sets its performance, and the field, with the given hardware, sets the optics that realize it.
+Designing an FLFM starts from two choices: $N$, and the field of view (FOV), the specimen width each view records. $N$ sets the performance of the views, and the field, with the given hardware, sets the optics that realize it.
 
 \begin{figure}[tbp]
     \centering
@@ -67,7 +67,7 @@ Each view is a conventional microscope of aperture $NA_{view}$ \cite{guo2019four
     \label{eq:lateral-lf}
 \end{equation}
 
-The axial resolution follows from parallax (\cref{fig:axial-parallax}). Consider two point emitters on the optical axis, $\Delta z$ apart. A view sees them along rays at an angle $\theta$ to the axis, and at the focal plane it sees them displaced by $\Delta z\tan\theta$ \cite[p.~14]{cong2017xlfmZebrafish}. Since $\sin\theta$ is proportional to the distance of the view's sub-aperture from the center of the pupil, this parallax is zero in the central view and, in the paraxial approximation $\tan\theta\approx\sin\theta$, grows in proportion to that distance. It is largest in the outermost view, whose rays reach $\theta_{max}$, the largest angle the objective accepts, with $\sin\theta_{max}\approx NA=N\cdot NA_{view}$. The two emitters are resolved when this largest displacement reaches $\Delta x_{LF}$ \cite[p.~25586]{guo2019fourierLightField}. With the paraxial approximation at $\theta_{max}$, the axial resolution is
+The axial resolution follows from parallax (\cref{fig:axial-parallax}). Consider two point emitters on the optical axis, $\Delta z$ apart. A view looks at them along rays at an angle $\theta$ to the axis, and in the focal plane they appear displaced by $\Delta z\tan\theta$ \cite[p.~14]{cong2017xlfmZebrafish}. Since $\sin\theta$ is proportional to the distance of the view's sub-aperture from the center of the pupil, this parallax is zero in the central view and grows with that distance, in proportion to it in the paraxial approximation $\tan\theta\approx\sin\theta$. It is largest in the outermost view, whose rays reach $\theta_{max}$, the largest angle the objective accepts, with $\sin\theta_{max}\approx NA=N\cdot NA_{view}$. The two emitters are resolved when this largest displacement reaches $\Delta x_{LF}$ \cite[p.~25586]{guo2019fourierLightField}. Applying this approximation at $\theta_{max}$, the axial resolution is
 \begin{equation}
     \Delta z_{LF} = \frac{\Delta x_{LF}}{\tan\theta_{max}}
     \approx \frac{\Delta x_{LF}}{N\,NA_{view}}
@@ -89,13 +89,13 @@ The depth of field of a view follows from Eq.~\eqref{eq:conventional} in the sam
     \mathrm{Range}_{z,LF} = \frac{\lambda}{2\,NA_{view}^2} = \frac{N^2\lambda}{2\,NA^2} = N^2\,\mathrm{Range}_{z,o}.
     \label{eq:dof-lf}
 \end{equation}
-This is the diffraction limit of each view. Unlike in the conventional microscope (\cref{sec:conventional-reminders}), the depth of field is no longer the axial resolution but $N$ times larger, so one capture separates $N$ depth planes. For $7\times7$ views that exactly fill our objective's pupil, the depth of field grows from about 0.46~$\mu$m in the conventional microscope to about 22.4~$\mu$m in each view, while the axial resolution is about 3.2~$\mu$m.
+This is the depth of field set by diffraction alone. Unlike in the conventional microscope (\cref{sec:conventional-reminders}), the depth of field is no longer the axial resolution but $N$ times larger, so one capture separates $N$ depth planes. For $7\times7$ views that exactly fill our objective's pupil, the depth of field grows from about 0.46~$\mu$m in the conventional microscope to about 22.4~$\mu$m in each view, while the axial resolution is about 3.2~$\mu$m.
 
 % ------------------------------------------------------------------ A4
 \section{Field of view and sampling}
 \label{sec:fov-sensor-spec}
 
-Having chosen $N$, we follow the full light path of \cref{fig:flfm-full-path} from the objective to the sensor. Each component fixes one design quantity: the pupil relay sets the lenslet pitch, the lenslets their focal length, and the camera the field of view.
+Having chosen $N$, we follow the full light path of \cref{fig:flfm-full-path} from the objective to the sensor. Each step fixes one design quantity: the pupil relay sets the lenslet pitch, the field sets the focal length of the lenslets, the camera relay sets the pixel size, and the sensor bounds the field.
 
 On the idealized path of \cref{fig:flfm-path}, the array divides the back pupil, so the pitch would be $d_{MLA}=D_{pupil}/N$. In practice the back pupil lies inside the objective, so the tube lens and the Fourier lens relay it onto the array, magnified to a diameter
 \begin{equation}
@@ -133,12 +133,12 @@ The number of views cancels: at a given sampling, the pixel count alone bounds t
 \section{Designing our instrument}
 \label{sec:design-parameters}
 
-We start from the objective ($NA=0.75$, $f_{obj}=5$~mm) and the 515~nm emission. Appendix~\ref{app:system} gives the parts, the limits behind each choice and the design table (\cref{tab:design-parameters}). A 250~mm tube lens ($M=50$) and a 750~mm Fourier lens, sized for our table, set the pupil image. The views divide this image; the field divides the camera's pixels.
+We start from the objective ($NA=0.75$, $f_{obj}=5$~mm) and the 515~nm emission. A 250~mm tube lens ($M=50$) and a 750~mm Fourier lens, chosen to fit our optical table, set the size of the pupil image on the array. The number of views then sets the lenslet pitch, and the field sets how the camera's pixels are shared among the views. Appendix~\ref{app:system} gives the parts, the limits behind each choice and the design table (\cref{tab:design-parameters}).
 
-We chose $N=7$, that is, $7\times7$ views. More views sample the wavefront more finely (\cref{sec:aberrations-as-shifts}) but make each view coarser (\cref{sec:factors-of-n}); with $NA_{view}\approx NA/7\approx0.1$, each stays fine enough to compare the reconstruction with a conventional microscope imaging the same scene. Seven views across the 22.5~mm pupil image (Eq.~\eqref{eq:d-proj}) give a microlens pitch of about 3.2~mm, for which we used a stock 3~mm array. What remains is each view's field.
+We chose $N=7$, that is, $7\times7$ views. More views sample the wavefront more finely (\cref{sec:aberrations-as-shifts}) but make each view coarser (\cref{sec:factors-of-n}); with seven, $NA_{view}\approx NA/7\approx0.1$. Seven views across the 22.5~mm pupil image (Eq.~\eqref{eq:d-proj}) give a microlens pitch of about 3.2~mm, for which we used a stock 3~mm array. What remains is each view's field.
 
 We aimed at $\alpha\approx2$, the top of the targeted range. On our full light path, this sampling allows a field of about 550~$\mu$m (Eq.~\eqref{eq:app-sampling}). No overlap then caps $f_{MLA}$ at about 82~mm (Eq.~\eqref{eq:fov-mla-f}). We used stock 55~mm lenslets at the 3~mm pitch. Shorter lenslets form smaller views on the sensor, so the field spans fewer pixels, and $\alpha$ falls to about 1.3, still within the target.
 
 The stock 3~mm pitch fits 7.5 lenslets across the pupil image rather than seven, so $NA_{view}=0.1$, slightly below $NA/7$ (\cref{tab:app-ideal-fill}). Our views therefore have an optical lateral resolution of 2.58~$\mu$m, comparable to the 2~$\mu$m beads in \cref{ch:results}. Their axial resolution (3.4~$\mu$m) and depth of field (25.8~$\mu$m, against 22.4~$\mu$m for the ideal fill) are about 7.5 and 56 times the objective's (Eq.~\eqref{eq:factors-of-n}, with 7.5 in place of $N$).
 
-Thus, each of the $N\times N$ views is a small-aperture microscope, $N$ times coarser than the objective laterally and with $N^2$ times its depth of field, and an emitter off the focal plane shifts between the views by parallax. \Cref{ch:image-reconstruction} shows that an aberration also shifts the views, and undoes it by aligning and averaging them.
+Thus, each of the $N\times N$ views is a small-aperture microscope, $N$ times coarser than the objective laterally and with $N^2$ times its depth of field. An emitter off the focal plane shifts between the views by parallax. \Cref{ch:image-reconstruction} shows that an aberration also shifts the views, and undoes these shifts by aligning and averaging the views.

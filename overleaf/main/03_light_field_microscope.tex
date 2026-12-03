@@ -45,7 +45,7 @@ Designing an FLFM therefore starts from two choices: $N$, and the field of view 
 \begin{figure}[tbp]
     \centering
     \input{figures/ch03/flfm-simple-path}
-    \caption{The light path of an FLFM, idealized. The microlens array (MLA) is drawn in the back pupil of the objective, of diameter $D_{pupil}$, and the sensor in the focal plane of the lenslets; in practice both are reached through relays (\cref{fig:flfm-full-path}). Each lenslet, of pitch $d_{MLA}$, passes one part of the pupil and forms one view, an image of the whole field (orange bars), and about $D_{pupil}/d_{MLA}$ whole views fit across the pupil. Rays are drawn for one on-axis emitter, which each lenslet focuses to a spot (orange dot). Inset: one view on the sensor, about $N_{px}/N$ pixels across; each pixel (gray) covers $p$ in object space, and the spot of width $\Delta x_{LF}$ spans $\alpha$ pixels. Not to scale.}
+    \caption[The light path of an FLFM, idealized.]{The light path of an FLFM, idealized. The microlens array (MLA) is drawn in the back pupil of the objective, of diameter $D_{pupil}$, and the sensor in the focal plane of the lenslets; in practice both are reached through relays (\cref{fig:flfm-full-path}). Each lenslet, of pitch $d_{MLA}$, passes one part of the pupil and forms one view, an image of the whole field (orange bars), and about $D_{pupil}/d_{MLA}$ whole views fit across the pupil. Rays are drawn for one on-axis emitter, which each lenslet focuses to a spot (orange dot). Inset: one view on the sensor, about $N_{px}/N$ pixels across; each pixel (gray) covers $p$ in object space, and the spot of width $\Delta x_{LF}$ spans $\alpha$ pixels. Not to scale.}
     \label{fig:flfm-path}
 \end{figure}
 
@@ -85,7 +85,7 @@ The axial resolution follows from parallax (\cref{fig:axial-parallax}). Two poin
 \begin{figure}[tbp]
     \centering
     \resizebox{\textwidth}{!}{\input{figures/ch03/axial-parallax}}
-    \caption{Axial resolution from parallax. Two point emitters lie on the optical axis, one in the focal plane (blue) and one displaced by $\Delta z$ (red, dashed). The central view looks along the optical axis and sees them at the same point. The outermost view looks along parallel rays up to $\theta_{max}$, the edge of the pupil, with $\sin\theta_{max}\approx NA=N\,NA_{view}$, so in the focal plane the defocused emitter appears displaced by $\Delta z\tan\theta_{max}$ (open circle). Right: the two images in the outermost view when this displacement equals $\Delta x_{LF}$, the limit of Eq.~\eqref{eq:axial-lf}. Not to scale; $\Delta z$ is exaggerated and the lateral axis of the right panel is magnified.}
+    \caption[Axial resolution from parallax.]{Axial resolution from parallax. Two point emitters lie on the optical axis, one in the focal plane (blue) and one displaced by $\Delta z$ (red, dashed). The central view looks along the optical axis and sees them at the same point. The outermost view looks along parallel rays up to $\theta_{max}$, the edge of the pupil, with $\sin\theta_{max}\approx NA=N\,NA_{view}$, so in the focal plane the defocused emitter appears displaced by $\Delta z\tan\theta_{max}$ (open circle). Right: the two images in the outermost view when this displacement equals $\Delta x_{LF}$, the limit of Eq.~\eqref{eq:axial-lf}. Not to scale; $\Delta z$ is exaggerated and the lateral axis of the right panel is magnified.}
     \label{fig:axial-parallax}
 \end{figure}
 
@@ -129,7 +129,7 @@ A second relay, between the lenslet array and the sensor, serves a different pur
 \begin{figure}[tbp]
     \centering
     \resizebox{\textwidth}{!}{\input{figures/ch03/flfm-full-path}}
-    \caption{The full light path of an FLFM. The tube lens (TL) and the Fourier lens (FL) relay the back pupil onto the microlens array (MLA), magnified by $f_{FL}/f_{TL}$ to diameter $D_{proj}$; the dashed plane between them is where the objective and tube lens form an image of the specimen. A camera relay of magnification $M_{cam}=f_{c2}/f_{c1}$ maps the views onto the sensor, of width $D_{cam}$. Rays are drawn for one on-axis emitter. Not to scale.}
+    \caption[The full light path of an FLFM.]{The full light path of an FLFM. The tube lens (TL) and the Fourier lens (FL) relay the back pupil onto the microlens array (MLA), magnified by $f_{FL}/f_{TL}$ to diameter $D_{proj}$; the dashed plane between them is where the objective and tube lens form an image of the specimen. A camera relay of magnification $M_{cam}=f_{c2}/f_{c1}$ maps the views onto the sensor, of width $D_{cam}$. Rays are drawn for one on-axis emitter. Not to scale.}
     \label{fig:flfm-full-path}
 \end{figure}
 

@@ -2,7 +2,7 @@
 
 > **Status:** active (review list; tick items as they are resolved)
 >
-> **Reviewed:** 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
+> **Reviewed:** 2026-12-03 (C3-20 done: short captions for the List of Figures); 2026-12-03 (C3-01 to C3-03 done; B1 now 266 words against 229); 2026-12-03 (strict review of titles, prose, progression, equations, figures and cross-links against the build of 2026-12-03 16:20)
 
 Target: [03_light_field_microscope.tex](../overleaf/main/03_light_field_microscope.tex).
 Line numbers refer to the file at commit `6c559d6`. Budget authority:
@@ -20,18 +20,18 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
 
 ## A. Scientific accuracy (do first)
 
-- [ ] **C3-01** "on our full light path"; relay and sensor fill not named, author) B1 field from the wrong equation (`:144`). "Eq. (3.8) allows a
+- [x] **C3-01** (done 2026-12-03: field cited to Eq. (B.3) "on our full light path"; relay and sensor fill not named, author) B1 field from the wrong equation (`:144`). "Eq. (3.8) allows a
   field of about 530 µm": Eq. (3.8) assumes the views fill the sensor and gives
   about 790 µm ($N_{px}\Delta x_o/\alpha=4600\times0.343/2$). The 530 µm is
   Eq. (B.3) with the sensor fill $\eta\approx0.67$: the ×0.375 relay puts the
   22.5 mm pupil image on 8.4 mm of the 12.6 mm sensor. Fix: say the relay fills
   about two thirds of the sensor and cite Eq. (B.3) (Appendix C's table already
   does). About +15 words.
-- [ ] **C3-02** B1 causal gap (`:144`). Why do 55 mm lenslets set $\alpha$ to
+- [x] **C3-02** (done 2026-12-03: "Shorter lenslets form smaller views on the sensor, so the field spans fewer pixels") B1 causal gap (`:144`). Why do 55 mm lenslets set $\alpha$ to
   about 1.3? Add that $M_T\propto f_{MLA}$, so shorter lenslets shrink each view
   on the sensor (at the 82 mm cap $\alpha$ would be about 1.9, Appendix C.2).
   About +15 words.
-- [ ] **C3-03** "Our views therefore resolve 2.58 µm laterally" (`:146`).
+- [x] **C3-03** (done 2026-12-03: "have an optical lateral resolution of 2.58 µm") "Our views therefore resolve 2.58 µm laterally" (`:146`).
   Appendix B.1 (`b_derivations.tex:38`) says the pixels limit this to about
   4 µm at $\alpha\approx1.3$ and calls 2.58 µm the optical value. Write "have an
   optical resolution of 2.58 µm". This respects the 2026-11-25 decision (no

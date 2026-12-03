@@ -99,17 +99,17 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
 
 ## C. Progression and titles
 
-- [ ] **C3-13** The opening (`:18`) is a roadmap, not the question the chapter
+- [x] **C3-13** Done 2026-12-03: two-sentence opening (44 words), the pupil divided among lenslets, then what the views gain and cost and how that sets our design; stated, not as a rhetorical question. The opening (`:18`) is a roadmap, not the question the chapter
   answers (writing standard). Rewrite within the 45-word cap as the question:
   what an FLFM records, and what dividing the pupil among $N$ views gains in
   depth and costs in resolution and field.
-- [ ] **C3-14** The chapter has no ending; it stops on B1's numbers (`:146`).
+- [x] **C3-14** Done 2026-12-03: closing paragraph after B1 (56 words): each view a small-aperture microscope ($N$ coarser, $N^2$ deeper), parallax between views, hand-off to Chapter 4. Counts against B1; see C3-26. The chapter has no ending; it stops on B1's numbers (`:146`).
   Add one or two sentences on what is established and what Chapter 4 uses from
   it: each view is a small-aperture microscope with resolution $\Delta x_{LF}$
   and depth of field $\mathrm{Range}_{z,LF}$; parallax shifts the views
   (Fig. 3.2); our values. About +40 words, funded by C3-08a and C3-12; needs
   C3-26.
-- [ ] **C3-15** Section 3.4 alternates between the two paths: paragraph 1 moves
+- [x] **C3-15** Done 2026-12-03 (author approved): 3.4 now follows Fig. 3.3 component by component, after a two-sentence bridge; Eq. (3.7) is written on the full path, and the "carried to the full path" phrases in Appendices B.1 and C.2 were dropped. Original proposal: order 3.4 by component along Fig. 3.3, one paragraph each: pupil relay sets $D_{proj}$ and the pitch; lenslets set $f_{MLA}$ (Eq. 3.7 written in $f_{FL}/M$); camera relay and sensor set $p$ and the field. The idealized path stays in 3.2 only. Section 3.4 alternates between the two paths: paragraph 1 moves
   to the full path (Eq. 3.6, "$f_{obj}$ becomes $f_{FL}/M$ in the relations
   below"), paragraphs 2 and 3 return to the idealized path (Eq. 3.7 in
   $f_{obj}$, the Fig. 3.1 inset), and paragraph 4 returns to the full path.
@@ -117,7 +117,7 @@ A4 447/480, B1 259/229. Rendered prose and equations about 3.5 of 4.2 pages.
   paragraphs 1 to 3 idealized and move Eq. (3.6) into one closing full-path
   paragraph with both relays (the supervisor's recorded order), or keep the
   pupil relay first and write Eq. (3.7) in $f_{FL}/M$.
-- [ ] **C3-16** Show the key result of 3.4 (`:122`, `:125`). Extend Eq. (3.8)
+- [x] **C3-16** Done 2026-12-03 with C3-15: Eq. (3.8) ends in $N_{px}\Delta x_o/\alpha$, and the text says $N$ cancels. Show the key result of 3.4 (`:122`, `:125`). Extend Eq. (3.8)
   with $=N_{px}\Delta x_o/\alpha$ (the supervisor's form in the plan) and say
   that $N$ cancels: at fixed sampling the field does not depend on the number of
   views. The current "for a given $N$" hides this; Appendix B.1 already makes the

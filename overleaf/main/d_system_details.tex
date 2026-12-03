@@ -21,7 +21,7 @@ All lenses are 2-inch achromats. The part numbers of the tube lens and the 400~m
 \section{Limits behind the design choices}
 \label{sec:app-design-limits}
 
-\paragraph{Lenslet focal length.} The views must not overlap on the sensor, so a field of view $FOV$ caps the lenslet focal length (Eq.~\eqref{eq:fov-mla-f}, on the full path):
+\paragraph{Lenslet focal length.} The views must not overlap on the sensor, so a field of view $FOV$ caps the lenslet focal length (Eq.~\eqref{eq:fov-mla-f}):
 \begin{equation}
     f_{MLA} \le \frac{d_{MLA}\,f_{FL}}{FOV\,M} = \frac{3\cdot750}{0.55\cdot50}\ \mathrm{mm} \approx 82~\mathrm{mm}.
     \label{eq:app-fmla-cap}
@@ -62,7 +62,7 @@ Advanced Microoptics Systems offers 55~mm lenslets at a 3~mm pitch, so the field
         \multicolumn{4}{@{}l}{\textit{Choice: the field and its sampling}} \\
         \raggedright Sampling target $\alpha$ & \raggedright top of $1\le\alpha\le2$ & $\alpha=\Delta x_{LF}/p$ & 2 \\
         \raggedright Camera relay $M_{cam}$, sensor fill $\eta$ & \raggedright stock lenses; the pupil image fits the sensor & $\eta=M_{cam}D_{proj}/D_{cam}\le1$ & 0.375, 0.67 \\
-        \raggedright Field $FOV$ & \raggedright the sampling target (Eq.~\eqref{eq:app-sampling}) & $\alpha=\eta\kappa\,N_{px}\Delta x_o/FOV$ & 530~$\mu$m allowed, 550~$\mu$m imaged \\
+        \raggedright Field $FOV$ & \raggedright the sampling target (Eq.~\eqref{eq:app-sampling}) & $\alpha=\eta\kappa\,N_{px}\Delta x_o/FOV$ & 550~$\mu$m \\
         \raggedright Lenslet focal length $f_{MLA}$ & \raggedright views must not overlap; stock at the 3~mm pitch & $f_{MLA}\le d_{MLA}f_{FL}/(FOV\,M)$ & 55~mm (cap 82) \\
         \midrule
         \multicolumn{4}{@{}l}{\textit{As built}} \\

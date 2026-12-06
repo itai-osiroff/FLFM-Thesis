@@ -1,24 +1,24 @@
 {
   "generationId": "20261129T132955765Z-fe616fad",
   "createdUtc": "2026-11-29T13:29:58Z",
-  "recipeSha256": "5479438995e01da7eaf9fdb20e3b1541a1958323b9462b4b327e714d73e79bfc",
+  "recipeSha256": "5caf6dec3336c3468ef1bd6518d9a38a5fd724a05b22a7fbe7bf3e4872b8ee31",
   "inputs": {
     "dataRoot": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\13_7_26",
     "workspace": {
       "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\13_7_26\\algo_run\\power_compare\\power_2\\beads_2um_dense_chicken_24kus\\workspace.mat",
-      "sha256": "bdfd7cdeedc91f7c05b1338aae0abd41b66dda6e3dd5f960e52b257fcbecc13a"
+      "sha256": "931d60db210af59d1b0662175898a86b2df100d40da90b47dff4609866aa187b"
     },
     "localWorkspace": {
       "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\13_7_26\\algo_run\\power_compare\\power_2\\beads_2um_dense_chicken_24kus\\workspace.mat",
-      "sha256": "bdfd7cdeedc91f7c05b1338aae0abd41b66dda6e3dd5f960e52b257fcbecc13a"
+      "sha256": "931d60db210af59d1b0662175898a86b2df100d40da90b47dff4609866aa187b"
     },
     "regularCapture": {
       "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\13_7_26\\thorcam\\beads_2um_dense_chicken_50ms.tif",
-      "sha256": "5e3657e9bf549136ed31e36464b5e3b47db23659fe4bd1c1260d935c6f0d5b79"
+      "sha256": "96f02dfa32dec4fe4c12eb6c26870bcd72961742e9039dea6311f6ce7370abb9"
     },
     "trioRecipe": {
       "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/metadata/trio-recipe.json",
-      "sha256": "11580eedc4d891c02a5661c12cfcbfb83cf7912ecd390d9f1149a613dea6ebb7"
+      "sha256": "1aebe5790538c83a4751e33b34e66b58982fd5b64443f85d5960bc390adfed12"
     }
   },
   "registrationCheck": {
@@ -34,19 +34,19 @@
   "outputs": [
     {
       "name": "figure.pdf",
-      "sha256": "a977ec0cb6fcc9013357bbf98df332c2845590ffd50fc91693a9a54e3f6c26fa"
+      "sha256": "80aafb8456e9fe1f027e490909b795714d5df16bb8680ff39347c0e408a95656"
     },
     {
       "name": "figure.png",
-      "sha256": "03c7dcdd5abc6dfd0bbd20eafbedabdf3ac37438ac2386c95093e077483c01a2"
+      "sha256": "b30da3ba87f2ca11c963b50e5b32fd5c9e1be3e6b2d980d44d478ef63caa253e"
     },
     {
       "name": "profiles.csv",
-      "sha256": "cb38e11ee46a96879c234acfcf272c22110f5f546d43f32147ba80ab4544c28f"
+      "sha256": "ded3d4dc746ce6c67f6a60c1bfeccedce43aba95f35c758799e647d620c23c35"
     },
     {
       "name": "profile-recipe.json",
-      "sha256": "5479438995e01da7eaf9fdb20e3b1541a1958323b9462b4b327e714d73e79bfc"
+      "sha256": "5caf6dec3336c3468ef1bd6518d9a38a5fd724a05b22a7fbe7bf3e4872b8ee31"
     }
   ]
 }

@@ -26,6 +26,7 @@ profile:
   sampling: bilinear, 0.25 px step
   registration_residual_px: "dx 0, dy 0 (peak 0.939)"
   pdf_sha256: e11311d04972b2b953e77c78dab45817fe5784c442b8c6ef974cca990208748a
+  hash_correction: "2026-12-06: the line-profile tool's hash helper had hashed zeros of each file's length, so every SHA-256 it wrote (recipes and manifests, all generations and selected/) depended only on file length. All 284 were rewritten with the true hashes of the files as they are on 2026-12-06 (fixed helper, cross-checked with Python hashlib). Whether an input changed in content before that date cannot be told from the old values, only that its length did not. pdf_sha256 above was already correct."
   repository_revision_at_render: "1fb339d84a5f5a34d8797e7c783210c5dd73d69e (figure tools modified: true)"
 
 limitations:

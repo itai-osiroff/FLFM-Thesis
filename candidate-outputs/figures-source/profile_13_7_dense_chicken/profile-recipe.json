@@ -5,7 +5,7 @@
   "trio": {
     "figureFolder": "candidate-outputs/figures-source/13_7_dense_chicken",
     "recipeRelativePath": "candidate-outputs/figures-source/13_7_dense_chicken/selected/metadata/trio-recipe.json",
-    "recipeSha256": "11580eedc4d891c02a5661c12cfcbfb83cf7912ecd390d9f1149a613dea6ebb7",
+    "recipeSha256": "1aebe5790538c83a4751e33b34e66b58982fd5b64443f85d5960bc390adfed12",
     "note": "Read as data only: inputs, saved registration, crop and zoom region."
   },
   "input": {

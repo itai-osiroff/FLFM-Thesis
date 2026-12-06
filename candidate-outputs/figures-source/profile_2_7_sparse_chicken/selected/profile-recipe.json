@@ -5,7 +5,7 @@
   "trio": {
     "figureFolder": "candidate-outputs/figures-source/2_7_sparse_chicken",
     "recipeRelativePath": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/metadata/trio-recipe.json",
-    "recipeSha256": "75ff4fcf20efd86e2b0fe40ac30630a4d1330742060ceeb955422493afd0f379",
+    "recipeSha256": "6d9b8aabe3e93194f033d2dec58b0095b7220f82e315244289efd1eebc70d3a3",
     "note": "Read as data only: inputs, saved registration, crop and zoom region."
   },
   "input": {

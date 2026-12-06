@@ -1,16 +1,8 @@
 function digest = fileSha256(path)
-%FILESHA256 Lower-case hex SHA-256 of a file, read in chunks.
-digestor = java.security.MessageDigest.getInstance('SHA-256');
-stream = java.io.FileInputStream(java.io.File(char(path)));
-cleanup = onCleanup(@() stream.close());
-buffer = zeros(1, 4 * 1024 * 1024, 'int8');
-while true
-    count = stream.read(buffer);
-    if count <= 0
-        break
-    end
-    digestor.update(buffer, 0, count);
-end
-bytes = typecast(digestor.digest(), 'uint8');
-digest = lower(reshape(dec2hex(bytes, 2).', 1, []));
+%FILESHA256 Lower-case hex SHA-256 of a file.
+%   Delegates to triofig.fileSha256, which reads through a DigestInputStream.
+%   The earlier version passed a MATLAB int8 buffer to FileInputStream.read;
+%   Java filled a copy of that buffer, so the digest covered only zeros and
+%   depended on the file length alone.
+digest = triofig.fileSha256(char(path));
 end

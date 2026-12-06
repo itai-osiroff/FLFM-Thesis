@@ -5,7 +5,7 @@
   "trio": {
     "figureFolder": "candidate-outputs/figures-source/17_6_dense7_eyedrop",
     "recipeRelativePath": "candidate-outputs/figures-source/17_6_dense7_eyedrop/selected/metadata/trio-recipe.json",
-    "recipeSha256": "f1a9312ddbc0dcc2807ce50aa64e220f18b36c16494f70c48dbdd23e58b85479",
+    "recipeSha256": "acb602cf5563e20b3d41d1ad6fca4d19bbaa8f161d3690739b2e585fa8c5150c",
     "note": "Read as data only: inputs, saved registration, crop and zoom region."
   },
   "input": {

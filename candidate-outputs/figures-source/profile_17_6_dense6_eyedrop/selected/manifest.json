@@ -1,24 +1,24 @@
 {
   "generationId": "20261129T132927959Z-2dcaf252",
   "createdUtc": "2026-11-29T13:29:37Z",
-  "recipeSha256": "7f4eae526291b89d504eee54ceb32df7b0225e471c959a4173fd606539d51774",
+  "recipeSha256": "843d2aed022b2179799e493b0675ddaf6fc73d84342806f6c340321e8ca1deab",
   "inputs": {
     "dataRoot": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\16_6_26",
     "workspace": {
       "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\16_6_26\\algo_run\\sigma_11d5_maxdisp_8\\beads_2um_dense6_eyedrop_680us\\workspace.mat",
-      "sha256": "d2985e2cd10d3c77109488a14f6f9c4d74a5f4476b177e2858448ac960f916c1"
+      "sha256": "6e82cf42c35715657e0a0df202b6caa2ecec276a4d28088a08e284f66e8641c6"
     },
     "localWorkspace": {
       "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\16_6_26\\algo_run\\sigma_11d5_maxdisp_8\\beads_2um_dense6_eyedrop_680us\\workspace.mat",
-      "sha256": "d2985e2cd10d3c77109488a14f6f9c4d74a5f4476b177e2858448ac960f916c1"
+      "sha256": "6e82cf42c35715657e0a0df202b6caa2ecec276a4d28088a08e284f66e8641c6"
     },
     "regularCapture": {
       "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\16_6_26\\thorcam\\1to40\\beads_2um_dense6_eyedrop_0d8ms.tif",
-      "sha256": "5e3657e9bf549136ed31e36464b5e3b47db23659fe4bd1c1260d935c6f0d5b79"
+      "sha256": "06275be0739866b6a7598cf7352cf60a39c4bdc0e10482566b30ab9f30cb073b"
     },
     "trioRecipe": {
       "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/metadata/trio-recipe.json",
-      "sha256": "975dd57068e46ac61cb61efc5d1e7342ac222405eb1478c1873372f5ad626602"
+      "sha256": "e5e48c533dc00bc161374faffd6664da79d04167c53943ba8616019a648dcc21"
     }
   },
   "registrationCheck": {
@@ -34,19 +34,19 @@
   "outputs": [
     {
       "name": "figure.pdf",
-      "sha256": "140330cc9071a83965ea0a9cbb9d3f86be97364741bac0c5e503a985da59bbf6"
+      "sha256": "fddff98f7bde2ff518890a2fdaeb0b4ca7b9137c4d1ae9c87ee28681cf1ef31c"
     },
     {
       "name": "figure.png",
-      "sha256": "c686e74c77b0006ce9f02b3ec38ce415df8ecd6521a34892daeec8ebd4b300a4"
+      "sha256": "47bb27b3cb293282b3ce7bd0acdc53d45ca8810b63b117c30c7ef43fbd65f970"
     },
     {
       "name": "profiles.csv",
-      "sha256": "55c031dfd9f997f3b3ac0015ed8e2f368c8b2bfd7de8d964379e62fa26ad5e71"
+      "sha256": "78c36e59bfba3a1a57ce473f37148514ff27727c848a88afdf1e74bee376dc4f"
     },
     {
       "name": "profile-recipe.json",
-      "sha256": "7f4eae526291b89d504eee54ceb32df7b0225e471c959a4173fd606539d51774"
+      "sha256": "843d2aed022b2179799e493b0675ddaf6fc73d84342806f6c340321e8ca1deab"
     }
   ]
 }

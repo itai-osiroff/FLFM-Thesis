@@ -142,6 +142,22 @@ verifyError(testCase, @() line_profile_figure('select', figureDir, generation.ge
 end
 
 % ---------------------------------------------------------------- helpers
+function testFileSha256HashesContentNotLength(testCase)
+first = fullfile(testCase.TestData.root, 'hash-a.bin');
+second = fullfile(testCase.TestData.root, 'hash-b.bin');
+writeBytes(first, uint8('abc'));
+writeBytes(second, uint8('abd'));
+verifyEqual(testCase, lineprofile.fileSha256(first), ...
+    'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+verifyNotEqual(testCase, lineprofile.fileSha256(first), lineprofile.fileSha256(second));
+end
+
+function writeBytes(path, bytes)
+fid = fopen(path, 'w');
+fwrite(fid, bytes, 'uint8');
+fclose(fid);
+end
+
 function image = twoBeads(n, centersXY, sigma)
 [x, y] = meshgrid(1:n, 1:n);
 image = zeros(n);

@@ -1,0 +1,63 @@
+{
+  "generationId": "20261206T160708713Z-32174125",
+  "createdUtc": "2026-12-06T16:07:18Z",
+  "recipeSha256": "f8ff1cca1b62bff30276395d1de31205590fc5e1284b7eefa2f8272057d23680",
+  "inputs": {
+    "dataRoot": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\16_6_26",
+    "capture": {
+      "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\16_6_26\\main\\1to40\\beads_2um_dense6_eyedrop_680us.tiff",
+      "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356"
+    }
+  },
+  "display": {
+    "frameWindow": [
+      84,
+      5619
+    ],
+    "cropWindow": [
+      84,
+      24779.86400000006
+    ],
+    "frameRows": [
+      647,
+      4046
+    ],
+    "frameColumns": [
+      1024,
+      4423
+    ],
+    "cropBoxesColumnRowWidthHeight": [
+      [
+        2603,
+        2286,
+        220,
+        220
+      ],
+      [
+        1403,
+        2286,
+        220,
+        220
+      ]
+    ]
+  },
+  "repository": {
+    "revision": "c8f0ac986297a1ecf6b01a076d22c232d964ce1d",
+    "figureToolsModified": true
+  },
+  "matlab": "25.2.0.3123386 (R2025b) Update 3",
+  "outputs": [
+    {
+      "name": "figure.pdf",
+      "sha256": "d887f87607552709d1f8c9de72f9cc470b9c3b7c3ad5debeb180a59256a19e80"
+    },
+    {
+      "name": "figure.png",
+      "sha256": "d08127ed2d3417b2416425465308557e355c72ecf1569afd15b76d96f30889d2"
+    },
+    {
+      "name": "raw-capture-recipe.json",
+      "sha256": "f8ff1cca1b62bff30276395d1de31205590fc5e1284b7eefa2f8272057d23680"
+    }
+  ]
+}

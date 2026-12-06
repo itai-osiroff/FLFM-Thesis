@@ -1,0 +1,63 @@
+{
+  "generationId": "20261206T163401835Z-c9e2216d",
+  "createdUtc": "2026-12-06T16:34:10Z",
+  "recipeSha256": "007ad41431904e69786819f6d35ea136393840835c0f790ce0fbb32c7174b0cf",
+  "inputs": {
+    "dataRoot": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\2_7_26",
+    "capture": {
+      "path": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\2_7_26\\main\\beads_2um_sparse_chicken_24kus.tiff",
+      "sha256": "ef6d5fd5f3c92f1ce0b6b6ce59f22957e4fd6b0b8225b39d49ade3da51410904"
+    }
+  },
+  "display": {
+    "frameWindow": [
+      84,
+      2829
+    ],
+    "cropWindow": [
+      147,
+      8648.22100000002
+    ],
+    "frameRows": [
+      797,
+      3896
+    ],
+    "frameColumns": [
+      1174,
+      4273
+    ],
+    "cropBoxesColumnRowWidthHeight": [
+      [
+        2613,
+        2236,
+        220,
+        220
+      ],
+      [
+        2613,
+        1036,
+        220,
+        220
+      ]
+    ]
+  },
+  "repository": {
+    "revision": "c8f0ac986297a1ecf6b01a076d22c232d964ce1d",
+    "figureToolsModified": true
+  },
+  "matlab": "25.2.0.3123386 (R2025b) Update 3",
+  "outputs": [
+    {
+      "name": "figure.pdf",
+      "sha256": "885e6b51c6471f0de30c4efaad4cb603a6573019cf99a7d85bfefdc9efbc60d4"
+    },
+    {
+      "name": "figure.png",
+      "sha256": "d56e37c9a56926bba1f65bdd51f683f90e74a8990f0d6f01a45c2ee661adb171"
+    },
+    {
+      "name": "raw-capture-recipe.json",
+      "sha256": "007ad41431904e69786819f6d35ea136393840835c0f790ce0fbb32c7174b0cf"
+    }
+  ]
+}

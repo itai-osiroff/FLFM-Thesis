@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "input": {
+    "captureRelativePath": "main/beads_2um_sparse_chicken_24kus.tiff",
+    "captureSha256": "ef6d5fd5f3c92f1ce0b6b6ce59f22957e4fd6b0b8225b39d49ade3da51410904"
+  },
+  "grid": {
+    "centerColumn": 2723,
+    "centerRow": 2346,
+    "pitchPixels": 400,
+    "views": 7,
+    "note": "Zero-based (x, y) centre of the centre view, pitch and views per side: the grid shared by all thesis acquisitions (Appendix C). Cells follow algo extract_views (moment_images/im_process.py, pinned commit 2d2ba07)."
+  },
+  "frame": {
+    "marginPixels": 150,
+    "downsample": 4,
+    "lowPercentile": 1,
+    "highPercentile": 99.7,
+    "gamma": 0.5
+  },
+  "views": [
+    {
+      "row": 4,
+      "column": 4,
+      "label": "Centre view"
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "label": "Edge view"
+    }
+  ],
+  "window": {
+    "columnOffset": 90,
+    "rowOffset": 90,
+    "sizePixels": 220
+  },
+  "crosshair": {
+    "column": 110,
+    "row": 110
+  },
+  "crops": {
+    "lowPercentile": 1,
+    "highPercentile": 99.9,
+    "gamma": 0.7
+  },
+  "scaleBar": {
+    "objectPixelMicrometers": 1.99,
+    "lengthMicrometers": 100,
+    "note": "Object-space pixel p from Appendix C (design table) and Appendix B."
+  },
+  "layout": {
+    "widthCentimeters": 14.5,
+    "heightCentimeters": 9.4,
+    "titleFontSize": 9,
+    "labelFontSize": 8,
+    "note": "Drawn at the thesis text width (A4, MSc geometry: 14.5 cm) so LaTeX includes it at about 1:1; exportgraphics trims the white margin."
+  }
+}

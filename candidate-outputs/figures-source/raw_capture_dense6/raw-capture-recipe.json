@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "input": {
+    "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+    "captureSha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356"
+  },
+  "grid": {
+    "centerColumn": 2723,
+    "centerRow": 2346,
+    "pitchPixels": 400,
+    "views": 7,
+    "note": "Zero-based (x, y) centre of the centre view, pitch and views per side: the grid shared by all thesis acquisitions (Appendix C). Cells follow algo extract_views (moment_images/im_process.py, pinned commit 2d2ba07)."
+  },
+  "frame": {
+    "marginPixels": 300,
+    "downsample": 4,
+    "lowPercentile": 1,
+    "highPercentile": 99.7,
+    "gamma": 0.5
+  },
+  "views": [
+    {
+      "row": 4,
+      "column": 4,
+      "label": "Centre view"
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "label": "Edge view"
+    }
+  ],
+  "window": {
+    "columnOffset": 80,
+    "rowOffset": 140,
+    "sizePixels": 220
+  },
+  "crosshair": {
+    "column": 110,
+    "row": 110
+  },
+  "crops": {
+    "lowPercentile": 1,
+    "highPercentile": 99.9,
+    "gamma": 0.7
+  },
+  "scaleBar": {
+    "objectPixelMicrometers": 1.99,
+    "lengthMicrometers": 100,
+    "note": "Object-space pixel p from Appendix C (design table) and Appendix B."
+  }
+}

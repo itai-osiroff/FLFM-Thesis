@@ -2,7 +2,7 @@
 
 > **Status:** reference
 >
-> **Reviewed:** 2026-11-10
+> **Reviewed:** 2026-12-07 (direct check of pp. 18131-18133 for the Chapter 2 PSF sentence)
 
 ## Citation
 
@@ -17,6 +17,24 @@ Author-supplied PDF `literature/Lu et al., Optics Express 27(13), 18131, 2019.pd
 18131-18145). **Reading status:** a delegated reader covered all 15 pages; the
 author of this note re-read journal pp. 18131-18132 (abstract, introduction, start
 of the method), which match. Other locators come from the delegated reading.
+
+**Direct check (2026-12-07, pp. 18131-18133 re-read)** for the Chapter 2 sentence
+"In LFM, this PSF varies with where a point falls relative to the microlenses, and
+it is not robust to aberrations":
+
+- Position dependence: supported, p. 18133 (below Fig. 1): the 3D PSF "is
+  spatially-nonuniform for the sample point with different positions relative to
+  the center of the microlens"; also p. 18132 ("spatially non-uniform", large
+  sparse matrix) and Fig. 1(b) (periodic pattern, 17.8 um).
+- Not robust to aberrations: supported, abstract (p. 18131): the high-precision
+  beam-propagation model behind 3D deconvolution "is not robust enough" for data
+  with system errors "such as optical aberrations and background fluorescence",
+  giving periodic artifacts and lower contrast. Introduction (p. 18131): sample-
+  induced aberrations change the PSF, so the simulated periodic PSF overfits and
+  adds artifacts. The claim is about the simulated model mismatching aberrated
+  data, not a measurement of aberration tolerance.
+- Also on p. 18131: native-plane artifacts from low spatial sampling, made worse by
+  system aberrations and low SNR (can co-cite with Broxton/Stefanoiu).
 
 ## What the paper says
 

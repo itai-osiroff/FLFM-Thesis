@@ -1,10 +1,30 @@
 \abstractEnglish{
-This thesis investigates light field microscopy for high-speed, high-fidelity
-recovery of aberrated two-dimensional fluorescent scenes through diffusive
-biological tissues.
-
-\textbf{Author completion required:} Expand this abstract into the required
-stand-alone English thesis abstract before submission.
+Optical aberrations, introduced by the sample and by the microscope itself,
+blur fluorescence images and displace their features. Adaptive optics corrects
+them physically with an active wavefront corrector, but a single correction
+holds only over a limited region of the field, whereas the aberrations of a
+biological sample change across it. Computational methods instead deconvolve
+the image with an assumed or estimated point spread function (PSF), and an
+inaccurate PSF produces artifacts. Methods that measure an aberration that
+varies across the field, in hardware or computationally, do so from many
+exposures, for example by imaging one segment of the pupil at a time. In this thesis, we correct aberrations that vary
+across the field of 2D fluorescent scenes from a single capture of a Fourier
+light-field microscope (FLFM). Its lenslet array lies in a plane conjugate to
+the pupil, so each lenslet forms a view of the whole scene through its own
+pupil segment, and all segments are recorded at once.
+Each view therefore has a lower resolution than the full objective, but over
+such a small segment the aberrated wavefront is close to a tilt. For a flat
+scene, to first order the aberration thus shifts each view, by an amount that can vary across
+the field. Our reconstruction estimates and removes these shifts in two stages:
+a global stage aligns each view by a single translation, a local stage refines
+the alignment pixel by pixel, and the average of the refined views is the final
+image. It needs no PSF, wavefront corrector or scanning. We built an FLFM and
+imaged fluorescent beads under eyedrop gel and in chicken-breast tissue. In all
+four scenes, the reconstruction turned the field-varying blur of the
+conventional image into compact spots. Under the gel, where the
+aberration changes gradually, global alignment did most of this work. In
+tissue, where it changes from one bead to the next, local refinement produced
+the clearest changes.
 }
 
 \abstractHebrew{

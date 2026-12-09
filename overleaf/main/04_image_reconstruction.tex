@@ -35,7 +35,7 @@ The views also reveal aberrations that vary across the field. In a complex, hete
 Correction therefore takes two steps: one shift per view, then a shift per pixel. These are the global and local stages of the reconstruction.
 
 % View extraction moved here 2026-11-25 (author): the notation is first used by the two stages.
-Both stages work on the views as separate images, so we first cut the sensor frame into a $K\times K$ grid of views, one per lenslet. Note that $K$ counts the views we extract along each side, while $N$ (\cref{sec:flfm-principle}) counts the whole views across the pupil in the optical design; in our acquisitions $K=N=7$ (\cref{sec:app-view-extraction}). We denote by $V_{ij}(y,x)$ view $(i,j)$, with $i,j\in\{1,\ldots,K\}$, at pixel row $y$ and column $x$ of the $H\times W$ grid $\Omega$ shared by all views. We use the FLFM notation of Guo et al.~\cite{guo2019fourierLightField}.
+Both stages work on the views as separate images, so we first cut the sensor frame into a $K\times K$ grid of views, one per lenslet (\cref{fig:raw-capture}). Note that $K$ counts the views we extract along each side, while $N$ (\cref{sec:flfm-principle}) counts the whole views across the pupil in the optical design; in our acquisitions $K=N=7$ (\cref{sec:app-view-extraction}). We denote by $V_{ij}(y,x)$ view $(i,j)$, with $i,j\in\{1,\ldots,K\}$, at pixel row $y$ and column $x$ of the $H\times W$ grid $\Omega$ shared by all views. We use the FLFM notation of Guo et al.~\cite{guo2019fourierLightField}.
 
 In the global stage, the central view $V_{cc}$ is the reference. Cross-correlation over a bounded range of integer shifts $s$ gives one translation for each entire view,
 

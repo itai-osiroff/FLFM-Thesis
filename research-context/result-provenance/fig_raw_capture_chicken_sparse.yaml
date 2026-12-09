@@ -1,0 +1,33 @@
+figure_id: fig_raw_capture_chicken_sparse
+chapter: "3 (What is a light-field microscope): fig:raw-capture, after the third paragraph of Section 3.6, Designing our instrument (overleaf/main/03_light_field_microscope.tex), from 2026-12-09; referenced again in Chapter 4's view-extraction sentence"
+thesis_location: overleaf/figures/ch03/raw-capture.pdf
+caption_draft: candidate-outputs/figures-source/raw_capture_chicken_sparse/caption-draft.md
+status: "in the thesis (supervisor approval reported by the author, 2026-12-09; departure recorded in planning/revised-thesis-structure.md)"
+parent_trio_figure: research-context/result-provenance/fig_trio_chicken_sparse.yaml
+
+scene:
+  sample: "Beads with chicken-breast tissue, sparse (the scene of Fig. 5.3)"
+  acquisition_date: 2026-07-02
+  data_root: "C:/Users/admin2/OneDrive - Technion/office computer files/images_output/2_7_26"
+  main_capture: main/beads_2um_sparse_chicken_24kus.tiff
+  capture_sha256: ef6d5fd5f3c92f1ce0b6b6ce59f22957e4fd6b0b8225b39d49ade3da51410904
+  processing: "None: the raw sensor frame as recorded, no dark subtraction, no reconstruction."
+
+figure:
+  pipeline: "scripts/figure-preparation/raw_capture_figure.m (setup, render, select) with the +rawcapture helpers; tests in scripts/figure-preparation/tests/test_raw_capture_figure.m"
+  figure_folder: candidate-outputs/figures-source/raw_capture_chicken_sparse
+  selected_generation: 20261209T075821784Z-8c5dd5b5
+  recipe_sha256: 3edeb37a0c32bd5d6881d585c797efc4eaec410b67f4c1c05a8f4867fc7e6d02
+  pdf_sha256: 1b9bc5f2e7f8d8ae93cd255acf291cbb8b71ede3462f6d8d61de27c70a258bd6
+  view_grid: "7x7, pitch 400 px, zero-based (x, y) center of the center view (2723, 2346), the grid shared by all acquisitions (Appendix C). Cells follow algo extract_views (moment_images/im_process.py) at the pinned commit 2d2ba07."
+  panel_a: "Frame rows 797-3896, columns 1174-4273 (one-based; grid plus a 150 px margin), block mean 4x4, display window 1st-99.7th percentile [84, 2829], gamma 0.5."
+  panels_b_c: "220x220 px window at in-view offset (90, 90) in views (4,4) and (1,4); shared display window 1st-99.9th percentile of both crops [147, 8648], gamma 0.7; crosshair at crop pixel (110, 110)."
+  scale_bar: "100 um at p = 1.99 um per object-space pixel (Appendix C design table; Appendix B)."
+  view_choice: "The top view (1,4) was chosen by inspection; normalized cross-correlation of the two crops gave about 24 px up and 8 px left. Used only for the choice, not shown."
+  layout: "Drawn at the 14.5 cm text width; the trimmed PDF is 12.9 cm wide and is included at \\linewidth (about x1.13)."
+  repository_revision_at_render: "34ef09bd7097d7c454a54fdec5a107867000f692 (figure tools modified: true; the 'Center view' label change of 2026-12-09 was uncommitted)"
+
+limitations:
+  - "The display windows and gamma are chosen for visibility; brightness across views is comparable within panel (a) but not in absolute units."
+  - "The view shift is visible against the crosshair but is not measured or annotated in the figure."
+  - "Inherits the parent trio record's caveats on the acquisition (exposure from the file name, OneDrive timestamps)."

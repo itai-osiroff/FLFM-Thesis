@@ -151,6 +151,13 @@ We now apply these relations to the instrument used in this thesis. We started f
 
 We chose $N=7$. More views sample the wavefront more finely (\cref{sec:aberrations-as-shifts}) but make each view coarser (\cref{sec:factors-of-n}); with seven, $NA_{view}\approx0.1$. A stock array of 3~mm pitch and 55~mm focal length, behind a camera relay of magnification 0.375, then gives an FOV of about 550~$\mu$m at $\alpha\approx1.3$ (Appendix~\ref{sec:app-sampling}).
 
-The stock pitch fits 7.5 lenslets across the pupil image rather than seven, so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}. Appendix~\ref{app:system} gives the parts, the limits behind each choice and the design table (\cref{tab:design-parameters}).
+The stock pitch fits 7.5 lenslets across the pupil image rather than seven (\cref{fig:raw-capture}), so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}. Appendix~\ref{app:system} gives the parts, the limits behind each choice and the design table (\cref{tab:design-parameters}).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/ch03/raw-capture.pdf}
+    \caption[A raw frame from our FLFM.]{A raw frame from our FLFM, the capture of the tissue scene in \cref{fig:trio-chicken-sparse}. (a) The sensor frame over the view grid, on one display window for all views. Each lenslet forms one view, and the reconstruction cuts the frame into the $7\times7$ cells outlined in gray; views are numbered (row, column) from the top left. The pupil image is round and about 7.5 lenslets wide, so the corner views are dark and the views at the edge of the grid are dimmer. (b, c) The same window in the center view and in the top view of the middle column (boxes in a), on one display window, with the crosshair at the same position. In the top view the bead clusters appear higher.}
+    \label{fig:raw-capture}
+\end{figure}
 
 Thus, each of the $N\times N$ views is a small-aperture microscope, $N$ times coarser than the objective laterally and with $N^2$ times its axial range. An emitter off the focal plane shifts between the views by parallax. \Cref{ch:image-reconstruction} shows that an aberration also shifts the views, and undoes these shifts by aligning and averaging the views.

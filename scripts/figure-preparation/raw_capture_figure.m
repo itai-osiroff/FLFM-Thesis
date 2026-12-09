@@ -60,7 +60,7 @@ recipe.grid = struct('centerColumn', 2723, 'centerRow', 2346, 'pitchPixels', 400
     '(moment_images/im_process.py, pinned commit 2d2ba07).']);
 recipe.frame = struct('marginPixels', 300, 'downsample', 4, 'lowPercentile', 1, ...
     'highPercentile', 99.7, 'gamma', 0.5);
-recipe.views = struct('row', {4, 4}, 'column', {4, 7}, 'label', {'Centre view', 'Edge view'});
+recipe.views = struct('row', {4, 4}, 'column', {4, 7}, 'label', {'Center view', 'Edge view'});
 recipe.window = struct('columnOffset', 141, 'rowOffset', 141, 'sizePixels', 120);
 recipe.crosshair = struct('column', 60, 'row', 60);
 recipe.crops = struct('lowPercentile', 1, 'highPercentile', 99.9, 'gamma', 0.7);

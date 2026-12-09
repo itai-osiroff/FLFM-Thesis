@@ -1,7 +1,7 @@
 {
-  "generationId": "20261206T163401835Z-c9e2216d",
-  "createdUtc": "2026-12-06T16:34:10Z",
-  "recipeSha256": "007ad41431904e69786819f6d35ea136393840835c0f790ce0fbb32c7174b0cf",
+  "generationId": "20261209T075821784Z-8c5dd5b5",
+  "createdUtc": "2026-12-09T07:58:37Z",
+  "recipeSha256": "3edeb37a0c32bd5d6881d585c797efc4eaec410b67f4c1c05a8f4867fc7e6d02",
   "inputs": {
     "dataRoot": "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\2_7_26",
     "capture": {
@@ -42,22 +42,22 @@
     ]
   },
   "repository": {
-    "revision": "c8f0ac986297a1ecf6b01a076d22c232d964ce1d",
+    "revision": "34ef09bd7097d7c454a54fdec5a107867000f692",
     "figureToolsModified": true
   },
   "matlab": "25.2.0.3123386 (R2025b) Update 3",
   "outputs": [
     {
       "name": "figure.pdf",
-      "sha256": "885e6b51c6471f0de30c4efaad4cb603a6573019cf99a7d85bfefdc9efbc60d4"
+      "sha256": "1b9bc5f2e7f8d8ae93cd255acf291cbb8b71ede3462f6d8d61de27c70a258bd6"
     },
     {
       "name": "figure.png",
-      "sha256": "d56e37c9a56926bba1f65bdd51f683f90e74a8990f0d6f01a45c2ee661adb171"
+      "sha256": "909f052775c9a2d5be0a922ef698ca87200a1dd256ae1770514c625c17fb267c"
     },
     {
       "name": "raw-capture-recipe.json",
-      "sha256": "007ad41431904e69786819f6d35ea136393840835c0f790ce0fbb32c7174b0cf"
+      "sha256": "3edeb37a0c32bd5d6881d585c797efc4eaec410b67f4c1c05a8f4867fc7e6d02"
     }
   ]
 }

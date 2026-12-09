@@ -115,13 +115,13 @@ The FOV in turn sets the focal length $f_{MLA}$ of the lenslets. The array divid
 \end{equation}
 We take $f_{MLA}$ at this bound, so that the image of the FOV fills its pitch and no pixel is left between the views.
 
-This idealized path, however, fixes three sizes that a real design must choose. The array would sit in the back pupil, inside the objective. Its pitch would be $D_{pupil}/N$, about 1~mm for our objective. Finally, the views fill the sensor only if its width equals that of the pupil, $N_{px}P=D_{pupil}$, where $P$ is the pixel pitch of the sensor.
+This idealized path, however, cannot be built as drawn, because it ties the array and the sensor to the objective's pupil. The back pupil lies inside the objective, out of reach of an array, and dividing it would set the pitch at $D_{pupil}/N$, about 1~mm for our objective, rather than that of an available array. The views also fill the sensor only if its width equals the pupil diameter, $N_{px}P=D_{pupil}$, with $P$ the pixel pitch of the sensor.
 
 % ------------------------------------------------------------------ A5
 \section{Relays and magnification}
 \label{sec:relays}
 
-A real instrument frees these three sizes with two relays (\cref{fig:flfm-full-path}). The pupil relay brings the back pupil out of the objective and scales it to the array, and the camera relay scales the views to the sensor; the relations of \cref{sec:fov-sensor-spec} still hold.
+A real instrument removes these constraints with two relays (\cref{fig:flfm-full-path}). The pupil relay brings the back pupil out of the objective and scales it to the array, and the camera relay scales the views to the sensor; the relations of \cref{sec:fov-sensor-spec} still hold.
 
 The pupil relay consists of the tube lens and the Fourier lens, which image the back pupil onto the array with a diameter
 \begin{equation}
@@ -149,7 +149,7 @@ The camera relay, of magnification $M_{cam}$, then maps the focal plane of the l
 
 We now apply these relations to the instrument used in this thesis. We started from the objective ($NA=0.75$, $f_{obj}=5$~mm) and the 515~nm emission. A 250~mm tube lens ($M=50$) and a 750~mm Fourier lens, chosen to fit our optical table, give a pupil image 22.5~mm across (Eq.~\eqref{eq:d-proj}).
 
-We chose $N=7$. More views sample the wavefront more finely (\cref{sec:aberrations-as-shifts}) but make each view coarser (\cref{sec:factors-of-n}); with seven, $NA_{view}\approx0.1$. A stock array of 3~mm pitch and 55~mm focal length, behind a camera relay of magnification 0.375, then gives an FOV of about 550~$\mu$m at $\alpha\approx1.3$ (Appendix~\ref{sec:app-sampling}).
+The number of views balances two needs: more views sample the wavefront more finely (\cref{sec:aberrations-as-shifts}) but make each view coarser (\cref{sec:factors-of-n}). We chose $N=7$, so that $NA_{view}\approx0.1$. The lenslets and the camera relay then set the FOV: a stock array of 3~mm pitch and 55~mm focal length, imaged onto the sensor with magnification 0.375, gives each view about 550~$\mu$m, sampled at $\alpha\approx1.3$ (Appendix~\ref{sec:app-sampling}).
 
 The stock pitch fits 7.5 lenslets across the pupil image rather than seven (\cref{fig:raw-capture}), so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}. Appendix~\ref{app:system} gives the parts, the limits behind each choice and the design table (\cref{tab:design-parameters}).
 
@@ -160,4 +160,4 @@ The stock pitch fits 7.5 lenslets across the pupil image rather than seven (\cre
     \label{fig:raw-capture}
 \end{figure}
 
-Thus, each of the $N\times N$ views is a small-aperture microscope, $N$ times coarser than the objective laterally and with $N^2$ times its axial range. An emitter off the focal plane shifts between the views by parallax. \Cref{ch:image-reconstruction} shows that an aberration also shifts the views, and undoes these shifts by aligning and averaging the views.
+Thus, each of the $N\times N$ views is a small-aperture microscope, $N$ times coarser than the objective laterally and with $N^2$ times its axial range. \Cref{ch:image-reconstruction} shows that an aberration shifts these views, and undoes the shifts by aligning and averaging them.

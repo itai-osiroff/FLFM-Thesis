@@ -36,7 +36,7 @@ Equation~\eqref{eq:conventional} implies that narrowing the aperture deepens the
 \section{From a microscope to a Fourier light-field microscope}
 \label{sec:flfm-principle}
 
-A light-field microscope records the direction of the rays with a microlens array, at the cost of spatial resolution (\cref{sec:lit-light-field-microscopy}). Fourier light-field microscopy (FLFM) places the array at a plane conjugate to the pupil of the objective \cite{guo2019fourierLightField}. Each lenslet then passes one square sub-aperture of the pupil and forms one view, so the system is a set of small-aperture microscopes looking at the same specimen from different directions. In the idealized path of \cref{fig:flfm-path}, the array sits in the back pupil of the objective and the sensor in the focal plane of the lenslets; the relays that a real instrument needs are added in \cref{sec:fov-sensor-spec}.
+A light-field microscope records the direction of the rays with a microlens array, at the cost of spatial resolution (\cref{sec:lit-light-field-microscopy}). Fourier light-field microscopy (FLFM) places the array at a plane conjugate to the pupil of the objective \cite{guo2019fourierLightField}. Each lenslet then passes one square sub-aperture of the pupil and forms one view, so the system is a set of small-aperture microscopes looking at the same specimen from different directions. In the idealized path of \cref{fig:flfm-path}, the array sits in the back pupil of the objective and the sensor in the focal plane of the lenslets; the relays that a real instrument needs are added in \cref{sec:relays}.
 
 We denote by $N$ the number of whole views across the pupil, an odd integer when a lenslet sits on the optical axis. The array thus forms $N\times N$ views. For simplicity, we assume that the $N$ lenslets exactly fill the pupil. Each then passes $1/N$ of its width, so the numerical aperture of one view is $NA_{view}=NA/N$, about 0.1 for our setup (Appendix~\ref{sec:app-resolution} treats a partial fill).
 
@@ -97,14 +97,42 @@ The two axial quantities thus separate. Unlike in the conventional microscope (\
 \section{Field of view and sampling}
 \label{sec:fov-sensor-spec}
 
-Having chosen $N$, we follow the full light path of \cref{fig:flfm-full-path} from the objective to the sensor. Each step fixes one design quantity: the pupil relay sets the lenslet pitch, the FOV sets the focal length of the lenslets, the camera relay sets the pixel size, and the sensor bounds the FOV.
+Having chosen $N$, we find the FOV that each view can cover and the lenslets that realize it. We work on the idealized path of \cref{fig:flfm-path} and add the relays of a real instrument in \cref{sec:relays}.
 
-On the idealized path of \cref{fig:flfm-path}, the array divides the back pupil, so the pitch would be $d_{MLA}=D_{pupil}/N$. In practice the back pupil lies inside the objective, so the tube lens and the Fourier lens relay it onto the array, magnified to a diameter
+The FOV follows from how the views share the pixels of the sensor. With the views side by side, each spans $N_{px}/N$ of the $N_{px}$ pixels across the sensor's short side (\cref{fig:flfm-path}, inset). We denote by $p$ the width that one pixel covers in object space, and by $\alpha=\Delta x_{LF}/p$ the number of pixels per resolution element of a view \cite[p.~25582]{guo2019fourierLightField}. We target $1\le\alpha\le2$: an FLFM is chosen for the angular data of a single capture, not for lateral resolution, so pixels beyond $\alpha=2$ would cost FOV without adding detail. The FOV of a view is then its pixel count times $p$:
+\begin{equation}
+    FOV = \frac{N_{px}\,p}{N} = \frac{\Delta x_{LF}\,N_{px}}{N\,\alpha} = \frac{N_{px}\,\Delta x_o}{\alpha}.
+    \label{eq:fov-pixels}
+\end{equation}
+The number of views cancels: at a given sampling, the pixel count alone bounds the FOV. Appendix~\ref{sec:app-sampling} derives the bound when the views do not fill the sensor.
+
+The FOV in turn sets the focal length $f_{MLA}$ of the lenslets. The array divides the back pupil, of diameter $D_{pupil}=2NA\,f_{obj}$ with $f_{obj}$ the focal length of the objective, so the lenslet pitch is $d_{MLA}=D_{pupil}/N$. Each lenslet images the FOV with magnification $f_{MLA}/f_{obj}$, and neighboring views must not overlap, so this image must fit within one pitch \cite[p.~25588]{guo2019fourierLightField}:
+\begin{equation}
+    FOV\,\frac{f_{MLA}}{f_{obj}} \le d_{MLA}
+    \quad\Longleftrightarrow\quad
+    f_{MLA} \le \frac{d_{MLA}\,f_{obj}}{FOV}.
+    \label{eq:fov-mla-f-ideal}
+\end{equation}
+We take $f_{MLA}$ at this bound, so that the image of the FOV fills its pitch and no pixel is left between the views.
+
+This idealized path, however, fixes three sizes that a real design must choose. The array would sit in the back pupil, inside the objective. Its pitch would be $D_{pupil}/N$, about 1~mm for our objective. Finally, the views fill the sensor only if its width equals that of the pupil, $N_{px}P=D_{pupil}$, where $P$ is the pixel pitch of the sensor.
+
+% ------------------------------------------------------------------ A5
+\section{Relays and magnification}
+\label{sec:relays}
+
+A real instrument frees these three sizes with two relays (\cref{fig:flfm-full-path}). The pupil relay brings the back pupil out of the objective and scales it to the array, and the camera relay scales the views to the sensor; the relations of \cref{sec:fov-sensor-spec} still hold.
+
+The pupil relay consists of the tube lens and the Fourier lens, which image the back pupil onto the array with a diameter
 \begin{equation}
     D_{proj} = \frac{2NA\,f_{FL}}{M},
     \label{eq:d-proj}
 \end{equation}
-where $f_{FL}$ is the focal length of the Fourier lens and $M$ the magnification of the objective and tube lens \cite[p.~25592]{guo2019fourierLightField}. The array divides this projected pupil, so the pitch is $d_{MLA}=D_{proj}/N$. Seen from the array, the relay acts as an objective of focal length $f_{FL}/M$. Since $f_{FL}$ can be chosen, the relay also lets the pitch match an available lenslet array; in the pupil of our objective itself, the lenslets would be about 1~mm across.
+where $f_{FL}$ is the focal length of the Fourier lens and $M$ the magnification of the objective and tube lens \cite[p.~25592]{guo2019fourierLightField}. The pitch becomes $d_{MLA}=D_{proj}/N$, so choosing $f_{FL}$ lets it match an available lenslet array. Seen from the array, the relay acts as an objective of focal length $f_{FL}/M$, so Eq.~\eqref{eq:fov-mla-f-ideal} becomes
+\begin{equation}
+    f_{MLA} \le \frac{d_{MLA}\,f_{FL}}{M\,FOV}.
+    \label{eq:fov-mla-f}
+\end{equation}
 
 \begin{figure}[tbp]
     \centering
@@ -113,23 +141,7 @@ where $f_{FL}$ is the focal length of the Fourier lens and $M$ the magnification
     \label{fig:flfm-full-path}
 \end{figure}
 
-Every lenslet forms an image of the whole FOV (orange bars in \cref{fig:flfm-path,fig:flfm-full-path}), and neighboring views must not overlap. In the focal plane of the lenslets, the FOV is magnified by $M\,f_{MLA}/f_{FL}$, with $f_{MLA}$ the focal length of the lenslets. Its image must fit within one pitch, which bounds this focal length \cite[p.~25588]{guo2019fourierLightField}:
-\begin{equation}
-    FOV\,\frac{M\,f_{MLA}}{f_{FL}} \le d_{MLA}
-    \quad\Longleftrightarrow\quad
-    f_{MLA} \le \frac{d_{MLA}\,f_{FL}}{M\,FOV}.
-    \label{eq:fov-mla-f}
-\end{equation}
-We take $f_{MLA}$ at this bound, so that the image of the FOV fills its pitch and no pixel is left between the views.
-
-The camera relay, of magnification $M_{cam}$, then maps the views onto the sensor. Across the projected pupil, the $N$ views span $N d_{MLA}=D_{proj}$, which in general does not match the width of the sensor, so the relay scales them to fill it. It also sets the pixel size in object space: a sensor pixel of pitch $P$ covers $p=P/M_T$, where $M_T=M\,f_{MLA}M_{cam}/f_{FL}$ is the magnification from the specimen to the sensor.
-
-The sensor, in turn, bounds the FOV. With each view filling its pitch and the views filling the sensor, each view spans $N_{px}/N$ of the $N_{px}$ pixels across the sensor's short side (\cref{fig:flfm-path}, inset). We denote by $\alpha=\Delta x_{LF}/p$ the number of pixels per resolution element of a view \cite[p.~25582]{guo2019fourierLightField}. We target $1\le\alpha\le2$: the views are already coarse, and an FLFM is chosen for the angular data of a single capture, not for lateral resolution, so pixels beyond $\alpha=2$ would cost FOV without adding detail. The FOV of a view is then its pixel count times $p$:
-\begin{equation}
-    FOV = \frac{N_{px}\,p}{N} = \frac{\Delta x_{LF}\,N_{px}}{N\,\alpha} = \frac{N_{px}\,\Delta x_o}{\alpha}.
-    \label{eq:fov-pixels}
-\end{equation}
-The number of views cancels: at a given sampling, the pixel count alone bounds the FOV, and a camera with more pixels allows a larger FOV. Appendix~\ref{sec:app-sampling} derives the bound when the views do not fill the sensor.
+The camera relay, of magnification $M_{cam}$, then maps the focal plane of the lenslets onto the sensor. It scales the $N$ views, which span $N d_{MLA}=D_{proj}$, to the width of the sensor, whatever its size. It also sets the pixel size in object space: a sensor pixel of pitch $P$ covers $p=P/M_T$, where $M_T=M\,f_{MLA}M_{cam}/f_{FL}$ is the magnification from the specimen to the sensor. Any camera can thus give the $p$ that the sampling target requires, and the FOV of Eq.~\eqref{eq:fov-pixels} still depends only on the pixel count.
 
 % ------------------------------------------------------------------ B1
 \section{Designing our instrument}

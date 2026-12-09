@@ -1,7 +1,7 @@
 \chapter{Additional derivations}
 \label{app:derivations}
 
-Supporting derivations are collected here when they are too detailed for the main chapters. \Cref{sec:app-sampling} derives how finely the camera samples each view on the full light path of Chapter~\ref{ch:light-field-microscope}. \Cref{sec:app-resolution} examines two approximations behind the resolution relations of that chapter: the whole number of views across the pupil and the largest viewing angle. \Cref{sec:app-dof} gives the depth of field with the pixel term and the cross-talk limit. Every relation is paraxial, and every number is a design value, not a measurement.
+Supporting derivations are collected here when they are too detailed for the main chapters. \Cref{sec:app-sampling} derives how finely the camera samples each view on the full light path of Chapter~\ref{ch:light-field-microscope}. \Cref{sec:app-resolution} examines two approximations behind the resolution relations of that chapter: the whole number of views across the pupil and the largest viewing angle. \Cref{sec:app-dof} gives the axial range with the pixel term and the cross-talk limit. Every relation is paraxial, and every number is a design value, not a measurement.
 
 \section{Sampling of the views}
 \label{sec:app-sampling}
@@ -61,7 +61,7 @@ and the light beyond them falls on partial lenslets whose views are not used. Ou
 
 \begin{table}[tbp]
     \centering
-    \caption{Resolution and depth of field of a view at $\lambda=515$~nm and $NA=0.75$, for the ideal fill $D_{proj}=7\,d_{MLA}$ assumed in \cref{sec:factors-of-n} and for our instrument, $D_{proj}=7.5\,d_{MLA}$. Paraxial relations, Eqs.~\eqref{eq:lateral-lf}, \eqref{eq:axial-lf} and \eqref{eq:dof-lf}, with $\sin\theta_{max}\approx NA$.}
+    \caption{Resolution and axial range of a view at $\lambda=515$~nm and $NA=0.75$, for the ideal fill $D_{proj}=7\,d_{MLA}$ assumed in \cref{sec:factors-of-n} and for our instrument, $D_{proj}=7.5\,d_{MLA}$. Paraxial relations, Eqs.~\eqref{eq:lateral-lf}, \eqref{eq:axial-lf} and \eqref{eq:dof-lf}, with $\sin\theta_{max}\approx NA$.}
     \label{tab:app-ideal-fill}
     \begin{tabular}{@{}lcccc@{}}
         \toprule
@@ -73,7 +73,7 @@ and the light beyond them falls on partial lenslets whose views are not used. Ou
     \end{tabular}
 \end{table}
 
-With $\sin\theta_{max}\approx NA$, the axial resolution depends on the fill only through $\Delta x_{LF}$, and the ratio of depth of field to axial resolution is $NA/NA_{view}$: $N$ for the ideal fill, 7.5 for our instrument.
+With $\sin\theta_{max}\approx NA$, the axial resolution depends on the fill only through $\Delta x_{LF}$, and the ratio of axial range to axial resolution is $NA/NA_{view}$: $N$ for the ideal fill, 7.5 for our instrument.
 
 \paragraph{The largest viewing angle.} Eq.~\eqref{eq:axial-lf} takes the largest angle at the edge of the pupil, $\sin\theta_{max}\approx NA=N\,NA_{view}$, since the system accepts rays up to the objective's aperture. Following Guo \cite{guo2019fourierLightField}, one may instead take the central ray of the outermost view. Its lenslet lies $d_{max}=(N-1)\,d_{MLA}/2$ from the axis and views the intermediate image at $\tan\theta'=d_{max}/f_{FL}$, so a defocus $\Delta z_{im}$ there shifts the image by $\Delta z_{im}\,d_{max}/f_{FL}$. Setting this shift equal to the resolution $M\,\Delta x_{LF}$ in that plane, and returning to object space with the axial magnification $M^2$,
 \begin{equation}
@@ -84,10 +84,10 @@ With $\sin\theta_{max}\approx NA$, the axial resolution depends on the fill only
 \end{equation}
 The two forms differ by $N/(N-1)$, about $1+1/N$, and give $N$ and $N-1$ separable planes. For the ideal fill with $N=7$ the pupil-edge form gives 3.20~$\mu$m and the central-ray form 3.74~$\mu$m. Without the paraxial step ($\tan\theta$ in place of $\sin\theta$), the same rays give 2.12~$\mu$m at the pupil edge and 2.86~$\mu$m at the central ray of the outermost view. Both paraxial forms are therefore conservative, and the pupil-edge form is the closer estimate of what the outermost view measures (12\% above it, against 31\%).
 
-\section{Depth of field}
+\section{Axial range}
 \label{sec:app-dof}
 
-The depth of field of a view is the smaller of two limits, the blur of the view itself and the cross-talk between neighboring views \cite{guo2019fourierLightField}.
+The axial range of a view is the smaller of two limits, the blur of the view itself and the cross-talk between neighboring views \cite{guo2019fourierLightField}.
 
 \paragraph{Diffraction and pixel blur.} A view has aperture $NA_{view}$, so an emitter at defocus $z$ is blurred over a diameter of about $2\,z\,NA_{view}$ in object space. The blur reaches the diffraction distance $\Delta x_{LF}=\lambda/(2NA_{view})$ at $|z|=\lambda/(4NA_{view}^2)$ and the projected pixel $p$ at $|z|=p/(2NA_{view})$. Taking both sides of focus and adding the circle-of-confusion term to the diffraction term, as in the classical expression for a microscope, gives
 \begin{equation}
@@ -104,7 +104,7 @@ Guo's wave term is the full width at half maximum, twice the width used here, so
     \frac{1}{2\alpha+1}\ \ (\text{Guo}).
     \label{eq:app-dof-share}
 \end{equation}
-The pixel term is therefore not negligible anywhere in the targeted range $1\le\alpha\le2$: it is 33--50\% of the depth of field in this convention and 20--33\% in Guo's. At our $\alpha\approx1.29$ it is 44\% and 28\%, and it raises the depth of field of a view from 25.8~$\mu$m to about 46~$\mu$m. Chapter~\ref{ch:light-field-microscope} quotes the diffraction term alone, $\mathrm{Range}_{z,LF}$; the thesis does not measure the depth of field, and no result depends on its exact value.
+The pixel term is therefore not negligible anywhere in the targeted range $1\le\alpha\le2$: it is 33--50\% of the axial range in this convention and 20--33\% in Guo's. At our $\alpha\approx1.29$ it is 44\% and 28\%, and it raises the axial range of a view from 25.8~$\mu$m to about 46~$\mu$m. Chapter~\ref{ch:light-field-microscope} quotes the diffraction term alone, $\mathrm{Range}_{z,LF}$; the thesis does not measure the axial range, and no result depends on its exact value.
 
 \paragraph{Cross-talk.} An emitter off the focal plane shifts laterally in each off-axis view by the parallax of Section~\ref{sec:factors-of-n}. A view records only a window of the image formed by the objective and tube lens, of width $M\,FOV_{max}=d_{MLA}f_{FL}/f_{MLA}$, and an emitter in focus sits at its center, so it can shift by $M\,FOV_{max}/2$ there before its light enters the neighboring window (\cref{fig:app-crosstalk}). Following Guo we take the nearest lenslet, which views the emitter at $\tan\theta_1=d_{MLA}/f_{FL}$, and project the allowed range back to object space with the axial magnification $M^2$:
 \begin{equation}
@@ -118,7 +118,7 @@ This is purely geometric: the pitch cancels, and neither the wavelength nor the 
 \begin{figure}[tbp]
     \centering
     \resizebox{0.75\textwidth}{!}{\input{figures/appB/crosstalk}}
-    \caption{The cross-talk limit of the depth of field, drawn in the intermediate image plane. The lines of sight of the nearest lenslet, at $\tan\theta_1=d_{MLA}/f_{FL}$, carry emitters at $\pm\frac{1}{2}M^2\mathrm{Range}_z^{xt}$ from the focal plane to the edges of the view's window, of width $M\,FOV_{max}$; beyond these, their light enters the neighboring window. Not to scale.}
+    \caption{The cross-talk limit of the axial range, drawn in the intermediate image plane. The lines of sight of the nearest lenslet, at $\tan\theta_1=d_{MLA}/f_{FL}$, carry emitters at $\pm\frac{1}{2}M^2\mathrm{Range}_z^{xt}$ from the focal plane to the edges of the view's window, of width $M\,FOV_{max}$; beyond these, their light enters the neighboring window. Not to scale.}
     \label{fig:app-crosstalk}
 \end{figure}
 

@@ -21,16 +21,16 @@ A Fourier light-field microscope divides the objective's pupil among small lensl
 \section{The conventional microscope}
 \label{sec:conventional-reminders}
 
-Consider a conventional wide-field fluorescence microscope whose objective has numerical aperture $NA$, imaging emission of wavelength $\lambda$. We describe it by its lateral resolution $\Delta x_o$, its axial resolution $\Delta z_o$, and its depth of field $\mathrm{Range}_{z,o}$, using the criteria of Goodman \cite[pp.~217--218, 231--233]{goodman2017fourierOptics} for a square pupil, to match the square lenslets of \cref{sec:flfm-principle}. Two incoherent point sources are resolved when their separation is larger than the diffraction limit, and the depth of field is the defocus at which the geometric blur equals this limit. Taking both sides of focus and referring the result to object space, for a dry objective,
+Consider a conventional wide-field fluorescence microscope whose objective has numerical aperture $NA$, imaging emission of wavelength $\lambda$. We describe it by its lateral resolution $\Delta x_o$, its axial resolution $\Delta z_o$, and its axial range $\mathrm{Range}_{z,o}$, using the criteria of Goodman \cite[pp.~217--218, 231--233]{goodman2017fourierOptics} for a square pupil, to match the square lenslets of \cref{sec:flfm-principle}. Two incoherent point sources are resolved when their separation is larger than the diffraction limit, and the axial range is the defocus at which the geometric blur equals this limit. Taking both sides of focus and referring the result to object space, for a dry objective,
 \begin{equation}
     \Delta x_o = \frac{\lambda}{2\,NA}, \qquad
     \Delta z_o = \mathrm{Range}_{z,o} = \frac{\lambda}{2\,NA^2}.
     \label{eq:conventional}
 \end{equation}
 
-In a conventional microscope the axial resolution and the depth of field are the same quantity. The camera records a single image, so the only cue to the depth of an emitter is its defocus blur. Two emitters on the optical axis are told apart only when one of them leaves the depth of field of the other. We will see in \cref{sec:factors-of-n} that the light field separates these two quantities.
+In a conventional microscope the axial resolution and the axial range are the same quantity. The camera records a single image, so the only cue to the depth of an emitter is its defocus blur. Two emitters on the optical axis are told apart only when one of them leaves the axial range of the other. We will see in \cref{sec:factors-of-n} that the light field separates these two quantities.
 
-Equation~\eqref{eq:conventional} implies that narrowing the aperture deepens the focus faster than it degrades the lateral resolution: halving $NA$ doubles $\Delta x_o$ but quadruples $\mathrm{Range}_{z,o}$. However, the camera still records one projection of the specimen. Emitters at different depths along the same line of sight now appear sharp and fall on the same pixel, so a narrower aperture weakens the defocus blur, which was the only depth cue. A larger depth of field alone therefore does not separate depths. For that, the rays must be recorded separately by their direction, as in the light-field microscope of the next section.
+Equation~\eqref{eq:conventional} implies that narrowing the aperture deepens the focus faster than it degrades the lateral resolution: halving $NA$ doubles $\Delta x_o$ but quadruples $\mathrm{Range}_{z,o}$. However, the camera still records one projection of the specimen. Emitters at different depths along the same line of sight now appear sharp and fall on the same pixel, so a narrower aperture weakens the defocus blur, which was the only depth cue. A larger axial range alone therefore does not separate depths. For that, the rays must be recorded separately by their direction, as in the light-field microscope of the next section.
 
 % ------------------------------------------------------------------ A2
 \section{From a microscope to a Fourier light-field microscope}
@@ -50,10 +50,10 @@ Designing an FLFM starts from two choices: $N$, and the field of view (FOV), the
 \end{figure}
 
 % ------------------------------------------------------------------ A3
-\section{Resolution and depth of field of the views}
+\section{Resolution and axial range of the views}
 \label{sec:factors-of-n}
 
-The more views divide the pupil, the coarser each view is, but the deeper its focus. Relative to the conventional microscope of Eq.~\eqref{eq:conventional}, the lateral resolution, axial resolution and depth of field of the FLFM are
+The more views divide the pupil, the coarser each view is, but the deeper its focus. Relative to the conventional microscope of Eq.~\eqref{eq:conventional}, the lateral resolution, axial resolution and axial range of the FLFM are
 \begin{equation}
     \Delta x_{LF} = N\,\Delta x_o, \qquad
     \Delta z_{LF} = N\,\Delta z_o, \qquad
@@ -84,12 +84,12 @@ At $NA=0.75$, $\tan\theta_{max}$ exceeds $\sin\theta_{max}$ by half, so this est
     \label{fig:axial-parallax}
 \end{figure}
 
-The depth of field of a view follows from Eq.~\eqref{eq:conventional} in the same way as its lateral resolution:
+The axial range of a view follows from Eq.~\eqref{eq:conventional} in the same way as its lateral resolution:
 \begin{equation}
     \mathrm{Range}_{z,LF} = \frac{\lambda}{2\,NA_{view}^2} = \frac{N^2\lambda}{2\,NA^2} = N^2\,\mathrm{Range}_{z,o}.
     \label{eq:dof-lf}
 \end{equation}
-This is the depth of field set by diffraction alone. Unlike in the conventional microscope (\cref{sec:conventional-reminders}), the depth of field is no longer the axial resolution but $N$ times larger, so one capture separates $N$ depth planes. For $7\times7$ views that exactly fill our objective's pupil, the depth of field grows from about 0.46~$\mu$m in the conventional microscope to about 22.4~$\mu$m in each view, while the axial resolution is about 3.2~$\mu$m.
+This is the axial range set by diffraction alone. Unlike in the conventional microscope (\cref{sec:conventional-reminders}), the axial range is no longer the axial resolution but $N$ times larger, so one capture separates $N$ depth planes. For $7\times7$ views that exactly fill our objective's pupil, the axial range grows from about 0.46~$\mu$m in the conventional microscope to about 22.4~$\mu$m in each view, while the axial resolution is about 3.2~$\mu$m.
 
 % ------------------------------------------------------------------ A4
 \section{Field of view and sampling}
@@ -139,6 +139,6 @@ We chose $N=7$, that is, $7\times7$ views. More views sample the wavefront more 
 
 We aimed at $\alpha\approx2$, the top of the targeted range. On our full light path, this sampling allows an FOV of about 550~$\mu$m (Eq.~\eqref{eq:app-sampling}). No overlap then caps $f_{MLA}$ at about 82~mm (Eq.~\eqref{eq:fov-mla-f}). We used stock 55~mm lenslets at the 3~mm pitch. Shorter lenslets form smaller views on the sensor, so the FOV spans fewer pixels, and $\alpha$ falls to about 1.3, still within the target.
 
-The stock 3~mm pitch fits 7.5 lenslets across the pupil image rather than seven, so $NA_{view}=0.1$, slightly below $NA/7$ (\cref{tab:app-ideal-fill}). Our views therefore have an optical lateral resolution of 2.58~$\mu$m, comparable to the 2~$\mu$m beads in \cref{ch:results}. Their axial resolution (3.4~$\mu$m) and depth of field (25.8~$\mu$m, against 22.4~$\mu$m for the ideal fill) are about 7.5 and 56 times the objective's (Eq.~\eqref{eq:factors-of-n}, with 7.5 in place of $N$).
+The stock 3~mm pitch fits 7.5 lenslets across the pupil image rather than seven, so $NA_{view}=0.1$, slightly below $NA/7$ (\cref{tab:app-ideal-fill}). Our views therefore have an optical lateral resolution of 2.58~$\mu$m, comparable to the 2~$\mu$m beads in \cref{ch:results}. Their axial resolution (3.4~$\mu$m) and axial range (25.8~$\mu$m, against 22.4~$\mu$m for the ideal fill) are about 7.5 and 56 times the objective's (Eq.~\eqref{eq:factors-of-n}, with 7.5 in place of $N$).
 
-Thus, each of the $N\times N$ views is a small-aperture microscope, $N$ times coarser than the objective laterally and with $N^2$ times its depth of field. An emitter off the focal plane shifts between the views by parallax. \Cref{ch:image-reconstruction} shows that an aberration also shifts the views, and undoes these shifts by aligning and averaging the views.
+Thus, each of the $N\times N$ views is a small-aperture microscope, $N$ times coarser than the objective laterally and with $N^2$ times its axial range. An emitter off the focal plane shifts between the views by parallax. \Cref{ch:image-reconstruction} shows that an aberration also shifts the views, and undoes these shifts by aligning and averaging the views.

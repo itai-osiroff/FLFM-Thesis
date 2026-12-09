@@ -38,7 +38,7 @@ Equation~\eqref{eq:conventional} implies that narrowing the aperture deepens the
 
 A light-field microscope records the direction of the rays with a microlens array, at the cost of spatial resolution (\cref{sec:lit-light-field-microscopy}). Fourier light-field microscopy (FLFM) places the array at a plane conjugate to the pupil of the objective \cite{guo2019fourierLightField}. Each lenslet then passes one square sub-aperture of the pupil and forms one view, so the system is a set of small-aperture microscopes looking at the same specimen from different directions. In the idealized path of \cref{fig:flfm-path}, the array sits in the back pupil of the objective and the sensor in the focal plane of the lenslets; the relays that a real instrument needs are added in \cref{sec:fov-sensor-spec}.
 
-We denote by $N$ the number of whole views across the pupil, an odd integer when a lenslet sits on the optical axis. The array thus forms $N\times N$ views. We denote by $NA_{view}=NA\,d_{MLA}/D_{pupil}$ the numerical aperture of one sub-aperture, where $d_{MLA}$ is the lenslet pitch and $D_{pupil}=2NA\,f_{obj}$ the diameter of the back pupil, with $f_{obj}$ the focal length of the objective. For simplicity, we assume that the $N$ lenslets exactly fill the pupil, so that $NA_{view}=NA/N$, about 0.1 for our setup (Appendix~\ref{sec:app-resolution} treats a partial fill).
+We denote by $N$ the number of whole views across the pupil, an odd integer when a lenslet sits on the optical axis. The array thus forms $N\times N$ views. For simplicity, we assume that the $N$ lenslets exactly fill the pupil. Each then passes $1/N$ of its width, so the numerical aperture of one view is $NA_{view}=NA/N$, about 0.1 for our setup (Appendix~\ref{sec:app-resolution} treats a partial fill).
 
 Designing an FLFM starts from two choices: $N$, and the field of view (FOV), the specimen width each view records. $N$ sets the performance of the views, and the FOV, with the given hardware, sets the optics that realize it.
 
@@ -53,11 +53,11 @@ Designing an FLFM starts from two choices: $N$, and the field of view (FOV), the
 \section{Resolution and axial range of the views}
 \label{sec:factors-of-n}
 
-The more views divide the pupil, the coarser each view is, but the deeper its focus. Relative to the conventional microscope of Eq.~\eqref{eq:conventional}, the lateral resolution, axial resolution and axial range of the FLFM are
+The more views divide the pupil, the coarser each view is, but the deeper its focus. Relative to the conventional microscope of Eq.~\eqref{eq:conventional}, the lateral resolution, axial range and axial resolution of the FLFM are
 \begin{equation}
     \Delta x_{LF} = N\,\Delta x_o, \qquad
-    \Delta z_{LF} = N\,\Delta z_o, \qquad
-    \mathrm{Range}_{z,LF} = N^2\,\mathrm{Range}_{z,o}.
+    \mathrm{Range}_{z,LF} = N^2\,\mathrm{Range}_{z,o}, \qquad
+    \Delta z_{LF} = N\,\Delta z_o.
     \label{eq:factors-of-n}
 \end{equation}
 
@@ -67,7 +67,14 @@ Each view is a conventional microscope of aperture $NA_{view}$ \cite{guo2019four
     \label{eq:lateral-lf}
 \end{equation}
 
-The axial resolution follows from parallax (\cref{fig:axial-parallax}). Consider two point emitters on the optical axis, $\Delta z$ apart. A view looks at them along rays at an angle $\theta$ to the axis, and in the focal plane they appear displaced by $\Delta z\tan\theta$ \cite[p.~14]{cong2017xlfmZebrafish}. Since $\sin\theta$ is proportional to the distance of the view's sub-aperture from the center of the pupil, this parallax is zero in the central view and grows with that distance, in proportion to it in the paraxial approximation $\tan\theta\approx\sin\theta$. It is largest in the outermost view, whose rays reach $\theta_{max}$, the largest angle the objective accepts, with $\sin\theta_{max}\approx NA=N\cdot NA_{view}$. The two emitters are resolved when this largest displacement reaches $\Delta x_{LF}$ \cite[p.~25586]{guo2019fourierLightField}. Applying this approximation at $\theta_{max}$, the axial resolution is
+The axial range of a view follows from Eq.~\eqref{eq:conventional} in the same way:
+\begin{equation}
+    \mathrm{Range}_{z,LF} = \frac{\lambda}{2\,NA_{view}^2} = \frac{N^2\lambda}{2\,NA^2} = N^2\,\mathrm{Range}_{z,o}.
+    \label{eq:dof-lf}
+\end{equation}
+This is the axial range set by diffraction alone. For $7\times7$ views that exactly fill our objective's pupil, it grows from about 0.46~$\mu$m in the conventional microscope to about 22.4~$\mu$m in each view.
+
+The axial resolution, in contrast, follows from parallax (\cref{fig:axial-parallax}). Consider two point emitters on the optical axis, $\Delta z$ apart. A view looks at them along rays at an angle $\theta$ to the axis, and in the focal plane they appear displaced by $\Delta z\tan\theta$ \cite[p.~14]{cong2017xlfmZebrafish}. Since $\sin\theta$ is proportional to the distance of the view's sub-aperture from the center of the pupil, this parallax is zero in the central view and grows with that distance, in proportion to it in the paraxial approximation $\tan\theta\approx\sin\theta$. It is largest in the outermost view, whose rays reach $\theta_{max}$, the largest angle the objective accepts, with $\sin\theta_{max}\approx NA=N\cdot NA_{view}$. The two emitters are resolved when this largest displacement reaches $\Delta x_{LF}$ \cite[p.~25586]{guo2019fourierLightField}. Applying this approximation at $\theta_{max}$, the axial resolution is
 \begin{equation}
     \Delta z_{LF} = \frac{\Delta x_{LF}}{\tan\theta_{max}}
     \approx \frac{\Delta x_{LF}}{N\,NA_{view}}
@@ -84,12 +91,7 @@ At $NA=0.75$, $\tan\theta_{max}$ exceeds $\sin\theta_{max}$ by half, so this est
     \label{fig:axial-parallax}
 \end{figure}
 
-The axial range of a view follows from Eq.~\eqref{eq:conventional} in the same way as its lateral resolution:
-\begin{equation}
-    \mathrm{Range}_{z,LF} = \frac{\lambda}{2\,NA_{view}^2} = \frac{N^2\lambda}{2\,NA^2} = N^2\,\mathrm{Range}_{z,o}.
-    \label{eq:dof-lf}
-\end{equation}
-This is the axial range set by diffraction alone. Unlike in the conventional microscope (\cref{sec:conventional-reminders}), the axial range is no longer the axial resolution but $N$ times larger, so one capture separates $N$ depth planes. For $7\times7$ views that exactly fill our objective's pupil, the axial range grows from about 0.46~$\mu$m in the conventional microscope to about 22.4~$\mu$m in each view, while the axial resolution is about 3.2~$\mu$m.
+The two axial quantities thus separate. Unlike in the conventional microscope (\cref{sec:conventional-reminders}), the axial range is no longer the axial resolution but $N$ times larger, so one capture separates $N$ depth planes. For our $7\times7$ views, the axial range of about 22.4~$\mu$m holds planes about 3.2~$\mu$m apart.
 
 % ------------------------------------------------------------------ A4
 \section{Field of view and sampling}

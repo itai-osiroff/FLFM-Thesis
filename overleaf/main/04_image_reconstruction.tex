@@ -18,7 +18,7 @@ In a uniform medium, an in-focus emitter's light reaches the back pupil as a pla
 
 Defocus, for example, adds a quadratic phase, whose slope grows linearly with distance from the pupil center. Each view therefore shifts in proportion to its position, the parallax of \cref{sec:factors-of-n}. Since a single depth sets all these shifts, refocusing undoes them \cite{levoy2009recordingControlling4d}. A general aberration also shifts every view, but by amounts no single parameter predicts, so each shift must be measured.
 
-A conventional microscope adds the light of all segments, so these shifted copies blur together. The FLFM records the views apart, so shifting them back before averaging removes the aberration, up to the phase variation within each segment. The price is resolution: each view resolves only $\Delta x_{LF}=N\Delta x_o$, and following the wavefront with more, smaller segments coarsens every view.
+Recording the views separately is what makes these shifts correctable. A conventional microscope adds the light of all segments, so the shifted copies blur together. The FLFM records the views apart, so shifting them back before averaging removes the aberration, up to the phase variation within each segment. The price is resolution: each view resolves only $\Delta x_{LF}=N\Delta x_o$, and following the wavefront with more, smaller segments coarsens every view.
 
 The views also reveal aberrations that vary across the field. In a complex, heterogeneous sample, an emitter elsewhere follows a different path and meets a different aberration (\cref{fig:aberration-segments}b), so its views shift differently. Measuring the shifts locally, within bounded search ranges, undoes this variation too.
 
@@ -37,12 +37,10 @@ Correction therefore takes two steps: one shift per view, then a shift per pixel
 % View extraction moved here 2026-11-25 (author): the notation is first used by the two stages.
 Both stages work on the views as separate images, so we first cut the sensor frame into its $N\times N$ grid of views, one per lenslet in the pupil (\cref{fig:raw-capture}; \cref{sec:app-view-extraction}). We denote by $V_{ij}(y,x)$ view $(i,j)$, with $i,j\in\{1,\ldots,N\}$, at pixel row $y$ and column $x$ of the $H\times W$ grid $\Omega$ shared by all views. We use the FLFM notation of Guo et al.~\cite{guo2019fourierLightField}.
 
-In the global stage, the central view $V_{cc}$ is the reference. Cross-correlation over a bounded range of integer shifts $s$ gives one translation for each entire view,
-
+The global stage finds one translation for each entire view, with the central view $V_{cc}$ as the reference. Cross-correlation over a bounded range of integer shifts $s$ gives this translation,
 \begin{equation}
     d^g_{ij}=\operatorname*{arg\,max}_{s}\sum_{(y,x)\in\Omega}V_{cc}(y,x)\,V_{ij}(y-s_y,x-s_x).
 \end{equation}
-
 Translating each view by $d^g_{ij}$ gives the aligned views $V^g_{ij}$. Their pixelwise mean over all $N^2$ views is the intermediate global-stage average $G$.
 
 A single translation cannot follow displacements that vary across a view, so the local stage uses $G$ as the reference for every aligned view and selects a displacement at each pixel,

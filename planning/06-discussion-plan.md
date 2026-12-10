@@ -2,11 +2,11 @@
 
 > **Status:** active — structure approved by the supervisor (2026-11-29); paragraph plan revised by the author 2026-12-02; opening and 6.1 drafted 2026-12-02
 >
-> **Reviewed:** 2026-12-09 (author cuts, TODO 6E.7: 6.1 first paragraph tightened; 6.2 opening no longer re-describes the algorithm; 6.3 without the agar-sample, visualization and open-implementation sentences, without Wu et al., sectioning compared with confocal only, registration paragraph made explicit. Words: opening 72, 6.1 382, 6.2 410, 6.3 454, total about 1,320); 2026-12-09 (6.3 rewritten, TODO 6D: two directions in the supervisor's order, 3D scenes as an all-in-focus image then a true 3D focal stack, and structured illumination for sectioning then registration; parallax-fitting, number-of-views and per-view-shape paragraphs cut; "In summary" closing replaced; about 510 words of 600. Current words: opening 72, 6.1 416, 6.2 423, 6.3 510); 2026-12-09 (6.2 rewritten, TODO 6C: overview sentence added, PSF and AO-hardware paragraphs merged, competitors in one sentence with Wu et al. moved out, assumptions paragraph ends on the local stage as the step toward 3D; five paragraphs to four, about 390 words of 560); 2026-12-09 (opening and 6.1 rewritten after the supervisor's annotated PDF and the 2026-12-08 meeting, TODO 6A-6B: 6.1 four paragraphs to three, about 415 words of 550; Mertz dropped, distance dependence added with a citation still needed; 6.2 and 6.3 not yet revised); 2026-12-03 (review items 11, 16, 18-20, item 22); 2026-12-03 (review items 6, 9, 10, item 21); 2026-12-03 (6.1 and 6.2 wording, item 20); 2026-12-03 (6.3 cut to its cap, item 19); 2026-12-03 (scientific review fixes, item 18; Decision 8 gel wording changed); 2026-12-03 (6.3 revised after the author's review); 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
+> **Reviewed:** 2026-12-10 (budget recorded after the 2026-12-09 rewrite: chapter about 2.8 pages, section caps opening 75, 6.1 325, 6.2 395, 6.3 455, author-approved departure; texcount 72, 324, 391, 454, total 1,241); 2026-12-09 (author cuts, TODO 6E.7: 6.1 first paragraph tightened; 6.2 opening no longer re-describes the algorithm; 6.3 without the agar-sample, visualization and open-implementation sentences, without Wu et al., sectioning compared with confocal only, registration paragraph made explicit. Words: opening 72, 6.1 382, 6.2 410, 6.3 454, total about 1,320); 2026-12-09 (6.3 rewritten, TODO 6D: two directions in the supervisor's order, 3D scenes as an all-in-focus image then a true 3D focal stack, and structured illumination for sectioning then registration; parallax-fitting, number-of-views and per-view-shape paragraphs cut; "In summary" closing replaced; about 510 words of 600. Current words: opening 72, 6.1 416, 6.2 423, 6.3 510); 2026-12-09 (6.2 rewritten, TODO 6C: overview sentence added, PSF and AO-hardware paragraphs merged, competitors in one sentence with Wu et al. moved out, assumptions paragraph ends on the local stage as the step toward 3D; five paragraphs to four, about 390 words of 560); 2026-12-09 (opening and 6.1 rewritten after the supervisor's annotated PDF and the 2026-12-08 meeting, TODO 6A-6B: 6.1 four paragraphs to three, about 415 words of 550; Mertz dropped, distance dependence added with a citation still needed; 6.2 and 6.3 not yet revised); 2026-12-03 (review items 11, 16, 18-20, item 22); 2026-12-03 (review items 6, 9, 10, item 21); 2026-12-03 (6.1 and 6.2 wording, item 20); 2026-12-03 (6.3 cut to its cap, item 19); 2026-12-03 (scientific review fixes, item 18; Decision 8 gel wording changed); 2026-12-03 (6.3 revised after the author's review); 2026-12-02 (paragraph plan for the opening and 6.1–6.3 after the finished Chapter 2, Wu 2021 and the line profiles; author edits: gel wording, the flat scene as a shared assumption, visual evaluation not a trade-off; structured illumination cited; closing paragraph after Hadar's thesis); 2026-11-29 (after the supervisor meeting: 6.1 reframed on where each aberration arises, 6.3 and 6.5 struck, their words moved to 6.1, 6.2 and 6.4, future work led by 3D and structured illumination); 2026-11-29 (6.1 reframed on both stages, 6.2 retitled and led by advantages, 6.3 cut to one optional paragraph, 6.4 reframed as extensions); 2026-11-26
 >
-> **Target:** [06_discussion_and_conclusions.tex](../overleaf/main/06_discussion_and_conclusions.tex) (still the template placeholder)
+> **Target:** [06_discussion_and_conclusions.tex](../overleaf/main/06_discussion_and_conclusions.tex) (drafted; rewritten 2026-12-09)
 >
-> **Budget:** about 4 pages of prose (approved 2026-11-12; [authoritative structure](revised-thesis-structure.md)). Section caps as recorded on 2026-11-29; no departure since.
+> **Budget:** about 2.8 pages of prose (approved 2026-12-10, down from about 4 approved 2026-11-12; [authoritative structure](revised-thesis-structure.md)). Section caps as recorded on 2026-12-10.
 
 ## Job
 
@@ -20,27 +20,34 @@ average, not deconvolution, learned reconstruction or scattering inversion.
 
 ## Section plan (revised 2026-12-02)
 
-Yardstick: about 450 words a page, so the 4-page budget is about 1,800 words.
+Yardstick: about 450 words a page, so the 2.8-page budget is about 1,250 words.
 The struck 6.3 (Scope) and 6.5 (Conclusions) leave three numbered sections; the
-former 6.4 Future work is 6.3 in the .tex. Paragraph word counts are guides
-inside the approved section caps.
+former 6.4 Future work is 6.3 in the .tex.
 
-| Section | Cap (words) |
-| --- | --- |
-| Opening | 70 |
-| 6.1 The roles of the two stages | 550 |
-| 6.2 Advantages over existing methods | 560 |
-| 6.3 Future work (including the closing paragraph) | 600 |
-| **Total** | **about 1,780** |
+Caps since 2026-12-10 (author-approved departure, after the supervisor asked on
+2026-12-08 for a much shorter Discussion). Each cap is the rewritten section's
+texcount on 2026-12-10, rounded up to 5. The 2026-11-29 caps are kept for the
+record. The paragraph tables below are the 2026-12-02 plan. The 2026-12-09
+rewrite replaced them (6.1 in three paragraphs, 6.2 in four, 6.3 as a lead-in,
+two paragraphs on 3D scenes, two on structured illumination and the closing), so
+their word counts are history, not guides.
 
-### Opening (70)
+| Section | Cap (words), 2026-12-10 | Measured 2026-12-10 | Cap, 2026-11-29 |
+| --- | --- | --- | --- |
+| Opening | 75 | 72 | 70 |
+| 6.1 The roles of the two stages | 325 | 324 | 550 |
+| 6.2 Advantages over existing methods | 395 | 391 | 560 |
+| 6.3 Future work (including the closing paragraph) | 455 | 454 | 600 |
+| **Total** | **1,250** | **1,241** | **about 1,780** |
+
+### Opening (75; 70 until 2026-12-10)
 
 What the four scenes show: aberrations corrected from the views of one FLFM
 capture, with no PSF, corrector or scanning. One sentence on the order of the
 chapter: why both stages, what this offers over prior methods, where it goes
 next.
 
-### 6.1 The roles of the two stages (550)
+### 6.1 The roles of the two stages (325; 550 until 2026-12-10)
 
 | ¶ | Content | Words |
 | --- | --- | --- |
@@ -49,7 +56,7 @@ next.
 | 3 | **Local stage.** What one shift per view leaves is the part that differs across the field. Under the gel it remains in a few places (dense6 orange: a patch becomes three spots; slight in dense7). In tissue, where the aberration changes from bead to bead, the local stage brings the clearest changes (both fields). The two line profiles: the dip between two beads deepens from 0.60 in $G$ to 0.45 in $I_{\mathrm{rect}}$ under the gel, and from 0.74 to 0.58 in tissue, even where $G$ already separates them. Conclusion, worded "demonstrated for these four scenes": both stages improve both samples, in different proportions. | ~150 |
 | 4 | **Order of the stages; link to AO.** The global stage is also a precondition: the local search is bounded, so the large common shift of each view must go first (Ch. 4; an argument from the method, since no run skipped the global stage). Close with the AO parallel: the global stage is one correction for the whole field, like a single AO correction within an isoplanatic patch; the local stage corrects pixel by pixel, from the same capture. | ~130 |
 
-### 6.2 Advantages over existing methods (560)
+### 6.2 Advantages over existing methods (395; 560 until 2026-12-10)
 
 Organized by the three requirements of the Chapter 2 opening: a known or
 estimated PSF, added hardware or extra captures, and one correction across the
@@ -62,7 +69,7 @@ field.
 | 3 | **A correction that varies across the field, from one exposure (vs. 2.2 and 2.3).** AO needs one measurement and correction per isoplanatic patch or tile; Kam et al. a PSF per region; Ji et al. image one pupil segment at a time; Wu et al. scan, with several exposures per volume, and correct inside an iterative 3D reconstruction that relies on a PSF model. Here all segments arrive in one exposure, so nothing moves between measurements. No runtime claim. | ~150 |
 | 4 | **Trade-offs, then assumptions.** Trade-offs of the method itself: lateral resolution coarser by a factor of $N$ ($\Delta x_{LF}=N\Delta x_o$), and a correction made of shifts, which leaves the phase variation inside each segment (severe aberration also changes a view's shape, Chung et al.). Assumptions, stated as such and not as weaknesses: a scene within about one depth of field $\Delta z_{LF}$, which the method shares with other 2D corrections (wording and sources to be checked when drafting: 2D deconvolution with one PSF, AO correction for one focal plane); structure visible in enough views; shifts within the search bounds; a suitable central reference (Ch. 4). The 3D extension is taken up in 6.3. No mention of visual evaluation here (author, 2026-12-02). | ~170 |
 
-### 6.3 Future work (600)
+### 6.3 Future work (455; 600 until 2026-12-10)
 
 Extensions, not repairs, in this order.
 

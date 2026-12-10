@@ -36,7 +36,7 @@ excluded from the count.
 | 3 | What is a light-field microscope | about 4.2 pages: 3.7 design and performance + 0.5 design of our instrument (B1) |
 | 4 | Image reconstruction | about 1.92 pages plus one full-page figure and a two-emitter schematic (view extraction, aberrations as shifts, then the two stages; alignment-evolution figure; full detail in Appendix A) |
 | 5 | Results | about 1.9 pages and four trio figures, two with a line profile underneath (4.4 approved 2026-11-26, cut to 1.9 on 2026-12-09 at the supervisor's request; profiles 2026-11-30; imaging-setup preface, one eyedrop sample with two fields, then two tissue samples with one field each; no failure cases) |
-| 6 | Discussion and Conclusions | about 4 pages (opening, 6.1 both stages, 6.2 advantages, 6.3 future work; no separate conclusions section, 2026-11-29) |
+| 6 | Discussion and Conclusions | about 2.8 pages (4 approved 2026-11-12, cut to 2.8 on 2026-12-10 at the supervisor's request; caps opening 75, 6.1 325, 6.2 395, 6.3 455; opening, 6.1 both stages, 6.2 advantages, 6.3 future work; no separate conclusions section, 2026-11-29) |
 
 Appendices: A reconstruction method in detail, B derivations, C system and acquisition details (source file `d_system_details.tex`). There is no additional-results appendix (removed 2026-11-26): the thesis shows no results beyond the four scenes of Chapter 5.
 

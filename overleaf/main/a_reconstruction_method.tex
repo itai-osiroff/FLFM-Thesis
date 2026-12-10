@@ -1,7 +1,7 @@
 \chapter{Reconstruction method in detail}
 \label{app:reconstruction-method}
 
-\Cref{sec:global-local-alignment} described the reconstruction in outline: the global stage translates each view as a whole, and the local stage refines the aligned views pixel by pixel before they are averaged again. This appendix gives what the outline leaves out: the thresholded copies used for matching, the bounds of both searches, the exact local score, the optional intensity power, and the settings behind each figure. We keep the notation of Chapter~\ref{ch:image-reconstruction}: $V_{ij}(y,x)$ is view $(i,j)$ of the $K\times K$ grid, $(y,x)$ is a row-column position on the $H\times W$ pixel grid $\Omega$, and $c$ is the grid index of the central view. Figure~\ref{fig:reconstruction-sequence} traces the whole sequence, from the extracted views (\cref{sec:app-view-extraction}) to the final rectified image $I_{\mathrm{rect}}$.
+\Cref{sec:global-local-alignment} described the reconstruction in outline: the global stage translates each view as a whole, and the local stage refines the aligned views pixel by pixel before they are averaged again. This appendix gives what the outline leaves out: the thresholded copies used for matching, the bounds of both searches, the exact local score, the optional intensity power, and the settings behind each figure. We keep the notation of Chapter~\ref{ch:image-reconstruction}: $V_{ij}(y,x)$ is view $(i,j)$ of the $N\times N$ grid, $(y,x)$ is a row-column position on the $H\times W$ pixel grid $\Omega$, and $c$ is the grid index of the central view. Figure~\ref{fig:reconstruction-sequence} traces the whole sequence, from the extracted views (\cref{sec:app-view-extraction}) to the final rectified image $I_{\mathrm{rect}}$.
 
 \begingroup
 \raggedbottom
@@ -9,7 +9,7 @@
 \begin{figure}[tbp]
     \centering
     \resizebox{\textwidth}{!}{\input{figures/ch04/reconstruction-sequence}}
-    \caption[Two-stage reconstruction: global alignment and local refinement.]{Two-stage reconstruction of a single two-dimensional image from extracted FLFM views. Solid dark arrows carry unthresholded image intensities; dashed arrows supply thresholded copies for matching, optionally raised to a power in the local stage; orange arrows carry estimated displacements. Global matching estimates one translation per view against the central view. The aligned stack is retained for local warping, while its arithmetic mean $G$ supplies the local reference. Local matching selects a displacement at each pixel, followed by warping and averaging to form $I_{\mathrm{rect}}$. The vector sketches are schematic illustrations of the two spatial scales. Both means include all $K^2$ views.}
+    \caption[Two-stage reconstruction: global alignment and local refinement.]{Two-stage reconstruction of a single two-dimensional image from extracted FLFM views. Solid dark arrows carry unthresholded image intensities; dashed arrows supply thresholded copies for matching, optionally raised to a power in the local stage; orange arrows carry estimated displacements. Global matching estimates one translation per view against the central view. The aligned stack is retained for local warping, while its arithmetic mean $G$ supplies the local reference. Local matching selects a displacement at each pixel, followed by warping and averaging to form $I_{\mathrm{rect}}$. The vector sketches are schematic illustrations of the two spatial scales. Both means include all $N^2$ views.}
     \label{fig:reconstruction-sequence}
 \end{figure}
 
@@ -25,10 +25,10 @@ The global stage matches every view against the central view, $R^g=V_{cc}$. Matc
 
 where $s=(s_y,s_x)$ is an integer row-column translation in pixels and $b$ bounds the search in each direction. Here and in the local stage, values outside a view are taken as zero. The selected $d^g_{ij}$ is one translation for the entire view, and $d^g_{cc}=(0,0)$.
 
-The translations are applied to the original, unthresholded intensities. We denote by $V^g_{ij}$ view $V_{ij}$ translated by $d^g_{ij}$ onto the grid of the reference, so that an output position $(y,x)$ samples the input near $(y-d^g_{ij,y},\,x-d^g_{ij,x})$; the central view is copied unchanged. The pixelwise mean of the $K^2$ aligned views is the intermediate global-stage average,
+The translations are applied to the original, unthresholded intensities. We denote by $V^g_{ij}$ view $V_{ij}$ translated by $d^g_{ij}$ onto the grid of the reference, so that an output position $(y,x)$ samples the input near $(y-d^g_{ij,y},\,x-d^g_{ij,x})$; the central view is copied unchanged. The pixelwise mean of the $N^2$ aligned views is the intermediate global-stage average,
 
 \begin{equation}
-    G(y,x)=\frac{1}{K^2}\sum_{i=1}^{K}\sum_{j=1}^{K}V^g_{ij}(y,x),\qquad (y,x)\in\Omega.
+    G(y,x)=\frac{1}{N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}V^g_{ij}(y,x),\qquad (y,x)\in\Omega.
 \end{equation}
 
 Both stage averages weight every view equally, including the zero-valued borders that alignment introduces. Since $G$ contains every aligned view, each view also contributes to its own local reference.
@@ -56,7 +56,7 @@ Each displacement field warps its unthresholded, globally aligned view on the or
 
 \begin{equation}
     V^\ell_{ij}(y,x)=\operatorname{Interp}\!\left(V^g_{ij},(y,x)-d^\ell_{ij}(y,x)\right),
-    \qquad I_{\mathrm{rect}}(y,x)=\frac{1}{K^2}\sum_{i=1}^{K}\sum_{j=1}^{K}V^\ell_{ij}(y,x).
+    \qquad I_{\mathrm{rect}}(y,x)=\frac{1}{N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}V^\ell_{ij}(y,x).
 \end{equation}
 
 Each view is thus translated globally and then warped locally, and $I_{\mathrm{rect}}$ reflects both transformations. Because the local warp maximizes agreement with $G$, it can change the local shape and spacing of features as well as align them across views.

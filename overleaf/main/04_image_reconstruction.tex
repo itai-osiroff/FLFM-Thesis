@@ -4,14 +4,14 @@
 \begingroup
 \raggedbottom
 
-% Opening rewritten 2026-11-25 (author: ease the reader in). View extraction and the K-N note moved to the start of the global-and-local section the same day; the assumptions sentence sits after the two stages.
+% Opening rewritten 2026-11-25 (author: ease the reader in). View extraction moved to the start of the global-and-local section the same day; the assumptions sentence sits after the two stages.
 Chapter~\ref{ch:light-field-microscope} showed that one FLFM capture holds many small images of the scene, one per lenslet, each seen through a different part of the pupil. When the light crosses an aberrating sample, these views no longer line up: the same structure appears at slightly different positions in each. This chapter explains where these displacements come from and how we undo them to recover a single two-dimensional image. In short, we align the views and average them, as in classical light-field rendering \cite{levoyHanrahan1996lightFieldRendering}.
 
 \section{Aberrations as shifts}
 \label{sec:aberrations-as-shifts}
 
-% P1 rewritten 2026-11-25 (author: simpler, with a link to P2).
-Each view images the scene through one segment of the pupil, like a small-aperture microscope (\cref{fig:flfm-path}). Since fluorescent emitters are incoherent, a view is the sum of the images of the individual emitters \cite{guo2019fourierLightField}. We assume a flat scene, with all emitters within about $\Delta z_{LF}$ of one plane, so that their depth differences shift them between views by less than one resolution element (\cref{sec:factors-of-n}). Without aberration, the views of such a scene differ only by one global shift per view. To see how an aberration changes this, we follow the light of one emitter to the lenslets.
+% P1 rewritten 2026-11-25 (author: simpler, with a link to P2). Overview sentence added 2026-12-10 (supervisor: every paragraph opens with an overview or a link).
+To first order, an aberration shifts each view as a whole; this section shows why, and why the shift can vary across the field. Each view images the scene through one segment of the pupil, like a small-aperture microscope (\cref{fig:flfm-path}). Since fluorescent emitters are incoherent, a view is the sum of the images of the individual emitters \cite{guo2019fourierLightField}. We assume a flat scene, with all emitters within about $\Delta z_{LF}$ of one plane, so that their depth differences shift them between views by less than one resolution element (\cref{sec:factors-of-n}). Without aberration, the views of such a scene differ only by one global shift per view. To see how an aberration changes this, we follow the light of one emitter to the lenslets.
 
 % P2-P4 drafted 2026-11-25 in the supervisor's piecewise-linear terms (meeting 2026-11-24); they replace the text moved from Chapter 3. Figure fig:aberration-segments (approved 2026-11-25, departure table) drawn 2026-11-25 in figures/ch04/aberration-segments.tex.
 In a uniform medium, an in-focus emitter's light reaches the back pupil as a plane wave, with a linearly varying phase. Refractive-index variations in the sample distort this phase (\cref{fig:aberration-segments}a). Within each view's segment, we approximate the phase by a linear ramp of the same mean slope. This ramp tilts the segment's light and so shifts the whole view \cite{ji2010adaptiveOpticsPupilSegmentation}. The lenslets therefore fit the wavefront piecewise linearly.
@@ -35,7 +35,7 @@ The views also reveal aberrations that vary across the field. In a complex, hete
 Correction therefore takes two steps: one shift per view, then a shift per pixel. These are the global and local stages of the reconstruction.
 
 % View extraction moved here 2026-11-25 (author): the notation is first used by the two stages.
-Both stages work on the views as separate images, so we first cut the sensor frame into a $K\times K$ grid of views, one per lenslet (\cref{fig:raw-capture}). Note that $K$ counts the views we extract along each side, while $N$ (\cref{sec:flfm-principle}) counts the whole views across the pupil in the optical design; in our acquisitions $K=N=7$ (\cref{sec:app-view-extraction}). We denote by $V_{ij}(y,x)$ view $(i,j)$, with $i,j\in\{1,\ldots,K\}$, at pixel row $y$ and column $x$ of the $H\times W$ grid $\Omega$ shared by all views. We use the FLFM notation of Guo et al.~\cite{guo2019fourierLightField}.
+Both stages work on the views as separate images, so we first cut the sensor frame into its $N\times N$ grid of views, one per lenslet in the pupil (\cref{fig:raw-capture}; \cref{sec:app-view-extraction}). We denote by $V_{ij}(y,x)$ view $(i,j)$, with $i,j\in\{1,\ldots,N\}$, at pixel row $y$ and column $x$ of the $H\times W$ grid $\Omega$ shared by all views. We use the FLFM notation of Guo et al.~\cite{guo2019fourierLightField}.
 
 In the global stage, the central view $V_{cc}$ is the reference. Cross-correlation over a bounded range of integer shifts $s$ gives one translation for each entire view,
 
@@ -43,19 +43,23 @@ In the global stage, the central view $V_{cc}$ is the reference. Cross-correlati
     d^g_{ij}=\operatorname*{arg\,max}_{s}\sum_{(y,x)\in\Omega}V_{cc}(y,x)\,V_{ij}(y-s_y,x-s_x).
 \end{equation}
 
-Translating each view by $d^g_{ij}$ gives the aligned views $V^g_{ij}$. Their pixelwise mean over all $K^2$ views is the intermediate global-stage average $G$.
+Translating each view by $d^g_{ij}$ gives the aligned views $V^g_{ij}$. Their pixelwise mean over all $N^2$ views is the intermediate global-stage average $G$.
 
-A single translation cannot follow displacements that vary across a view, so the local stage uses $G$ as the reference for every aligned view. At each pixel, a bounded search, possibly in steps finer than one pixel, selects the displacement $d^\ell_{ij}(y,x)$ with the highest match score between $G$ and $V^g_{ij}$, whose intensities may first be raised to a power. The score is the Gaussian-weighted product of the two images around the pixel, divided by a Gaussian-weighted local intensity normalization, and each pixel's displacement is selected independently. Each aligned view is then warped by its displacement field, and the mean over all warped views is the final rectified image,
-
+A single translation cannot follow displacements that vary across a view, so the local stage uses $G$ as the reference for every aligned view and selects a displacement at each pixel,
+\begin{equation}
+    d^\ell_{ij}(y,x)=\operatorname*{arg\,max}_{s\in\mathcal S}
+    \frac{\mathcal G[\,G\,V^g_{ij,s}\,](y,x)}{\sqrt{\mathcal G[(V^g_{ij,s})^2](y,x)\,\mathcal G[G](y,x)}},
+\end{equation}
+where $V^g_{ij,s}$ is the aligned view shifted by a candidate $s$ from a bounded set $\mathcal S$, possibly in steps finer than one pixel, and $\mathcal G$ is a Gaussian-weighted sum around the pixel. The score thus compares the two images near each pixel, and the maximum is taken independently at each pixel. This is a simplified form of the score of Appendix~\ref{app:reconstruction-method}. Each aligned view is then warped by its displacement field, and the mean over all warped views is the final, locally rectified image,
 \begin{equation}
     V^\ell_{ij}(y,x)=\operatorname{Interp}\!\left(V^g_{ij},(y,x)-d^\ell_{ij}(y,x)\right),
-    \qquad I_{\mathrm{rect}}(y,x)=\frac{1}{K^2}\sum_{i=1}^{K}\sum_{j=1}^{K}V^\ell_{ij}(y,x).
+    \qquad I_{\mathrm{rect}}(y,x)=\frac{1}{N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}V^\ell_{ij}(y,x).
 \end{equation}
 
 Besides a flat scene (\cref{sec:aberrations-as-shifts}), both stages assume that corresponding structure is visible in enough views, that the shifts fall within the search bounds, and that the central view is a suitable reference.
 
 % Walk-through rewritten 2026-11-25 (author: use the figure, do not repeat its caption; lead with the point, not the numbers, which stay in the caption).
-Figure~\ref{fig:single-view-alignment} shows why one shift per view is not enough. Global alignment moves both regions of a view by the same shift (B), yet what remains of their displacement points in opposite directions (E). No single translation can correct both, but local refinement brings each region into register with $G$ (F). Comparing $G$ with $I_{\mathrm{rect}}$ from the same run therefore isolates what local refinement adds. Appendix~\ref{app:reconstruction-method} gives the complete method and the exact local score.
+Figure~\ref{fig:single-view-alignment} shows why one shift per view is not enough. Global alignment moves both regions of a view by the same shift (B), yet what remains of their displacement points in opposite directions (E). No single translation can correct both, but local refinement brings each region into register with $G$ (F). Comparing $G$ with $I_{\mathrm{rect}}$ from the same run therefore isolates what local refinement adds. Appendix~\ref{app:reconstruction-method} gives the complete method.
 
 \begin{figure}[p]
     \centering

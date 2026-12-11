@@ -17,14 +17,15 @@ such a small segment the aberrated wavefront is close to a tilt. For a flat
 scene, to first order the aberration thus shifts each view, by an amount that can vary across
 the field. Our reconstruction estimates and removes these shifts in two stages:
 a global stage aligns each view by a single translation, a local stage refines
-the alignment pixel by pixel, and the average of the refined views is the final
+the alignment pixel by pixel, and the average of the refined views is the final, locally rectified
 image. It needs no PSF, wavefront corrector or scanning. We built an FLFM and
 imaged fluorescent beads under eyedrop gel and in chicken-breast tissue. In all
 four scenes, the reconstruction turned the field-varying blur of the
 conventional image into compact spots. Under the gel, where the
 aberration changes gradually, global alignment did most of this work. In
 tissue, where it changes from one bead to the next, local refinement produced
-the clearest changes.
+the clearest changes. Since depth also shifts the views, the same alignment could
+extend the method to 3D scenes.
 }
 
 \abstractHebrew{

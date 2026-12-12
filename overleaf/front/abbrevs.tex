@@ -1,0 +1,91 @@
+% Notation and Abbreviations (front matter), read by the iitthesis class.
+% The chapters write symbols and abbreviations directly rather than through
+% \gls, so thesis.tex calls \keepUnusedAbbreviations and every entry is
+% listed, without page numbers. The sort keys fix the order: optics symbols
+% (Chapter 3, Appendix B), reconstruction symbols (Chapter 4), abbreviations.
+% Keep each description in step with the symbol's definition in the text.
+
+% The class's list style sets a column width as \textwidth - 3cm - ..., which
+% needs calc.
+\usepackage{calc}
+
+% Subheadings. The class's list style hides group headings; keep its rows and
+% add a bold heading row per group. A strut in the B and C headings leaves a
+% blank line above them. The class's entry rows start with a space, so the
+% heading does too, to align with them. The sort keys a.., b.., c.. put the
+% entries in groups A, B, C.
+\makeatletter
+\@namedef{notation@groupA}{Optics}
+\@namedef{notation@groupB}{Image reconstruction}
+\@namedef{notation@groupC}{Abbreviations}
+\@namedef{notation@strutA}{}
+\@namedef{notation@strutB}{\rule{0pt}{2\baselineskip}}
+\@namedef{notation@strutC}{\rule{0pt}{2\baselineskip}}
+\let\@glsstyle@iitthesisplain\@glsstyle@iitthesis
+\renewglossarystyle{iitthesis}{%
+  \@glsstyle@iitthesisplain
+  \renewcommand*{\glsgroupheading}[1]{%
+    \multicolumn{3}{p{\textwidth-2\tabcolsep}}{%
+      \leavevmode\csname notation@strut##1\endcsname\ \textbf{\csname notation@group##1\endcsname}}%
+    \tabularnewline}%
+}
+\makeatother
+
+\newcommand{\notationsymbol}[4]{%
+  \newglossaryentry{#1}{type=notation,name={#2},description={#3},sort={#4}}}
+
+% Optics: the conventional microscope and the views
+\notationsymbol{sym-lambda}{$\lambda$}{Emission wavelength}{a01}
+\notationsymbol{sym-na}{$NA$}{Numerical aperture of the objective}{a02}
+\notationsymbol{sym-n}{$N$}{Number of whole views across the pupil; the views form an $N\times N$ grid}{a03}
+\notationsymbol{sym-naview}{$NA_{view}$}{Numerical aperture of one view, $NA/N$}{a04}
+\notationsymbol{sym-dxo}{$\Delta x_o$}{Lateral resolution of the conventional microscope}{a05}
+\notationsymbol{sym-dzo}{$\Delta z_o$}{Axial resolution of the conventional microscope}{a06}
+\notationsymbol{sym-rangeo}{$\mathrm{Range}_{z,o}$}{Axial range of the conventional microscope}{a07}
+\notationsymbol{sym-dxlf}{$\Delta x_{LF}$}{Lateral resolution of one view}{a08}
+\notationsymbol{sym-dzlf}{$\Delta z_{LF}$}{Axial resolution of the light-field microscope}{a09}
+\notationsymbol{sym-rangelf}{$\mathrm{Range}_{z,LF}$}{Axial range of one view}{a10}
+\notationsymbol{sym-thetamax}{$\theta_{max}$}{Largest ray angle the objective accepts}{a11}
+% Optics: lenses, array and sensor
+\notationsymbol{sym-fobj}{$f_{obj}$}{Focal length of the objective}{a12}
+\notationsymbol{sym-ftl}{$f_{TL}$}{Focal length of the tube lens}{a13}
+\notationsymbol{sym-ffl}{$f_{FL}$}{Focal length of the Fourier lens}{a14}
+\notationsymbol{sym-fmla}{$f_{MLA}$}{Focal length of the lenslets}{a15}
+\notationsymbol{sym-dmla}{$d_{MLA}$}{Lenslet pitch}{a16}
+\notationsymbol{sym-dpupil}{$D_{pupil}$}{Diameter of the back pupil of the objective}{a17}
+\notationsymbol{sym-dproj}{$D_{proj}$}{Diameter of the pupil image on the lenslet array}{a18}
+\notationsymbol{sym-m}{$M$}{Magnification of the objective and tube lens}{a19}
+\notationsymbol{sym-mcam}{$M_{cam}$}{Magnification of the camera relay}{a20}
+\notationsymbol{sym-mt}{$M_T$}{Magnification of the full path, object to sensor}{a21}
+\notationsymbol{sym-pp}{$P$}{Pixel pitch of the sensor}{a22}
+\notationsymbol{sym-p}{$p$}{Pixel size in object space, $P/M_T$}{a23}
+\notationsymbol{sym-npx}{$N_{px}$}{Number of sensor pixels across the $N$ views}{a24}
+\notationsymbol{sym-alpha}{$\alpha$}{Number of pixels across one resolved spot, $\Delta x_{LF}/p$}{a25}
+
+% Reconstruction (Chapter 4)
+\notationsymbol{sym-vij}{$V_{ij}(y,x)$}{View $(i,j)$ at pixel row $y$ and column $x$}{b01}
+\notationsymbol{sym-omega}{$\Omega$}{The $H\times W$ pixel grid shared by all views}{b02}
+\notationsymbol{sym-vcc}{$V_{cc}$}{Central view, the reference of the global stage}{b03}
+\notationsymbol{sym-s}{$s$, $\mathcal S$}{Candidate shift and the bounded set of candidates}{b04}
+\notationsymbol{sym-dg}{$d^g_{ij}$}{Global-stage translation of view $(i,j)$}{b05}
+\notationsymbol{sym-vg}{$V^g_{ij}$}{View $(i,j)$ after the global stage}{b06}
+\notationsymbol{sym-g}{$G$}{Global-stage average, the intermediate image}{b07}
+\notationsymbol{sym-gauss}{$\mathcal G$}{Gaussian-weighted sum around a pixel}{b08}
+\notationsymbol{sym-dl}{$d^\ell_{ij}(y,x)$}{Local-stage displacement field of view $(i,j)$}{b09}
+\notationsymbol{sym-vl}{$V^\ell_{ij}$}{View $(i,j)$ after the local stage}{b10}
+\notationsymbol{sym-irect}{$I_{\mathrm{rect}}$}{Final, locally rectified image}{b11}
+
+% Abbreviations (plain entries, not \newacronym, which would print the
+% expansion twice in this list style)
+\notationsymbol{abbr-ao}{AO}{Adaptive optics}{c01}
+\notationsymbol{abbr-dm}{DM}{Deformable mirror}{c02}
+\notationsymbol{abbr-flfm}{FLFM}{Fourier light-field microscope or microscopy}{c03}
+\notationsymbol{abbr-fl}{FL}{Fourier lens}{c04}
+\notationsymbol{abbr-fov}{FOV}{Field of view}{c05}
+\notationsymbol{abbr-fwhm}{FWHM}{Full width at half maximum}{c06}
+\notationsymbol{abbr-lf}{LF}{Light field}{c07}
+\notationsymbol{abbr-lfm}{LFM}{Light-field microscope or microscopy}{c08}
+\notationsymbol{abbr-mla}{MLA}{Microlens array}{c09}
+\notationsymbol{abbr-na}{NA}{Numerical aperture}{c10}
+\notationsymbol{abbr-psf}{PSF}{Point spread function}{c11}
+\notationsymbol{abbr-tl}{TL}{Tube lens}{c12}

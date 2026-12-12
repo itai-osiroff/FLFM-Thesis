@@ -1,34 +1,89 @@
 \abstractEnglish{
-Optical aberrations, introduced by the sample and by the microscope itself,
-blur fluorescence images and displace their features. Adaptive optics corrects
-them physically with an active wavefront corrector, but a single correction
-holds only over a limited region of the field, whereas the aberrations of a
-biological sample change across it. Computational methods instead deconvolve
-the image with an assumed or estimated point spread function (PSF), and an
-inaccurate PSF produces artifacts. Methods that measure an aberration that
-varies across the field, in hardware or computationally, do so from many
-exposures, for example by imaging one segment of the pupil at a time. In this thesis, we correct aberrations that vary
-across the field of 2D fluorescent scenes from a single capture of a Fourier
-light-field microscope (FLFM). Its lenslet array lies in a plane conjugate to
-the pupil, so each lenslet forms a view of the whole scene through its own
-pupil segment, and all segments are recorded at once.
-Each view therefore has a lower resolution than the full objective, but over
-such a small segment the aberrated wavefront is close to a tilt. For a flat
-scene, to first order the aberration thus shifts each view, by an amount that can vary across
-the field. Our reconstruction estimates and removes these shifts in two stages:
-a global stage aligns each view by a single translation, a local stage refines
-the alignment pixel by pixel, and the average of the refined views is the final, locally rectified
+Optical aberrations, introduced by the sample and by the microscope itself, blur
+fluorescence images and displace their features. Adaptive optics corrects them
+physically with an active wavefront corrector, but a single correction holds
+only over a limited region of the field, whereas the aberrations of a biological
+sample change across it. Computational methods instead deconvolve the image with
+an assumed or estimated point spread function (PSF), and an inaccurate PSF
+produces artifacts. Methods that measure an aberration that varies across the
+field, in hardware or computationally, do so from multiple exposures. In this
+thesis, we correct aberrations that vary across the field of 2D fluorescent
+scenes from a single capture of a Fourier light-field microscope (FLFM). Its
+lenslet array lies in a plane conjugate to the pupil, so each lenslet forms a
+view of the whole scene through its own pupil segment, and all segments are
+recorded at once. Each view therefore has a lower resolution than the full
+objective, but over such a small segment the aberrated wavefront is close to a
+tilt. For a flat scene, the aberration thus shifts each view, to first order, by
+an amount that can vary across the field. Our reconstruction estimates and
+undoes these shifts in two stages: a global stage aligns each view by a single
+translation of the whole view, a local stage refines the alignment pixel by
+pixel, and the average of the refined views is the final, locally rectified
 image. It needs no PSF, wavefront corrector or scanning. We built an FLFM and
-imaged fluorescent beads under eyedrop gel and in chicken-breast tissue. In all
-four scenes, the reconstruction turned the field-varying blur of the
-conventional image into compact spots. Under the gel, where the
-aberration changes gradually, global alignment did most of this work. In
-tissue, where it changes from one bead to the next, local refinement produced
-the clearest changes. Since depth also shifts the views, the same alignment could
-extend the method to 3D scenes.
+imaged fluorescent beads under eyedrop gel and under chicken-breast tissue. In
+all four scenes, the reconstruction turned the field-varying blur of the
+conventional image into compact spots. Under the gel, where the aberration comes
+from the smooth surface of a homogeneous drop and so changes gradually, global
+alignment did most of this work. In tissue, where the tissue's structure, and
+with it the aberration, changes from one bead to the next, local refinement
+produced the clearest changes. Since depth also shifts the views, the same
+alignment could extend the method to 3D scenes.
 }
 
 \abstractHebrew{
-\textbf{נדרשת השלמת המחבר:} יש לכתוב כאן תקציר מורחב בעברית, בהתאם לדרישות
-בית הספר לתארים מתקדמים.
+מיקרוסקופיית פלואורסצנציה היא כלי מרכזי לחקר תהליכים ביולוגיים, אך האור הנפלט
+מהדגימה עובר בדרכו אל המצלמה דרך הדגימה עצמה ודרך רכיבי המיקרוסקופ, ואלה מעוותים
+את חזית הגל שלו. עיוותים אלה, הקרויים אברציות אופטיות, מטשטשים את התמונה ומסיטים
+אובייקטים. האור מכל נקודה בשדה הראייה עובר דרך הדגימה במסלול משלו, ובדגימה
+ביולוגית מקדם השבירה אינו אחיד, כך שמסלולים שונים חוצים מבנים שונים. לכן האור
+מנקודות שונות בשדה הראייה צובר אברציות שונות, ואזורים שונים של אותה תמונה
+מטושטשים באופן שונה.
+
+שתי משפחות של שיטות מתמודדות כיום עם בעיה זו. אופטיקה אדפטיבית מתקנת את האברציה
+באופן פיזי, באמצעות רכיב פעיל כגון מראה מתעוותת, אך תיקון יחיד תקף רק באזור
+מוגבל של שדה הראייה, ותיקון של שדה שלם דורש מדידה ותיקון נפרדים לכל אזור. שיטות
+חישוביות מבצעות דקונבולוציה של התמונה עם פונקציית פיזור נקודה
+(\textenglish{PSF}) המחושבת ממודל או משוערת מהתמונה, ושגיאה בפונקציה זו מתבטאת
+בעיוותים בתמונה המשוחזרת. שיטות המודדות אברציה המשתנה על פני השדה, בחומרה או
+בחישוב, עושות זאת מתוך צילומים רבים. בעבודה זו אנו מתקנים אברציות המשתנות על פני
+השדה בסצנות פלואורסצנטיות דו־ממדיות מתוך צילום יחיד.
+
+לשם כך אנו משתמשים במיקרוסקופ שדה אור מסוג פורייה (\textenglish{FLFM}).
+מיקרוסקופ שדה אור קולט לא רק את מיקום האור המגיע לחיישן אלא גם את כיוונו.
+במיקרוסקופ מסוג פורייה מוצב מערך מיקרו־עדשות במישור צמוד לאישון העדשה
+האובייקטיבית, כך שכל מיקרו־עדשה מעבירה מקטע אחר של האישון ויוצרת על החיישן תמונה
+שלמה של הסצנה מנקודת מבט משלה; להלן נכנה תמונות אלה נקודות מבט. כל נקודות המבט
+נרשמות יחד, בצילום אחד. לכל נקודת מבט צמצם קטן, ולכן הרזולוציה שלה נמוכה פי $N$
+מזו של העדשה האובייקטיבית המלאה, כאשר $N$ הוא מספר נקודות המבט לאורך האישון. מצד
+שני, על פני מקטע קטן כזה חזית הגל המעוותת קרובה להטיה בלבד, ולכן, בקירוב ראשון,
+האברציה מזיזה כל נקודת מבט כמקשה אחת. בסצנה שטוחה נקודות המבט נבדלות זו מזו רק
+בהזזות אלה, וההזזה יכולה להשתנות על פני השדה, לפי האברציה שחווה כל אזור.
+
+שיטת השחזור שלנו מעריכה ומבטלת את ההזזות האלה בשני שלבים. בשלב הגלובלי, כל נקודת
+מבט מיושרת אל נקודת המבט המרכזית באמצעות הזזה אחידה אחת, שנמצאת ממקסימום המתאם
+ההדדי בין השתיים, והממוצע של נקודות המבט המיושרות הוא תמונת הביניים. הזזה אחת
+לכל נקודת מבט מתקנת את החלק של האברציה המשותף לכל השדה, ובכללו שגיאת מיקוד, אך
+אינה יכולה לעקוב אחר הזזות המשתנות בתוך נקודת המבט. לכן, בשלב המקומי, כל נקודת
+מבט מיושרת אל תמונת הביניים פיקסל אחר פיקסל: בכל פיקסל נבחרת, בתוך טווח חיפוש
+חסום, ההזזה שבה נקודת המבט ותמונת הביניים מתאימות זו לזו ביותר. הממוצע של נקודות
+המבט לאחר התיקון המקומי הוא התמונה הסופית, המתוקנת מקומית. השיטה כולה פועלת
+בעיבוד שלאחר הצילום, ואינה דורשת פונקציית פיזור נקודה, רכיב מתקן או סריקה.
+
+בנינו מיקרוסקופ כזה עם עדשה אובייקטיבית בצמצם נומרי 0.75 ומערך של
+\textenglish{$7\times7$} נקודות מבט, שבו לכל נקודת מבט צמצם נומרי של כ־0.1 ושדה
+ראייה של כ־550 מיקרומטר. צילמנו חרוזים פלואורסצנטיים בקוטר 2 מיקרומטר מתחת לשני
+סוגים של שכבה מעוותת: טיפה גדולה של ג'ל טיפות עיניים, שבה האברציה נובעת מפני
+השטח החלקים של טיפה הומוגנית ולכן משתנה בהדרגה על פני השדה, ופרוסות של חזה עוף
+בעובי 100 עד 200 מיקרומטר, שבהן מבנה הרקמה, ואיתו האברציה, משתנה מחרוז לחרוז.
+בתמונה הקונבנציונלית החרוזים נראים כקשתות דמויות קומה (\textenglish{coma}) או
+ככתמים רחבים, וצורתם משתנה על פני השדה. בכל ארבע הסצנות, השחזור הפך את הטשטוש
+הזה לכתמים קומפקטיים. מתחת לג'ל, השלב הגלובלי לבדו ביצע את רוב התיקון, והשלב
+המקומי פעל במקומות המעטים שבהם חרוזים נותרו מוארכים או ממוזגים. ברקמה, השלב
+המקומי הוא שהביא לשינויים הבולטים ביותר.
+
+התוצאות מראות שחלוקת העבודה בין שני השלבים נקבעת לפי החלק של האברציה המשותף
+לשדה: ההזזה האחת לכל נקודת מבט מטפלת בחלק המשותף, והשלב המקומי בחלק המשתנה,
+בדומה לתיקון יחיד ולתיקונים נפרדים לכל אזור באופטיקה אדפטיבית. הרזולוציה של
+השיטה היא זו של נקודת מבט בודדת, והיא מתקנת הזזות בלבד, ולא את שינוי צורת הנקודה
+תחת אברציה חזקה. היא גם מניחה סצנה שטוחה, שכן גם עומק מזיז את נקודות המבט; מאותה
+סיבה, אותו יישור יכול להרחיב את השיטה לסצנות תלת־ממדיות.
 }

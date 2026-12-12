@@ -32,7 +32,7 @@ excluded from the count.
 | Ch | Title | Target |
 | --- | --- | --- |
 | 1 | Introduction | 1–2 pages |
-| 2 | Literature Review | about 2.62 pages (2.3 approved 2026-11-26, 2.43 on 2026-12-01 for 2.2 at 280 words, 2.47 on 2026-12-02 for 2.1 at 290 words, 2.50 on 2026-12-02 for 2.3 at 390 words; caps moved within the chapter on 2026-12-03, 2.2 at 284 and 2.3 at 398, 1 word from the slack; 2.56 on 2026-12-10 for 2.3 at 425 words; 2.62 on 2026-12-10 for paragraph openers, opening 206, 2.2 294, 2.3 429; 2.3 removed 2026-11-29, its words to 2.2 and 2.4) |
+| 2 | Literature Review | about 2.67 pages (2.3 approved 2026-11-26, 2.43 on 2026-12-01 for 2.2 at 280 words, 2.47 on 2026-12-02 for 2.1 at 290 words, 2.50 on 2026-12-02 for 2.3 at 390 words; caps moved within the chapter on 2026-12-03, 2.2 at 284 and 2.3 at 398, 1 word from the slack; 2.56 on 2026-12-10 for 2.3 at 425 words; 2.62 on 2026-12-10 for paragraph openers, opening 206, 2.2 294, 2.3 429; 2.67 on 2026-12-12 for the SLIM sentence, 2.2 299, 2.3 447; 2.3 removed 2026-11-29, its words to 2.2 and 2.4) |
 | 3 | What is a light-field microscope | about 4.2 pages: 3.7 design and performance + 0.5 design of our instrument (B1) |
 | 4 | Image reconstruction | about 1.92 pages plus one full-page figure and a two-emitter schematic (view extraction, aberrations as shifts, then the two stages; alignment-evolution figure; full detail in Appendix A) |
 | 5 | Results | about 1.9 pages and four trio figures, two with a line profile underneath (4.4 approved 2026-11-26, cut to 1.9 on 2026-12-09 at the supervisor's request; profiles 2026-11-30; imaging-setup preface, one eyedrop sample with two fields, then two tissue samples with one field each; no failure cases) |

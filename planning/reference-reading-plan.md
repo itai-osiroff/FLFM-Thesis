@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-13 (item 6: Kang cleared, Zhao 2023 added); 2026-12-06
+> **Reviewed:** 2026-12-13 (item 6: Kang and Park cleared, Zhao 2023 added); 2026-12-06
 
 An order for the author to read the thesis references personally, ranked by
 what the thesis rests on each one for. It covers the 40 entries the thesis
@@ -88,8 +88,15 @@ Citation counts below are cite-key occurrences per file (2026-12-06).
     three of the four tests: z-stack input, an explicit PSF model, and one
     aberration for the whole field. It uses no training data; it is closest to
     blind deconvolution with a neural prior.
-  - [ ] Park et al. 2017, *Large-field-of-view imaging by multi-pupil adaptive
-    optics* (field-varying correction).
+  - [x] Park et al. 2017, *Large-field-of-view imaging by multi-pupil adaptive
+    optics* (field-varying correction). **Cleared 2026-12-13.** Read in full
+    (supplement not available); see the
+    [note](../literature/notes/park-2017-multi-pupil-adaptive-optics.md).
+    *Nat. Methods* 14, 581–583. It fails two of the four tests: it uses an SLM
+    with two prism arrays, and it is a point-scanned two-photon microscope
+    whose sensorless search takes many frames. It corrects nine fixed regions
+    at once. The prism array splits the field, not the pupil, giving each
+    region a full pupil copy: the inverse of the FLFM.
   - [ ] Lu et al. 2023, *Virtual-scanning light-field microscopy for robust
     snapshot high-resolution volumetric imaging* (from the DAOSLIMIT group;
     snapshot).

@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-06
+> **Reviewed:** 2026-12-13 (item 6: Kang cleared, Zhao 2023 added); 2026-12-06
 
 An order for the author to read the thesis references personally, ranked by
 what the thesis rests on each one for. It covers the 40 entries the thesis
@@ -80,13 +80,25 @@ Citation counts below are cite-key occurrences per file (2026-12-06).
 - [ ] **6. Gap-claim challenge check** (not in `thesis.bib`). **Verify**, abstract
   and method overview, about 30 min each. These were flagged on 2026-11-11 and
   never opened:
-  - Kang et al. 2023, *Coordinate-based neural representations for computational
-    adaptive optics in widefield microscopy* (triage: "nearest to our
-    software-only correction").
-  - Park et al. 2017, *Large-field-of-view imaging by multi-pupil adaptive optics*
-    (field-varying correction).
-  - Lu et al. 2023, *Virtual-scanning light-field microscopy for robust snapshot
-    high-resolution volumetric imaging* (from the DAOSLIMIT group; snapshot).
+  - [x] Kang et al. 2023, *Coordinate-based neural representations for
+    computational adaptive optics in widefield microscopy* (triage: "nearest to
+    our software-only correction"). **Cleared 2026-12-13.** Read in full; see the
+    [note](../literature/notes/kang-2024-cocoa-computational-ao-widefield.md).
+    Published as Kang et al. 2024, *Nat. Mach. Intell.* 6, 714–725. It fails
+    three of the four tests: z-stack input, an explicit PSF model, and one
+    aberration for the whole field. It uses no training data; it is closest to
+    blind deconvolution with a neural prior.
+  - [ ] Park et al. 2017, *Large-field-of-view imaging by multi-pupil adaptive
+    optics* (field-varying correction).
+  - [ ] Lu et al. 2023, *Virtual-scanning light-field microscopy for robust
+    snapshot high-resolution volumetric imaging* (from the DAOSLIMIT group;
+    snapshot).
+  - [ ] Zhao et al. 2023, *Two-photon synthetic aperture microscopy for minimally
+    invasive fast 3D imaging of native subcellular behaviors in deep tissue*,
+    *Cell* 186, 2475 (added 2026-12-13). Kang's Discussion (p. 722) lists it
+    next to Wu 2021 as digital AO from multi-view measurements. It is
+    two-photon and scanned, so it probably fails the single-exposure test;
+    check the abstract.
 
   For each, check four things. Does it use one exposure? Does it need a PSF? Does
   it need a corrector? Does it correct a spatially varying aberration? If one

@@ -1,7 +1,7 @@
 \chapter{Reconstruction method in detail}
 \label{app:reconstruction-method}
 
-\Cref{sec:global-local-alignment} described the reconstruction in outline: the global stage translates each view as a whole, and the local stage refines the aligned views pixel by pixel before they are averaged again. This appendix gives what the outline leaves out: the thresholded copies used for matching, the bounds of both searches, the exact local score, the optional intensity power, and the settings behind each figure. We keep the notation of Chapter~\ref{ch:image-reconstruction}: $V_{ij}(y,x)$ is view $(i,j)$ of the $N\times N$ grid, $(y,x)$ is a row-column position on the $H\times W$ pixel grid $\Omega$, and $c$ is the grid index of the central view. Figure~\ref{fig:reconstruction-sequence} traces the whole sequence, from the extracted views (\cref{sec:app-view-extraction}) to the final rectified image $I_{\mathrm{rect}}$.
+\Cref{sec:global-local-alignment} described the reconstruction in outline: the global stage translates each view as a whole, and the local stage refines the aligned views pixel by pixel before they are averaged again. This appendix gives what the outline leaves out: the thresholded copies used for matching, the bounds of both searches, the exact local score, the optional intensity power, and the settings behind each figure. We keep the notation of Chapter~\ref{ch:image-reconstruction}: $V_{ij}(y,x)$ is view $(i,j)$ of the $N\times N$ grid, and $(y,x)$ is a row-column position on the $H\times W$ pixel grid $\Omega$. In addition, $c=(N+1)/2$ is the grid index of the central view. Figure~\ref{fig:reconstruction-sequence} traces the whole sequence, from the extracted views (\cref{sec:app-view-extraction}) to the final rectified image $I_{\mathrm{rect}}$.
 
 \begingroup
 \raggedbottom
@@ -9,14 +9,14 @@
 \begin{figure}[tbp]
     \centering
     \resizebox{\textwidth}{!}{\input{figures/ch04/reconstruction-sequence}}
-    \caption[Two-stage reconstruction: global alignment and local refinement.]{Two-stage reconstruction of a single two-dimensional image from extracted FLFM views. Solid dark arrows carry unthresholded image intensities; dashed arrows supply thresholded copies for matching, optionally raised to a power in the local stage; orange arrows carry estimated displacements. Global matching estimates one translation per view against the central view. The aligned stack is retained for local warping, while its arithmetic mean $G$ supplies the local reference. Local matching selects a displacement at each pixel, followed by warping and averaging to form $I_{\mathrm{rect}}$. The vector sketches are schematic illustrations of the two spatial scales. Both means include all $N^2$ views.}
+    \caption[Two-stage reconstruction: global alignment and local refinement.]{Two-stage reconstruction of a single two-dimensional image from extracted FLFM views. Solid dark arrows carry unthresholded image intensities; dashed arrows supply thresholded copies for matching, and in the local stage the copy of the view can be raised to a power; orange arrows carry estimated displacements. Global matching estimates one translation per view against the central view. The aligned stack is retained for local warping, while its arithmetic mean $G$ supplies the local reference. Local matching selects a displacement at each pixel, followed by warping and averaging to form $I_{\mathrm{rect}}$. The vector sketches are schematic illustrations of the two spatial scales. Both means include all $N^2$ views.}
     \label{fig:reconstruction-sequence}
 \end{figure}
 
 \section{Global stage}
 \label{sec:app-global-stage}
 
-The global stage matches every view against the central view, $R^g=V_{cc}$. Matching does not use the views themselves but thresholded copies $\widetilde R^g$ and $\widetilde V_{ij}$, in which pixels below a set fraction of the image's own maximum intensity are set to zero. The threshold is meant to keep noise, defocused light, and strongly distorted features from steering the alignment. The translation of each view maximizes the raw cross-correlation over a bounded range of integer shifts:
+The global stage matches every view against the central view, $R^g=V_{cc}$. Matching does not use the views themselves but thresholded copies $\widetilde R^g$ and $\widetilde V_{ij}$, in which pixels below a set fraction of the image's own maximum intensity are set to zero. The threshold removes the dim background of each view, so that noise and diffuse light do not steer the alignment. The translation of each view maximizes the raw cross-correlation over a bounded range of integer shifts:
 
 \begin{equation}
     C^g_{ij}(s)=\sum_{(y,x)\in\Omega}\widetilde R^g(y,x)\,\widetilde V_{ij}(y-s_y,x-s_x),
@@ -25,7 +25,7 @@ The global stage matches every view against the central view, $R^g=V_{cc}$. Matc
 
 where $s=(s_y,s_x)$ is an integer row-column translation in pixels and $b$ bounds the search in each direction. Here and in the local stage, values outside a view are taken as zero. The selected $d^g_{ij}$ is one translation for the entire view, and $d^g_{cc}=(0,0)$.
 
-The translations are applied to the original, unthresholded intensities. We denote by $V^g_{ij}$ view $V_{ij}$ translated by $d^g_{ij}$ onto the grid of the reference, so that an output position $(y,x)$ samples the input near $(y-d^g_{ij,y},\,x-d^g_{ij,x})$; the central view is copied unchanged. The pixelwise mean of the $N^2$ aligned views is the intermediate global-stage average,
+The translations are applied to the original, unthresholded intensities. We denote by $V^g_{ij}$ view $V_{ij}$ translated by $d^g_{ij}$ onto the grid of the reference, so that an output position $(y,x)$ samples the input at $(y-d^g_{ij,y},\,x-d^g_{ij,x})$; the central view is copied unchanged. The pixelwise mean of the $N^2$ aligned views is the intermediate global-stage average,
 
 \begin{equation}
     G(y,x)=\frac{1}{N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}V^g_{ij}(y,x),\qquad (y,x)\in\Omega.
@@ -36,7 +36,7 @@ Both stage averages weight every view equally, including the zero-valued borders
 \section{Local stage}
 \label{sec:app-local-stage}
 
-The local stage compares each globally aligned view $V^g_{ij}$, the central one included, with the reference $R^\ell=G$. As in the global stage, matching uses thresholded copies $\widetilde R^\ell$ and $\widetilde V^g_{ij}$, each relative to its own maximum, while the unthresholded $V^g_{ij}$ is kept for warping. To test shifts finer than one pixel, the copies can first be upsampled: with an integer factor $q$, linear resizing gives a $qH\times qW$ matching grid $\Omega_\ell$, and $\Omega_\ell=\Omega$ at $q=1$. For a largest displacement of $m$ original pixels, the candidates are the integer pairs $\mathcal S=\{-qm,\ldots,qm\}^{2}$ on that grid, spaced $1/q$ original pixels apart. When $q>1$, every candidate is tested. At $q=1$, the search may step over candidates with a stride larger than one, and the skipped candidates keep a score of zero.
+The local stage compares each globally aligned view $V^g_{ij}$, the central one included, with the reference $R^\ell=G$. As in the global stage, matching uses thresholded copies $\widetilde R^\ell$ and $\widetilde V^g_{ij}$, each relative to its own maximum, while the unthresholded $V^g_{ij}$ is kept for warping. To test shifts finer than one pixel, the copies can first be upsampled: with an integer factor $q$, linear resizing gives a $qH\times qW$ matching grid $\Omega_\ell$, and $\Omega_\ell=\Omega$ at $q=1$. For a largest displacement of $m$ original pixels, the candidates are the integer pairs $\mathcal S=\{-qm,\ldots,qm\}^{2}$ on that grid, spaced $1/q$ original pixels apart. When $q>1$, every candidate is tested. At $q=1$, the implementation can step over candidates with a stride larger than one, and the skipped candidates keep a score of zero. Both options are available but not used in this thesis: every run has $q=1$ and stride one, so every integer shift in $\{-m,\ldots,m\}^2$ is tested.
 
 For a candidate $s\in\mathcal S$, let $\widetilde V^g_{ij,s}(y,x)=\widetilde V^g_{ij}(y-s_y,x-s_x)$. The local score of view $(i,j)$ is the Gaussian-smoothed product of the reference and the shifted copy, divided by an intensity normalization:
 
@@ -48,9 +48,9 @@ For a candidate $s\in\mathcal S$, let $\widetilde V^g_{ij,s}(y,x)=\widetilde V^g
 
 where $\mathcal G$ is a Gaussian filter with zero extension, of standard deviation $\sigma_\ell$ original pixels ($q\sigma_\ell$ on the matching grid), truncated at five standard deviations. The term $0.1M_{ij}$ bounds the denominator from below by a tenth of the largest normalization of the view.
 
-The local displacement at each position of $\Omega_\ell$ is $d^\ell_{ij}(y,x)=\operatorname*{arg\,max}_{s\in\mathcal S}J_{ij}(y,x;s)$. With upsampling, the field is returned to the original grid and its values are converted to original pixels. The Gaussian lets neighboring pixels contribute evidence to the choice of shift, but the maximum is taken independently at each position. The implementation can also smooth the displacement fields afterwards, an option that is off by default. Where the scores carry no information, a fixed rule decides: a pixel whose raw scores are all numerically zero keeps zero displacement, and a pixel whose scores are all numerically equal takes the first candidate in the search order.
+The local displacement at each position of $\Omega_\ell$ is $d^\ell_{ij}(y,x)=\operatorname*{arg\,max}_{s\in\mathcal S}J_{ij}(y,x;s)$. With upsampling, the field is returned to the original grid and its values are converted to original pixels. The Gaussian lets neighboring pixels contribute evidence to the choice of shift, but the maximum is taken independently at each position. The implementation can also smooth the displacement fields afterwards, an option not used in this thesis. Where the scores carry no information, a fixed rule decides: a pixel whose raw scores are all numerically zero keeps zero displacement, and a pixel whose scores are all numerically equal takes the first candidate in the search order.
 
-The score can also use powered intensities. Before scoring, after thresholding and any upsampling, each value $z$ of the copies $\widetilde R^\ell$ and $\widetilde V^g_{ij,s}$ is replaced by $\operatorname{sign}(z)\,|z|^{\beta}$ for an exponent $\beta>0$. The equations above are written for $\beta=1$, where the mapping has no effect. For $\beta\neq1$, every thresholded intensity in $D_{ij}$, $M_{ij}$, and $J_{ij}$ is read as its powered value. An exponent above one raises the weight of bright pixels relative to dim ones, so the selected displacements tend to follow bright structure, possibly at the expense of dim features; an exponent below one compresses that contrast. The power affects only which displacements are selected: the global stage, the views that are warped, and both averages use the original intensities.
+The score can also use powered intensities. Before scoring, after thresholding and any upsampling, each value $z$ of the shifted copy $\widetilde V^g_{ij,s}$ is replaced by $z^{\beta}$ for an exponent $\beta>0$; the reference $\widetilde R^\ell$ is not powered. The equations above are written for $\beta=1$, where the mapping has no effect. For $\beta\neq1$, every $\widetilde V^g_{ij,s}$ in $D_{ij}$, $M_{ij}$, and $J_{ij}$ is read as its powered value. An exponent above one raises the weight of the view's bright pixels relative to its dim ones, so the selected displacements tend to follow bright structure, possibly at the expense of dim features; an exponent below one compresses that contrast. The power affects only which displacements are selected: the global stage, the views that are warped, and both averages use the original intensities.
 
 Each displacement field warps its unthresholded, globally aligned view on the original grid: output pixel $(y,x)$ takes the value at $(y,x)-d^\ell_{ij}(y,x)$, read with linear interpolation, and positions beyond the view boundary are set to zero. With the warped views $V^\ell_{ij}$, the final rectified image is
 
@@ -59,16 +59,16 @@ Each displacement field warps its unthresholded, globally aligned view on the or
     \qquad I_{\mathrm{rect}}(y,x)=\frac{1}{N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}V^\ell_{ij}(y,x).
 \end{equation}
 
-Each view is thus translated globally and then warped locally, and $I_{\mathrm{rect}}$ reflects both transformations. Because the local warp maximizes agreement with $G$, it can change the local shape and spacing of features as well as align them across views.
+Because the local warp maximizes agreement with $G$, it can change the local shape and spacing of features as well as align them across views.
 
 \section{Settings of each figure}
 \label{sec:app-settings}
 
-The settings are chosen for each run, and \cref{tab:reconstruction-settings} lists the values behind each figure. In every run, the central view is the global reference.
+The settings were chosen for each run, and \cref{tab:reconstruction-settings} lists the values behind each figure. In every run, the central view is the global reference.
 
 \begin{table}[tbp]
     \centering
-    \caption{Reconstruction settings of each figure: the threshold fractions of the global and local stages, the width $\sigma_\ell$ of the local Gaussian, the largest local displacement $m$, the upsampling factor $q$, the bound $b$ of the global search, and the matching-intensity exponent $\beta$ (applied to both the reference and the shifted candidate). Lengths are in original-view pixels. The captures are listed in \cref{tab:acquisitions}.}
+    \caption{Reconstruction settings of each figure: the threshold fractions of the global and local stages, the standard deviation $\sigma_\ell$ of the local Gaussian, the largest local displacement $m$, the upsampling factor $q$, the bound $b$ of the global search, and the matching-intensity exponent $\beta$ (applied to the shifted candidate only). Lengths are in original-view pixels. The captures are listed in \cref{tab:acquisitions}.}
     \label{tab:reconstruction-settings}
     \small
     \begin{tabular}{@{}lccccccc@{}}

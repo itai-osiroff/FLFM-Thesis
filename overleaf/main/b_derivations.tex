@@ -1,19 +1,19 @@
 \chapter{Additional derivations}
 \label{app:derivations}
 
-Supporting derivations are collected here when they are too detailed for the main chapters. \Cref{sec:app-sampling} derives how finely the camera samples each view on the full light path of Chapter~\ref{ch:light-field-microscope}. \Cref{sec:app-resolution} examines two approximations behind the resolution relations of that chapter: the whole number of views across the pupil and the largest viewing angle. \Cref{sec:app-dof} gives the axial range with the pixel term and the cross-talk limit. Every relation is paraxial, and every number is a design value, not a measurement.
+Supporting derivations are collected here when they are too detailed for the main chapters. \Cref{sec:app-sampling} derives how finely the camera samples each view on the full light path of Chapter~\ref{ch:light-field-microscope}. \Cref{sec:app-resolution} examines two approximations behind the resolution relations of that chapter: the whole number of views across the pupil and the largest viewing angle. \Cref{sec:app-dof} gives the axial range with the pixel term and the cross-talk limit. Every relation is paraxial unless noted, and every number is a design value, not a measurement.
 
 \section{Sampling of the views}
 \label{sec:app-sampling}
 
-On the idealized path of Figure~\ref{fig:flfm-path}, the sensor lies in the focal plane of the lenslets, and each view receives $N_{px}/N$ of the pixels across the sensor (\cref{sec:fov-sensor-spec}). On the full path of Figure~\ref{fig:flfm-full-path}, the pupil image need not match the sensor, and the camera relay fits one to the other. Let $P$ be the camera pixel pitch, $N_{px}$ the number of pixels across the sensor, and $D_{cam}=N_{px}P$ its width. The objective and tube lens image the specimen with magnification $M$, each lenslet reimages that image onto its focal plane with magnification $f_{MLA}/f_{FL}$, and the camera relay adds $M_{cam}$. A camera pixel therefore covers $p$ in object space, and the sampling ratio $\alpha$ is the lateral resolution of a view in units of $p$:
+On the idealized path of Figure~\ref{fig:flfm-path}, the sensor lies in the focal plane of the lenslets, and each view receives $N_{px}/N$ of the pixels across the sensor (\cref{sec:fov-sensor-spec}). On the full path of Figure~\ref{fig:flfm-full-path}, the pupil image need not match the sensor, and the camera relay fits one to the other. Let $P$ be the camera pixel pitch, $N_{px}$ the number of pixels across the sensor, and $D_{cam}=N_{px}P$ its width. The objective and tube lens image the specimen with magnification $M$, the Fourier lens and each lenslet reimage that image onto the focal plane of the lenslet with magnification $f_{MLA}/f_{FL}$, and the camera relay adds $M_{cam}$. A camera pixel therefore covers $p$ in object space, and the sampling ratio $\alpha$ is the lateral resolution of a view in units of $p$:
 \begin{equation}
     p = \frac{P}{M_T}, \qquad
     M_T = M\,\frac{f_{MLA}}{f_{FL}}\,M_{cam}, \qquad
     \alpha = \frac{\Delta x_{LF}}{p}.
     \label{eq:app-sampling-def}
 \end{equation}
-Resolving $\Delta x_{LF}$ needs at least two pixels across it, so Nyquist sampling is $\alpha\ge2$ \cite{guo2019fourierLightField}. Chapter~\ref{ch:light-field-microscope} targets $1\le\alpha\le2$, because the views are already coarse.
+Resolving $\Delta x_{LF}$ needs at least two pixels across it, so Nyquist sampling is $\alpha\ge2$ \cite{guo2019fourierLightField}. Chapter~\ref{ch:light-field-microscope} targets $1\le\alpha\le2$ (\cref{sec:fov-sensor-spec}), trading some lateral resolution for field of view.
 
 Two fractions measure how much of the available area the image uses. The filled fraction $\kappa$ is the share of the maximal field of view $FOV_{max}$ that the field uses, where $FOV_{max}$ is the field at which Eq.~\eqref{eq:fov-mla-f} holds with equality. The sensor fill $\eta$ is the share of the sensor width covered by the pupil image:
 \begin{equation}
@@ -50,14 +50,14 @@ In our instrument ($M=50$, $f_{FL}=750$~mm, $d_{MLA}=3$~mm, $f_{MLA}=55$~mm), $F
 \end{equation}
 The camera relay after the lenslets does not change this optical limit; the pixels enter only through $\alpha$ (\cref{sec:app-sampling}).
 
-\paragraph{Whole views across the pupil.} The relations of \cref{sec:factors-of-n} assume that the pupil image holds exactly $N$ lenslets, $D_{proj}=N\,d_{MLA}$, so that $NA_{view}=NA/N$. In general the ratio $D_{proj}/d_{MLA}=NA/NA_{view}$ is not an integer. With the array centered on the optical axis and $N$ odd, the central lenslet and the $(N-1)/2$ lenslets on each side of it lie whole inside the pupil image when
+\paragraph{Whole views across the pupil.} The relations of \cref{sec:factors-of-n} assume that the pupil image holds exactly $N$ lenslets, $D_{proj}=N\,d_{MLA}$, so that $NA_{view}=NA/N$. In general the ratio $D_{proj}/d_{MLA}=NA/NA_{view}$ is not an integer. With the array centered on the optical axis and $N$ odd, the central lenslet and the $(N-1)/2$ lenslets on each side of it along a diameter lie whole inside the pupil image when
 \begin{equation}
     N \le \frac{D_{proj}}{d_{MLA}} < N+2
     \quad\Longleftrightarrow\quad
     \frac{NA}{N+2} < NA_{view} \le \frac{NA}{N},
     \label{eq:app-whole-views}
 \end{equation}
-and the light beyond them falls on partial lenslets whose views are not used. Our 22.5~mm pupil image and 3~mm pitch give a ratio of 7.5: seven whole views across at $NA_{view}=0.1$, with a quarter pitch left unused at each edge. \Cref{tab:app-ideal-fill} compares the values of Chapter~\ref{ch:light-field-microscope} for $N=7$ with those of the instrument.
+and along that diameter the light beyond them falls on partial lenslets outside the $N\times N$ grid, whose views are not used. Our 22.5~mm pupil image and 3~mm pitch give a ratio of 7.5: seven whole views across at $NA_{view}=0.1$, with a quarter pitch left unused at each end. Off the axes of the array, the round pupil image also cuts the outer views of the grid (\cref{fig:raw-capture}); these views are partial but are used. \Cref{tab:app-ideal-fill} compares the values of Chapter~\ref{ch:light-field-microscope} for $N=7$ with those of the instrument.
 
 \begin{table}[tbp]
     \centering
@@ -73,7 +73,7 @@ and the light beyond them falls on partial lenslets whose views are not used. Ou
     \end{tabular}
 \end{table}
 
-With $\sin\theta_{max}\approx NA$, the axial resolution depends on the fill only through $\Delta x_{LF}$, and the ratio of axial range to axial resolution is $NA/NA_{view}$: $N$ for the ideal fill, 7.5 for our instrument.
+With $\sin\theta_{max}\approx NA$, the axial resolution depends on the fill only through $\Delta x_{LF}$, and the ratio of axial range to axial resolution is $NA/NA_{view}$: $N$ for the ideal fill, 7.5 for our instrument. For our instrument the approximation still holds because the partial views at the edge of the grid reach the pupil edge; the whole views alone end at $\sin\theta=N\,NA_{view}=0.7$.
 
 \paragraph{The largest viewing angle.} Eq.~\eqref{eq:axial-lf} takes the largest angle at the edge of the pupil, $\sin\theta_{max}\approx NA=N\,NA_{view}$, since the system accepts rays up to the objective's aperture. Following Guo \cite{guo2019fourierLightField}, one may instead take the central ray of the outermost view. Its lenslet lies $d_{max}=(N-1)\,d_{MLA}/2$ from the axis and views the intermediate image at $\tan\theta'=d_{max}/f_{FL}$, so a defocus $\Delta z_{im}$ there shifts the image by $\Delta z_{im}\,d_{max}/f_{FL}$. Setting this shift equal to the resolution $M\,\Delta x_{LF}$ in that plane, and returning to object space with the axial magnification $M^2$,
 \begin{equation}
@@ -89,7 +89,7 @@ The two forms differ by $N/(N-1)$, about $1+1/N$, and give $N$ and $N-1$ separab
 
 The axial range of a view is the smaller of two limits, the blur of the view itself and the cross-talk between neighboring views \cite{guo2019fourierLightField}.
 
-\paragraph{Diffraction and pixel blur.} A view has aperture $NA_{view}$, so an emitter at defocus $z$ is blurred over a diameter of about $2\,z\,NA_{view}$ in object space. The blur reaches the diffraction distance $\Delta x_{LF}=\lambda/(2NA_{view})$ at $|z|=\lambda/(4NA_{view}^2)$ and the projected pixel $p$ at $|z|=p/(2NA_{view})$. Taking both sides of focus and adding the circle-of-confusion term to the diffraction term, as in the classical expression for a microscope, gives
+\paragraph{Diffraction and pixel blur.} A view has aperture $NA_{view}$, so an emitter at defocus $z$ is blurred over a diameter of about $2\,z\,NA_{view}$ in object space. The blur reaches the diffraction distance $\Delta x_{LF}=\lambda/(2NA_{view})$ at $|z|=\lambda/(4NA_{view}^2)$ and the projected pixel $p$ at $|z|=p/(2NA_{view})$. Taking both sides of focus and adding the two terms, as Guo does \cite[p.~25589]{guo2019fourierLightField}, gives
 \begin{equation}
     \mathrm{Range}_{z,LF}^{px}
     = \frac{\lambda}{2\,NA_{view}^2} + \frac{p}{NA_{view}}
@@ -98,27 +98,21 @@ The axial range of a view is the smaller of two limits, the blur of the view its
 \end{equation}
 where $\mathrm{Range}_{z,LF}$ is Eq.~\eqref{eq:dof-lf} and the last step uses $p=\Delta x_{LF}/\alpha$ and $\mathrm{Range}_{z,LF}=\Delta x_{LF}/NA_{view}$. The pixel term is the fraction $1/(\alpha+1)$ of the total.
 
-Guo's wave term is the full width at half maximum, twice the width used here, so in that convention the bracket is $(2+1/\alpha)$ and the pixel share is $1/(2\alpha+1)$:
-\begin{equation}
-    \text{pixel share} = \frac{1}{\alpha+1}\ \ (\text{this thesis}), \qquad
-    \frac{1}{2\alpha+1}\ \ (\text{Guo}).
-    \label{eq:app-dof-share}
-\end{equation}
-The pixel term is therefore not negligible anywhere in the targeted range $1\le\alpha\le2$: it is 33--50\% of the axial range in this convention and 20--33\% in Guo's. At our $\alpha\approx1.29$ it is 44\% and 28\%, and it raises the axial range of a view from 25.8~$\mu$m to about 46~$\mu$m. Chapter~\ref{ch:light-field-microscope} quotes the diffraction term alone, $\mathrm{Range}_{z,LF}$; the thesis does not measure the axial range, and no result depends on its exact value.
+Guo's wave term is twice ours. He calls the sum the axial full width at half maximum and doubles it again for the depth of field, so in his convention the bracket is $(2+1/\alpha)$ and the pixel share is $1/(2\alpha+1)$, which the second doubling leaves unchanged. The pixel term is therefore not negligible anywhere in the targeted range $1\le\alpha\le2$: it is 33--50\% of the axial range in this convention and 20--33\% in Guo's. At our $\alpha\approx1.29$ it is 44\% and 28\%, and it raises the axial range of a view from 25.8~$\mu$m to about 46~$\mu$m. Chapter~\ref{ch:light-field-microscope} quotes the diffraction term alone, $\mathrm{Range}_{z,LF}$; the thesis does not measure the axial range, and no result depends on its exact value.
 
-\paragraph{Cross-talk.} An emitter off the focal plane shifts laterally in each off-axis view by the parallax of Section~\ref{sec:factors-of-n}. A view records only a window of the image formed by the objective and tube lens, of width $M\,FOV_{max}=d_{MLA}f_{FL}/f_{MLA}$, and an emitter in focus sits at its center, so it can shift by $M\,FOV_{max}/2$ there before its light enters the neighboring window (\cref{fig:app-crosstalk}). Following Guo we take the nearest lenslet, which views the emitter at $\tan\theta_1=d_{MLA}/f_{FL}$, and project the allowed range back to object space with the axial magnification $M^2$:
+\paragraph{Cross-talk.} An emitter off the focal plane shifts laterally in each off-axis view by the parallax of Section~\ref{sec:factors-of-n}. A view records only a window of the image formed by the objective and tube lens, of width $M\,FOV_{max}=d_{MLA}f_{FL}/f_{MLA}$. An emitter on the optical axis sits at the center of this window when in focus, so it can shift by $M\,FOV_{max}/2$ there before its light enters the neighboring window (\cref{fig:app-crosstalk}). The parallax grows with the distance of the lenslet from the axis, so the outermost view loses the emitter first. Guo takes the lenslet next to the central one, which in his $3\times3$ array is also the outermost \cite[pp.~25587--25590]{guo2019fourierLightField}. For $N$ views across, we take the outermost lenslet, which views the emitter at $\tan\theta'=d_{max}/f_{FL}$ with $d_{max}=(N-1)\,d_{MLA}/2$ as above, and project the allowed range back to object space with the axial magnification $M^2$:
 \begin{equation}
     \mathrm{Range}_{z}^{xt}
-    = \frac{1}{M^2}\,\frac{M\,FOV_{max}}{\tan\theta_1}
-    = \frac{f_{FL}^2}{M^2\,f_{MLA}}.
+    = \frac{1}{M^2}\,\frac{M\,FOV_{max}}{\tan\theta'}
+    = \frac{2\,f_{FL}^2}{(N-1)\,M^2\,f_{MLA}}.
     \label{eq:app-dof-crosstalk}
 \end{equation}
-This is purely geometric: the pitch cancels, and neither the wavelength nor the pixel size enters. For our design values ($f_{FL}=750$~mm, $f_{MLA}=55$~mm, $M=50$) it is about 4~mm, far above Eq.~\eqref{eq:app-dof-pixel}, so the cross-talk limit does not bind.
+This is purely geometric: the pitch cancels, and neither the wavelength nor the pixel size enters. For our design values ($f_{FL}=750$~mm, $f_{MLA}=55$~mm, $M=50$, $N=7$) it is about 1.4~mm. An emitter at the edge of the field can shift only across the guard band, $M\,(FOV_{max}-FOV)/2$, which lowers the limit to about 0.45~mm. Both are far above Eq.~\eqref{eq:app-dof-pixel}, so the cross-talk limit does not bind.
 
 \begin{figure}[tbp]
     \centering
     \resizebox{0.75\textwidth}{!}{\input{figures/appB/crosstalk}}
-    \caption{The cross-talk limit of the axial range, drawn in the intermediate image plane. The lines of sight of the nearest lenslet, at $\tan\theta_1=d_{MLA}/f_{FL}$, carry emitters at $\pm\frac{1}{2}M^2\mathrm{Range}_z^{xt}$ from the focal plane to the edges of the view's window, of width $M\,FOV_{max}$; beyond these, their light enters the neighboring window. Not to scale.}
+    \caption{The cross-talk limit of the axial range, drawn in the intermediate image plane for an emitter on the optical axis. The lines of sight of the outermost lenslet, at $\tan\theta'=d_{max}/f_{FL}$, carry emitters at $\pm\frac{1}{2}M^2\mathrm{Range}_z^{xt}$ from the focal plane to the edges of the view's window, of width $M\,FOV_{max}$; beyond these, their light enters the neighboring window. Not to scale.}
     \label{fig:app-crosstalk}
 \end{figure}
 

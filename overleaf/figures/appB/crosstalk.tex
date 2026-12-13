@@ -1,7 +1,7 @@
 % Cross-talk limit of the axial range (Appendix B), drawn in the intermediate
 % image plane; not to scale. Panel (a) of the former dof-geometry figure of the
 % deleted Appendix D, relabelled to the notation of Appendix B (2026-11-25).
-% In the drawing tan(theta_1) = 0.5; the range is 4, so the window is 2.
+% In the drawing tan(theta') = 0.5; the range is 4, so the window is 2.
 \begin{tikzpicture}[
     x=1cm,y=1cm,
     font=\footnotesize,
@@ -35,7 +35,7 @@
 \node[lab,anchor=south east,text=red!65!black] at (-2.1,0.1) {$-\tfrac{1}{2}M^2\mathrm{Range}_z^{xt}$};
 \node[lab,anchor=north west,text=red!65!black] at (2.1,-0.1) {$+\tfrac{1}{2}M^2\mathrm{Range}_z^{xt}$};
 
-% lines of sight of the nearest lenslet (parallel, tan(theta_1)=0.5)
+% lines of sight of the outermost lenslet (parallel, tan(theta')=0.5)
 \draw[ray] (0,0) -- (3.0,1.5);
 \draw[rayb] (-2,0) -- (3.0,2.5);
 \draw[rayb] (2,0) -- (3.0,0.5);
@@ -45,13 +45,13 @@
 
 % angle
 \draw[draw=black!70,line width=0.5pt] (1.1,0) arc (0:26.57:1.1);
-\node[lab,anchor=west] at (1.12,0.12) {$\theta_1$};
+\node[lab,anchor=west] at (1.12,0.12) {$\theta'$};
 \node[lab,anchor=west,align=left] at (3.05,1.5)
-    {to the nearest\\lenslet:\\$\tan\theta_1=d_{MLA}/f_{FL}$};
+    {to the outermost\\lenslet:\\$\tan\theta'=d_{max}/f_{FL}$};
 
 % range dimension
 \draw[thin] (-2,0) -- (-2,-1.75);
 \draw[thin] (2,0)  -- (2,-1.75);
 \draw[dim] (-2,-1.6) -- (2,-1.6);
-\node[lab,anchor=north,fill=white] at (0,-1.65) {$M^2\,\mathrm{Range}_z^{xt}=M\,FOV_{max}/\tan\theta_1$};
+\node[lab,anchor=north,fill=white] at (0,-1.65) {$M^2\,\mathrm{Range}_z^{xt}=M\,FOV_{max}/\tan\theta'$};
 \end{tikzpicture}

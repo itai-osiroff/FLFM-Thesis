@@ -1,7 +1,7 @@
 # Physical system composition: working source-based account
 
 > **Status:** working description, not an as-built parts list
-> **Reviewed:** 2026-11-29 (bead dilutions 1:40 eyedrop, 1:60 chicken; same-day slides); 2026-11-26 (validation camera filter FBH510-10); 2026-11-25
+> **Reviewed:** 2026-12-13 (author: no coverslip; the gel or chicken lies directly on the beads, dried on the slide; the 1-inch expanding lens is also an achromat); 2026-11-29 (bead dilutions 1:40 eyedrop, 1:60 chicken; same-day slides); 2026-11-26 (validation camera filter FBH510-10); 2026-11-25
 > **Intended use:** evidence and questions for Appendix D (system and acquisition details; the former Chapter 4 system summary) and detailed supporting records and a later system schematic
 
 Current editorial placement follows the [authoritative structure and budget](../planning/revised-thesis-structure.md).
@@ -27,7 +27,9 @@ precedence over legacy alternatives in the scripts:
 - The same `40×` objective focuses illumination onto the sample and collects
   light for the main and ThorCam paths. A second `40×` objective on the
   opposite side of the sample serves the validation path.
-- A pair of coverslips physically contains the thin sample.
+- A pair of coverslips physically contains the thin sample. **Superseded
+  (author, 2026-12-13):** no coverslip is used. The beads are dried on the
+  slide, and the eyedrop gel or the chicken slice lies directly on them.
 
 The source files were inspected on 2026-09-27 at:
 
@@ -240,7 +242,8 @@ yet resolve the layout questions above.
 - Thorlabs specifies the clear aperture of its 2-inch achromats and N-BK7
   bi-convex lenses as ">90% of Diameter", at least 45.7 mm (thorlabs.com family
   pages, checked 2026-11-18).
-- All installed lenses are achromats. Known part numbers: AC508-150-A before
+- All installed lenses are achromats, including the 1-inch expanding lens
+  (author, 2026-12-13). Known part numbers: AC508-150-A before
   the main camera (the 150 mm lens of the camera relay) and ACT508-300-A before
   the ThorCam; the 750 mm Fourier lens is ACT508-750-A-ML (mounted
   ACT508-750-A). The other relay lenses are not recorded (author, 2026-11-19).

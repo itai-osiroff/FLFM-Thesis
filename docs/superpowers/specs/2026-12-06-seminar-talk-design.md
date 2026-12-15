@@ -1,21 +1,25 @@
 # Seminar Talk Design
 
-> **Status:** active — approved by the author 2026-12-06
+> **Status:** active — approved by the author 2026-12-06; the revision of 2026-12-15 awaits the author's review
 >
-> **Reviewed:** 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`, and the uncommitted Chapter 6 edits of 2026-12-09; author approved applying all suggestions); 2026-12-06
+> **Reviewed:** 2026-12-15 (author edits: abbreviations once defined, formulas that carry the main points, PowerPoint 2019 or newer confirmed); 2026-12-15 (revision for a colleague's four notes: about 20 minutes of speaker notes read straight through, a simpler pitch for listeners with no background, animations with their time counted, and a PowerPoint deck the supervisor can edit; build approach "generate with animations" chosen by the author; synced with the thesis through `5ecffbe`); 2026-12-15 (parallax folded into slides 11 and 15, no slide of its own; author approved); 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`); 2026-12-06
 
 ## Intent
 
-A 30–40 minute seminar talk that presents the whole thesis: where the problem
-comes from, how it is handled today, the microscope we designed, the
-reconstruction, the results, and what follows from them.
+A seminar talk that presents the whole thesis: where the problem comes from, how
+it is handled today, the microscope we designed, the reconstruction, the
+results, and what follows from them.
 
-The audience is ECE graduate students and faculty, not optics experts. They
-should leave understanding two things: why sample-induced aberrations are a hard
-problem that existing methods solve only at a cost, and how the FLFM and its
-two-stage reconstruction get around that cost. The author's view is that once
-these two land, the results need little explanation. Implications and future
-work close the talk if time allows.
+The audience is ECE graduate students and faculty with almost no background in
+microscopy or optics (colleague's note, 2026-12-15). They should leave
+understanding two things: why sample-induced aberrations are a hard problem
+that existing methods solve only at a cost, and how the FLFM and its two-stage
+reconstruction get around that cost. Once these two land, the results need
+little explanation. Implications and future work close the talk if time allows.
+
+The supervisor will view and edit the deck in PowerPoint, and she likes
+PowerPoint-style animations: moving images and drawings, and concepts that
+change over time or space.
 
 ## Goals, non-goals, anti-goals
 
@@ -24,15 +28,18 @@ Goals:
 - The motivation and the system get most of the time; the results confirm them.
 - One idea the whole room keeps: in an FLFM, an aberration shifts each view, so
   aligning the views and averaging them corrects it.
+- Each concept that changes over time or space is shown moving, not described.
 - Every claim matches the thesis text (Chapters 1–6). The thesis is the
   authority, not the older cheat sheets (see Constraints).
 
 Non-goals:
 
-- Teaching optics beyond what the argument needs. Derivations, the sampling
-  chain (A4), the design table and the exact local score go to backup slides.
+- Teaching optics beyond what the argument needs. Equations, derivations, the
+  sampling chain, the design table and the exact local score go to backup slides.
 - Showing all four scenes at full size. Two get full treatment; two are a
   summary or backup.
+- Building the deck. This file is the design; the build comes later, from a
+  separate plan.
 
 Anti-goals (a failure even if the slides look good):
 
@@ -40,243 +47,352 @@ Anti-goals (a failure even if the slides look good):
   idea of aberrations as shifts.
 - The talk overstates: results are "demonstrated" on bead scenes, not "proved";
   no metrics beyond the two line profiles; implications are framed as outlook.
+  A simplification may drop detail, but never turns into a false statement.
+- Animations for their own sake: an animation that shows no change in the
+  physics or the processing is cut.
 - The talk reads as a chapter-by-chapter summary of the thesis.
 
 ## Constraints
 
-- Length: 30–40 minutes of speaking time; questions come at the end, outside
-  that time (author, 2026-12-06), with an occasional question mid-talk. The core
-  runs about 32 minutes; about 2.5 minutes of flexible material follows, which
-  also absorbs mid-talk questions (see Timing).
+- **Length, measured by the speaker notes** (colleague's note, 2026-12-15): the
+  notes, read straight through without stopping, take about 20 minutes. At an
+  assumed calm reading pace of 140 words per minute that is about 2,800 words in
+  all, of which about 2,500 are the core and about 200 the flexible slides. The
+  author calibrates the pace by reading one segment aloud once, and the budgets
+  scale with it.
+- **Live time** is the notes plus overhead: the animations (about 7 minutes in
+  all, see Timing) and slide changes and pointing (about 5 seconds per slide).
+  The core then runs about 27 minutes live, inside the 30–40 minute slot,
+  with the flexible slides and mid-talk questions taking the rest. Questions come
+  at the end, outside that time (author, 2026-12-06).
+- **PowerPoint** (colleague's note, 2026-12-15): the deck is a `.pptx` file the
+  supervisor can view and edit in PowerPoint. Drawings are native PowerPoint
+  shapes where she may want to change them; nothing depends on LaTeX to edit.
 - Visuals: only thesis figures or derivatives of them (split into builds,
-  simplified, relabeled, enlarged, or reused twice). No new imagery: no shift
-  maps. Text, equations and simple tables are allowed where the thesis has no
-  figure.
-- The raw frame is in the thesis since 2026-12-09 (`fig:raw-capture`, Fig. 3.4,
-  at the end of Section 3.6, after supervisor approval). It shows the capture of
-  the first *tissue* scene (`fig:trio-chicken-sparse`), not the gel scene of the
-  hook. It appears on slide 9 (the real views after the schematic), on slide 14
-  (panels b and c: the same window in the center view and the top view, where
+  redrawn as native shapes, simplified, relabeled, enlarged, animated, or reused
+  twice). No new imagery: no shift maps. Text, simple tables and native charts of
+  the thesis's own data (the line profiles) are allowed.
+- The raw frame (`fig:raw-capture`, at the end of Section 3.6) shows the capture
+  of the first *tissue* scene (`fig:trio-chicken-sparse`), not the gel scene of
+  the hook. It appears on slide 9 (the real views after the schematic), on slide
+  14 (panels b and c: the same window in the center view and the top view, where
   the bead clusters appear higher; say only what the caption says, not why), and
   on slide 20 (the frame cut into $7\times7$ views). Slide 25 points back to it.
-- The thesis is still changing: Chapters 1–6 were revised between 2026-12-06 and
-  2026-12-09 (Chapter 3 restructured, Chapter 5 cut to about 1.9 pages,
-  Chapter 6 rewritten), and Chapter 6 edits were uncommitted at the 2026-12-09
-  sync. Slides follow the thesis text as it stands when they are built, and every
-  slide is checked against the thesis once more before the talk; refer to
-  equations and figures by name or label, since their numbers have shifted.
-- Terminology: Chapter 3 now says "axial range" ($\mathrm{Range}_z$) where it
-  said "depth of field" (2026-12-09). The slides use "axial range" too, glossed
-  once as "how deep the focus reaches".
-- Reuse the thesis material carefully, adapted to slides: one idea per slide,
-  large insets, few labels.
+- The thesis is still changing. Slides follow the thesis text as it stands when
+  they are built, and every slide is checked against the thesis once more before
+  the talk; refer to equations and figures by name or label, since their numbers
+  shift.
+- Terminology: "axial range" (glossed once as "how deep the focus reaches"), not
+  "depth of field"; $N$ is the number of views across the pupil ($N=7$; Chapter
+  4 no longer uses $K$, 2026-12-10).
 - Evidence: numbers and claims come from the current thesis text. The two
   speaker cheat sheets in `supporting-material/talks/` predate the current
-  notation and numbers (for example $R_{xy}=2.65$ µm and $S_r$ there, against
-  $\Delta x_{LF}=2.58$ µm and $\alpha$ in the thesis; the Shack–Hartmann analogy
-  they use for the mechanism was retired in Chapter 4). Check anything taken from
-  them against the thesis.
-- History: only sources already in `overleaf/back/thesis.bib`. Earlier history
-  (Lippmann's integral photography, the plenoptic function) is not in the
-  bibliography and stays out unless the author reads a source for it.
+  notation and numbers; check anything taken from them against the thesis.
+- History: only sources already in `overleaf/back/thesis.bib`.
 - Results prose rules (memory, `05-results-plan.md`): describe what changes from
   image to image, as a progression; no "what we don't do" statements; no
   acquisition dates; no failure cases.
-- Vocabulary: "global-stage average" ($G$, on slides "after global alignment")
-  and "final rectified image" ($I_{\mathrm{rect}}$, "final"). The method is not
-  deconvolution or learned reconstruction.
+- Vocabulary: the "global-stage average" ($G$, on slides "after global
+  alignment") and the "final locally rectified image" ($I_{\mathrm{rect}}$, on
+  slides "final"). The method is not deconvolution or learned reconstruction.
 - "High-speed" in the thesis title refers to the single capture: no scanning,
-  no trial images, no per-region measurements. The talk says so (slides 3 and
-  31) and makes no claim about processing time, for which the thesis has no
-  evidence.
-- Novelty: slides 17, 28 and 31 follow the Chapter 2 gap sentence as it stands
-  when the slides are built. Item 6 of `planning/reference-reading-plan.md`
-  (three unread papers) may add a qualifier to that sentence; the talk follows
-  it. Until then, no slide says "new" or "first".
+  no trial images, no per-region measurements. Since 2026-12-12 Chapter 2 also
+  says the single exposure makes an FLFM fast (Wang et al. 2025 recorded 1,000
+  volumes per second, with measured PSFs and aberrations listed among their
+  limitations); slides 8 and 30 may use this. The talk makes no claim about the
+  processing time of our method, for which the thesis has no evidence.
+- Novelty: slides 28 and 31 follow the Chapter 2 gap sentence as it stands when
+  the slides are built. Item 6 of `planning/reference-reading-plan.md` cleared
+  Kang et al. and Park et al. on 2026-12-13; Lu et al. 2023 and Zhao et al. 2023
+  are still open and may add a qualifier. Until then, no slide says "new" or
+  "first".
+- The defense dossier (`supporting-material/defense/talk-notes.md`) lists the
+  talk's simplifications by slide number and the question each may draw.
+  Slide numbers in this design stay stable for that reason; merged or moved
+  slides are listed under "Slide numbering" below.
 
 ## Approaches
 
-Three orders were considered:
+### Order of the talk
 
-- **A. Thesis order** (Chapters 1 → 6). Easiest to prepare. But the literature
-  review comes before the audience knows what a light field is, and the Chapter 3
-  design math comes before the central idea.
+- **A. Thesis order** (Chapters 1 → 6). The literature review comes before the
+  audience knows what a light field is.
 - **B. Problem, today's fixes and their cost, our system, results, what next.**
-  Chosen by the author (2026-12-06). The literature review becomes part of the
-  motivation, and the requirements it sets up (a PSF, added hardware or
-  captures, one correction per region) are paid off in the conclusions.
-- **C. System first, comparisons last.** Fastest to the interesting part, but
-  "why not adaptive optics?" arises in the first ten minutes with no answer yet.
+  Chosen by the author (2026-12-06).
+- **C. System first, comparisons last.** "Why not adaptive optics?" arises with
+  no answer yet.
+
+### How the deck is built (2026-12-15)
+
+- **A. Generate the deck with its animations.** Chosen by the author
+  (2026-12-15). A script builds the slides, the drawings as native shapes, the
+  data images, the line-profile charts and the speaker notes; a second step adds
+  the Morph transitions and the click builds.
+- **B. Generate a static deck; the author adds the animations by hand.** Simpler
+  to build, but the animations take hours of the author's time and are lost at
+  every rebuild.
+- **C. Assemble by hand in PowerPoint** from a written script and exported
+  assets. The most control, the most author time, no rebuild.
+- Beamer (the 2026-12-06 decision) is ruled out: the supervisor must edit the
+  deck in PowerPoint.
 
 ## Design decisions (assistant's calls, for the author to check)
 
-1. **Bridges for an ECE audience.** Three translations carry the optics:
-   the pupil is a Fourier plane (position in the pupil = direction of the light);
-   NA works like a bandwidth (resolution $\lambda/2NA$); and a linear phase in the
-   pupil is a shift in the image (the Fourier shift theorem). The last one is
-   the core of "aberrations as shifts" and is exact, not an analogy.
+1. **Plain-language bridges, then the formula.** Three ideas carry the optics,
+   each shown moving first: the pupil sorts light by direction (each part of the
+   pupil sees the scene from its own angle); a smaller aperture gives a blurrier
+   image whose focus reaches deeper; and tilting a wave slides the image it
+   forms. Where a formula states the point more sharply, it follows the motion
+   as its summary (see "Formulas" below); the last idea is the Fourier shift
+   theorem, which the ECE room knows.
 2. **Hook image.** The talk opens on the conventional panel of
    `fig:trio-eyedrop-dense6` alone: 2 µm beads that appear as arcs near the top
-   and short streaks near the bottom. It shows both the blur and its change
-   across the field. The corrected images are held back until Results.
-3. **One drawing, two roles.** The idealized light path (Fig. 3.1) first appears
-   relabeled as a Shack–Hartmann wavefront sensor in the adaptive-optics slide
-   (guide star, spots), then returns as the FLFM: the same geometry, but each
-   lenslet forms a view of the whole scene rather than a spot. Chapter 2 now
-   states this link directly: an FLFM capture samples the aberration as that
-   sensor does, "with an image of the sample in place of each spot" (Section
-   2.3), and Section 6.2 repeats it. The mechanism is
-   still explained by the piecewise-linear fit of Chapter 4, not by the
-   Shack–Hartmann analogy: the supervisor did not follow the "local wavefront
-   slope" explanation (meeting of 2026-11-23), and the drawing is used for the
-   geometry only.
+   and short streaks near the bottom. The corrected images are held back until
+   Results, where the same image returns and fades into the corrected ones.
+3. **One drawing, two roles.** The idealized light path (`fig:flfm-path`)
+   first appears relabeled as a Shack–Hartmann wavefront sensor in the
+   adaptive-optics slide, then returns as the FLFM: the same geometry, but each
+   lenslet forms a view of the whole scene rather than a spot (Section 2.3 and
+   Section 6.2 make this link). The mechanism is explained by the
+   piecewise-linear fit of Chapter 4, not by the Shack–Hartmann analogy; the
+   drawing is used for the geometry only.
 4. **A requirements table as the spine.** Built from the Chapter 2 opening (its
    three requirements), shown at the end of the "today's fixes" segment with an
-   empty "what we want" row, and filled in for "this work" in the conclusions.
-   The author dropped a comparison table from Chapter 2 on 2026-12-02, since the
-   chapter opening already gives the whole picture; a talk has no such opening
-   to lean on, but three bullets per family would serve if the table is unwanted.
-   Since 2026-12-09, Section 6.2 opens "Measured by the three requirements of
-   Chapter 2", so the table's payoff mirrors the thesis.
+   empty "what we want" row, and filled in for "this work" in the conclusions,
+   as Section 6.2 does ("Measured by the three requirements of Chapter 2").
 5. **Two scenes in full.** The two scenes with line profiles
    (`fig:trio-eyedrop-dense6`, `fig:trio-chicken-sparse`) get full treatment;
    `fig:trio-eyedrop-dense7` and `fig:trio-chicken-dense` appear as thumbnails on
    the summary slide and full size in backup. The two gel scenes are two fields
-   of one sample; the two tissue scenes come from two separate tissue samples
-   (Chapter 5, 2026-12-09).
-6. **Section markers, and an optional agenda slide.** A thin progress strip
-   shows the segment names throughout. An agenda slide (slide 7a, between
-   slides 7 and 8, about 0.5 min) lists the six segments still to come, from
-   light fields to what it means. It is built but marked optional: the author
-   decides at rehearsal whether to keep it (2026-12-06). It falls after the
-   motivation, so the hook and the problem come first.
-7. **Slide tool: Beamer**, in its own folder outside `overleaf/` (for example
-   `supporting-material/talks/seminar/`). The schematics are TikZ, so they can be
-   split into builds with overlays without redrawing, and the notation and fonts
-   stay identical to the thesis.
+   of one sample; the two tissue scenes come from two separate tissue samples.
+6. **Section markers, and an optional agenda slide.** Each segment is a
+   PowerPoint section, and a small segment name sits in the slide footer. An
+   agenda slide (7a) lists the segments still to come; it is built but marked
+   optional, and the author decides at rehearsal whether to keep it.
+7. **PowerPoint, generated with animations** (supersedes Beamer). See "Deck
+   format and build" below.
+8. **Simplifications are recorded.** Each simplification on a slide keeps its
+   precise version in the speaker notes' margin note, a backup slide, or the
+   defense dossier, so a question can be answered without contradicting the
+   slide.
+
+## Deck format and build
+
+The build itself is a later task with its own plan; these are the design
+choices it must keep.
+
+- **Format**: a `.pptx` file, 16:9, built as a structured deck: one theme, a
+  few named layouts (title, section, content, full-bleed image), one PowerPoint
+  section per segment, speaker notes on every slide. Fonts from the safe list
+  (for example Cambria headings, Calibri body), so text fits the same on the
+  supervisor's machine.
+- **Generator**: a script (pptxgenjs, or python-pptx) in its own folder outside
+  `overleaf/`, for example `supporting-material/talks/seminar/`, with the
+  speaker notes kept as text the script reads, so their word count can be checked
+  against the budgets of this design.
+- **Animations**, in two kinds:
+  - *Morph*: a concept that changes shape or place (a wavefront bending, the
+    aperture shrinking, views sliding into register) is built as a short run of
+    state slides whose matching shapes share a name; PowerPoint moves and
+    reshapes them between states. A run of state slides counts as one slide of
+    this design (14a, 14b, ... are one slide).
+  - *Click builds*: appear, fade, wipe, and an occasional motion path, added to
+    the slide's animation timeline after generation.
+  Keep the vocabulary small and consistent: Morph for change, fade for
+  revealing, wipe for drawing a curve or a profile. No spinning, bouncing or
+  flying-in text.
+- **Drawings**: the schematics (light paths, wavefronts, lenslets, views) are
+  redrawn as native PowerPoint shapes from the thesis TikZ figures, so they
+  animate and the supervisor can edit them.
+- **Data**: images from the selected generation of each thesis figure (the
+  trio panels and insets in `candidate-outputs/figures-source/*/generations/*/assets/`,
+  the raw frame, the alignment-evolution panels), each recorded with its source
+  path and hash in a manifest beside the generator. The line profiles become
+  native PowerPoint line charts from the CSVs in `overleaf/figures/ch05/`.
+- **Equations**: the few formulas of "Formulas" below, written as native
+  PowerPoint equations so the supervisor can edit them; a term may be
+  highlighted in a build as the speaker points to it. Derivations go to backup.
+- **Morph needs PowerPoint 2019 or Microsoft 365**; the supervisor's PowerPoint
+  is 2019 or newer (author, 2026-12-15), so Morph is used freely.
+- **Handoff rule**: the generator is the source until the deck goes to the
+  supervisor. From then on the `.pptx` is the master and the generator is
+  frozen; later changes are made in PowerPoint.
+- **Checks**: open and render every slide in PowerPoint (installed on the
+  author's machine) to confirm that it opens without a repair prompt and that
+  the Morph runs and builds play in order; count the notes against the budgets;
+  time one rehearsal.
 
 ## Depth rules
 
-- About four displayed equations in the main talk: the conventional resolution
-  and axial range (`eq:conventional`), the three factors (`eq:factors-of-n`, now
-  ordered lateral resolution, axial range, axial resolution), the Fourier shift
-  theorem, and the global cross-correlation. Everything else in words.
-- Define on first use: fluorescence, PSF ("the image of a point"), NA ("the cone
-  of angles the objective accepts"), pupil, wavefront and phase, aberration,
-  view, $N$. Say "the region over which one correction holds" before (or
-  instead of) "isoplanatic patch".
-- Numbers: the concept slides use the factors $N$, $N^2$, $N$ and the ideal
-  $7\times7$ numbers of Section 3.3 (axial range about 22.4 µm, planes about
-  3.2 µm apart); the instrument slide uses only the numbers in the body of
-  Section 3.6. The as-built axial numbers (25.8 µm, 3.4 µm, 56 times) left the
-  body for the appendices on 2026-12-09 and stay off the main slides.
+- Pitch for no background: every new term gets a plain sentence and, where
+  possible, a picture the first time it appears (fluorescence, aperture,
+  pupil, wavefront, aberration, view, $N$).
+- **Abbreviations once defined** (author, 2026-12-15): a term is spelled out
+  and shown the first time, and from then on the talk uses its abbreviation.
+  Each must be defined before its first use:
+
+  | Term | Defined on | How it is shown |
+  |---|---|---|
+  | point spread function (PSF) | 2, named on 5 | The beads of slide 2 are points; their blurred image is the PSF, drawn as a sharp point turning into a blur on slide 5 |
+  | adaptive optics (AO) | 6 | The deformable mirror flattening the wave |
+  | numerical aperture (NA) | 10 | The cone of angles the objective accepts, shrinking in the Morph |
+  | light-field microscope (LFM) | 8 | The aperture parts landing apart |
+  | Fourier light-field microscope (FLFM) | 9 | The lens array in the aperture, one view per lens |
+
+  "Isoplanatic patch" stays off the slides; say "the region over which one
+  correction holds" (slide 6).
+- Numbers: on the main slides only $N=7$, the factors $N$ and $N^2$, the 2 µm
+  beads, the view resolution of 2.58 µm, about 550 µm of field, and the two
+  profile dips. Everything else goes to backup.
+
+### Formulas
+
+Formulas appear where they state one of the main points more sharply than
+words (author, 2026-12-15); the supervisor makes the final call on each. Each
+follows the animation it summarizes, one formula per slide, in the thesis's
+notation, and none needs a derivation on the slide.
+
+| Slide | Formula | The point it carries | Source |
+|---|---|---|---|
+| 10 | $\Delta x=\dfrac{\lambda}{2NA},\ \mathrm{Range}_z=\dfrac{\lambda}{2NA^2}$, then with $NA_{view}=NA/N$: $\Delta x_{LF}=N\,\Delta x_o,\ \mathrm{Range}_{z,LF}=N^2\,\mathrm{Range}_{z,o}$ | Splitting the aperture costs resolution $N$-fold but deepens the focus $N^2$-fold | `eq:conventional`, `eq:factors-of-n` |
+| 14 | $f(x-a)\ \longleftrightarrow\ e^{-i2\pi ua}\,F(u)$ | A tilt (linear phase) in the pupil is a shift of the image: the core of "aberrations as shifts" | Fourier shift theorem; Section 4.1 in words |
+| 15 | phase $\propto r^2\ \Rightarrow$ slope $\propto r$ | Defocus slides each view in proportion to its position, so one number (the depth) sets all the shifts | Section 4.1 in words |
+| 20 | $d^g_{ij}=\arg\max_s\sum V_{cc}(y,x)\,V_{ij}(y-s_y,x-s_x)$, and $I_{\mathrm{rect}}=\dfrac{1}{N^2}\sum_{i,j}V^\ell_{ij}$ | The global stage is a cross-correlation, and the result is a plain average of aligned views: no PSF, no inversion | Chapter 4, Section 4.2 |
+
+Not on the main slides: the local score (backup B4) and the axial resolution
+(backup B1). A formula for the conventional image as a sum of shifted copies is
+left out: the thesis states that point only in words (Section 4.1).
 - Each segment ends on one sentence that the next segment picks up.
 
 ## The talk
 
-Times in minutes. "Build" means the figure is revealed in steps.
+Columns: the slide's message and what the speaker says (the notes are written
+from it), the visual with its animation, the notes budget in words, and the
+animation time in seconds (the time the room watches motion or a build). Live
+time per slide is about the words at 140 per minute plus the animation time plus
+5 seconds.
 
-### 1. The problem (4 min)
+### 1. The problem (340 words)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 1 | Title | none | 0.5 |
-| 2 | These 2 µm beads should look like dots. | Conventional panel of `fig:trio-eyedrop-dense6`, full slide | 1 |
-| 3 | Fluorescence shows tagged structures, and biology is 3D. Excite at one wavelength, image the emission; emitters add in intensity. 3D by scanning plane by plane is slow and adds light dose. | Text | 1 |
-| 4 | The sample bends the light, and differently in each place. Build 1: one emitter, its wavefront distorted by the sample. Build 2: a second emitter meets a different distortion (link back to slide 2's changing blur). | Fig. 4.1 (a) and (b) without lenslet segments or fit | 1.5 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 1 | Title. | Title layout | 40 | 0 |
+| 2 | These 2 µm beads should look like dots. Near the top they are wide arcs, near the bottom short streaks: the blur changes across the image. | Conventional panel of `fig:trio-eyedrop-dense6`, full slide. Morph zoom to the top arcs, then to the bottom streaks. | 80 | 10 |
+| 3 | Fluorescence lights up tagged structures: excite at one color, image the glow at another. Biology is 3D, and imaging it plane by plane is slow and exposes the sample to more light. | Text with a simple stack of planes. Planes build one at a time (fade), to show the scanning. | 100 | 15 |
+| 4 | The sample bends the light, and differently in each place. Light leaves an emitter as a smooth spherical wave; inside the sample the wave gets dented. A second emitter, elsewhere, gets different dents, which is why the blur on slide 2 changes. | `fig:aberration-segments` without lenslets or fit, redrawn. Morph: the wavefront grows from the emitter and dents as it crosses the sample; build 2 adds the second emitter and its own dents. | 120 | 20 |
 
-### 2. How it is corrected today (4 min)
+### 2. How it is corrected today (320 words, plus 30 for the optional agenda)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 5 | Deconvolution inverts the blur, if you know it. Needs the PSF (models miss the real system, measurements hold only where taken, blind estimation is slow: about 2 h for a $128^3$ volume); the inversion loses frequencies and amplifies noise; a varying aberration needs a PSF per region. | Text | 1.5 |
-| 6 | Adaptive optics measures the wavefront and cancels it in hardware. Guide star and Shack–Hartmann sensor (each spot shifts with the local slope), or trial images (23 for 11 modes); a deformable mirror corrects. Re-measure when the sample moves; one correction per region (hundreds of µm in mouse brain, a few µm in zebrafish larvae). | Fig. 3.1 relabeled as a Shack–Hartmann sensor (decision 3) | 1.5 |
-| 7 | What we want: a correction that varies across the field, from one exposure, with no PSF and no corrector, for 2D scenes. | Requirements table, "what we want" row empty (decision 4) | 1 |
-| 7a | Optional agenda: light fields, aberrations as shifts, our instrument, reconstruction, results, what it means (decision 6). | Text | 0.5 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 5 | Deconvolution: the image of a single point, its point spread function (PSF), describes the blur; if you know the PSF exactly, software can undo the blur. But you must know it, and when it changes across the image you need a PSF for every region. | A sharp spot blurring into the PSF (the beads of slide 2), then a "?" over each region of a grid (fade builds). | 110 | 10 |
+| 6 | Adaptive optics (AO) measures the dented wave and flattens it with a mirror that changes shape. It works well, but it needs extra hardware, and one correction holds only in one region, so a large field needs many. | `fig:flfm-path` relabeled as a Shack–Hartmann sensor (decision 3). Morph: a dented wave hits a deformable mirror, the mirror bends, the wave leaves flat; build 2: the corrected region lights up, the rest of the field stays dim. | 130 | 25 |
+| 7 | What we want: one capture, no PSF, no extra hardware, and a correction that changes across the image, for flat (2D) scenes. | Requirements table, built row by row; the "what we want" row stays empty (decision 4). | 80 | 10 |
+| 7a | Optional agenda: the segments still to come (decision 6). | Text | 30 | 0 |
 
-### 3. Light fields (6 min)
+### 3. Light fields (360 words)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 8 | A light-field microscope records where light lands and from which direction, so one exposure already carries the aberration: a conventional image sums all parts of the pupil and mixes their aberrations into one blur, while LFM keeps them apart. Two placements of the microlens array (Section 2.3): in LFM (Levoy et al. 2006) it sits at the image plane and the views are interleaved under the microlenses; in FLFM (Guo et al. 2019) it sits at a plane conjugate to the pupil and the views lie side by side. Light fields are mainly used for volumes from one exposure (whole-animal neural activity, Prevedel et al. 2014). We chose the FLFM because it is simpler to build (Chapter 1). The ~100× speedup Chapter 2 reports concerns volume reconstruction, which our method does not use, so it stays off the slide. | Text, short timeline | 1.25 |
-| 9 | One view per piece of the pupil. The pupil is a Fourier plane, so each lenslet sees the scene from one direction. Reveal: the Shack–Hartmann drawing of slide 6, but each lenslet images the whole scene. Then the real thing: a raw frame of our microscope, the views side by side. | Fig. 3.1 with inset; then `fig:raw-capture` (a) | 1.75 |
-| 10 | A narrower aperture: coarser, but deeper focus. $\Delta x_o=\lambda/2NA$, axial range $\lambda/2NA^2$; halving NA doubles one and quadruples the other, yet one image cannot tell depths apart. | `eq:conventional` | 1 |
-| 11 | Each view is a small microscope: $N$ times coarser laterally, $N^2$ times the axial range, and (from parallax, next slide) $N$ times coarser in depth. | `eq:factors-of-n` | 1 |
-| 12 | Depth from parallax: an emitter off focus shifts between views in proportion to the view's position. The axial range and the axial resolution separate: for $7\times7$ views, an axial range of about 22.4 µm holds planes about 3.2 µm apart, so one capture separates about $N$ depth planes. This is the first thing that shifts the views. | `fig:axial-parallax` | 1 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 8 | A normal camera adds up the light from the whole aperture, so the dents of all its parts mix into one blur. A light-field microscope (LFM) keeps the parts apart. We use the Fourier light-field microscope (FLFM, next slide), which is simpler to build; the single exposure also makes it fast. | Pupil drawn in colored parts. Morph: in the camera the colors merge into one blur; in the light field they land apart. | 100 | 10 |
+| 9 | The FLFM: one view per piece of the aperture. Small lenses split the aperture, and each sees the whole scene from its own angle. Reveal that this is the sensor drawing of slide 6, then the real raw frame of our microscope. | `fig:flfm-path`, redrawn. Morph: the lens array slides into the aperture, the rays split, the views appear one by one; then a fade to `fig:raw-capture` (a). | 120 | 20 |
+| 10 | Each view is blurrier, but its focus reaches deeper. The numerical aperture (NA) is the cone of angles the objective accepts; each view gets $1/N$ of it, so it is $N$ times blurrier and its focus reaches $N^2$ times deeper. The views also look from slightly different angles, like two eyes, so a point out of focus sits at a different place in each view. | Morph: the NA cone shrinks while the blurred spot grows and the in-focus range stretches; then the formula of slide 10 (Formulas), with $N$ and $N^2$ highlighted. Build 2: two views of an out-of-focus point blink in turn. | 140 | 30 |
 
-### 4. Aberrations as shifts (5.5 min)
+### 4. Aberrations as shifts (450 words)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 13 | Follow one emitter to the lenslets: within each segment, replace the distorted wavefront by its mean slope. | `fig:aberration-segments` (a), full | 1.25 |
-| 14 | A tilt is a shift (Fourier shift theorem), so each view moves by its segment's mean slope. A conventional microscope adds the segments, and the shifted copies blur together (slide 2); the FLFM keeps them apart, so we shift back and average. Real data: the same window in the center and top views, where the bead clusters appear higher. | Shift theorem; derivative of `fig:aberration-segments` (a); `fig:raw-capture` (b, c) | 1.75 |
-| 15 | Defocus is the special case already seen: a quadratic phase gives shifts proportional to the view's position, the parallax of slide 12, set by one number, so refocusing undoes it. A general aberration shifts each view by its own amount, which must be measured. Price: each view is $N$ times coarser, and more segments make it coarser still. | Text | 1 |
-| 16 | Different emitters, different shifts: the correction must vary across the field. | Fig. 4.1 (b) | 0.75 |
-| 17 | The idea is known; what the single exposure adds. Pupil segmentation (Ji et al. 2010; Scrimgeour and Curtis 2012) images one segment at a time and corrects in hardware; Wu et al. 2021 correct digitally in a scanning LFM, inside a PSF-based reconstruction. The FLFM records all segments at once. | Text | 0.75 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 13 | Follow one emitter's dented wave to the lenses. Over each small lens, the dent is close to a straight tilt. | `fig:aberration-segments` (a), redrawn. Wipe: the straight green fit is drawn lens by lens over the dented wave. | 110 | 10 |
+| 14 | Tilting a wave slides the image it forms, so each view slides by its own amount. A normal camera adds these slid copies, and they blur into the arc of slide 2; the light field keeps them apart, so we slide them back and average them into a dot. Then on real data: the same window in the center and top views, where the bead clusters appear higher. | The core animation. Morph 1: a tilted segment slides its view. Morph 2: seven copies of a bead slide together and sum into an arc. Morph 3: the same copies, kept apart, slide back and stack into a dot. Build 4: the shift theorem (Formulas), the phase term highlighted. Build 5: `fig:raw-capture` (b, c) flicker in place against a fixed crosshair. | 180 | 50 |
+| 15 | Defocus is the simplest dent: its tilt grows steadily from the center of the aperture, so each view slides in proportion to its position. This is the out-of-focus shift of slide 10, and one number, the depth, sets all of it, so refocusing undoes it. A general dent slides each view by its own amount, which must be measured. | Morph: a bowl-shaped wave, its tilts growing outward, and the views sliding in proportion; then phase $\propto r^2 \Rightarrow$ slope $\propto r$ (Formulas). | 90 | 20 |
+| 16 | Different emitters, different slides: the correction must change across the image. | `fig:aberration-segments` (b). Build: the second emitter appears with its own fit and arrows. | 70 | 5 |
 
-### 5. Our instrument (2 min)
+### 5. Our instrument (130 words)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 18 | Our microscope: $7\times7$ views. NA 0.75 objective; two relays bring the pupil out of the objective and fit the views to the sensor (Section 3.5). Seven views balance finer sampling of the wavefront against coarser views, so $NA_{view}\approx0.1$. Stock lenslets (3 mm pitch, 55 mm focal length) give each view about 550 µm of field, sampled at $\alpha\approx1.3$, and a lateral resolution of 2.58 µm, comparable to the 2 µm beads. | `fig:flfm-full-path`, simplified | 1.25 |
-| 19 | A conventional camera on the same path for comparison: a flip mirror sends the light to the light-field camera or to a regular camera. 488 nm excitation, 2 µm fluorescent beads under gel or tissue. | Text | 0.75 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 18 | Our microscope: $7\times7$ views, each resolving 2.58 µm, about the size of our 2 µm beads, over about 550 µm of the sample. Seven views balance a finer reading of the dents against blurrier views. A flip mirror sends the same light to a normal camera for comparison. | `fig:flfm-full-path`, simplified and redrawn. Build: the path draws left to right; Morph: the flip mirror turns and the light goes to the second camera. | 130 | 15 |
 
-### 6. Reconstruction (4 min)
+### 6. Reconstruction (270 words)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 20 | Global, then local. Cut the frame into $7\times7$ views; cross-correlate each with the central view, one shift per view, and average ($G$); then shift every pixel of each view against $G$ and average again (final image). Global alignment generalizes refocusing. | `fig:raw-capture` (a) with its grid as the first build; then `fig:reconstruction-sequence` (Appendix A), simplified; global cross-correlation | 1.5 |
-| 21–22 | One shift per view is not enough. Builds of Fig. 4.2: two regions of one view against the reference; global alignment moves both by the same shift; the residuals point in opposite directions; local refinement registers both. | Fig. 4.2 split into 3–4 builds | 2.5 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 20 | Global, then local. Cut the frame into its 49 views; slide each view as a whole to match the center view and average them (after global alignment); then let every pixel of every view slide on its own to match that average, and average again (final). Global alignment generalizes refocusing. | `fig:raw-capture` (a). Morph: the grid lifts the views off the frame into a stack; the views slide into register; their average fades in; small per-pixel arrows appear for the local stage. The cross-correlation and the average (Formulas) appear with their stages. Simplified `fig:reconstruction-sequence` as the last build. | 150 | 50 |
+| 21 | One slide per view is not enough: within one view, two regions need opposite corrections. | `fig:single-view-alignment` panels, redrawn as a sequence. Motion: global alignment moves both regions by the same amount; build: what is left points in opposite directions; Morph: the local stage brings each region into place. | 120 | 25 |
 
-### 7. Results (4 min)
+### 7. Results (370 words)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 23 | Under gel, global alignment does most of the work. The drop is dome-shaped, so the aberration changes gradually. Built column by column (back to slide 2): the arcs collapse into spots in $G$; in the orange inset one elongated patch becomes three spots. | `fig:trio-eyedrop-dense6` | 1.5 |
-| 24 | Local refinement deepens the gap between two beads: the dip falls from about 0.72 (conventional) to 0.60 ($G$) and 0.45 (final). | Its line profile and inset cuts | 0.5 |
-| 25 | In tissue, local refinement matters more. Two samples, each a chicken-breast slice of 100–200 µm on its own bead slide; the tissue is heterogeneous throughout, so the aberration changes from bead to bead. First sample (the capture of the raw frame on slides 9, 14 and 20): global alignment restores a core in most beads, local refinement resolves what $G$ leaves; one broad hump becomes two peaks in $G$ (dip about 0.74), deepened to about 0.58. | `fig:trio-chicken-sparse` with profile | 1.5 |
-| 26 | Four scenes, one pattern: under gel the global stage did most of the work; in tissue the local stage brought the clearest changes. In the second tissue sample the stages split the work: global alignment separates a bright cluster, while the isolated beads gain most from local refinement. | Thumbnails of all four trios | 0.5 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 23 | Under gel, global alignment does most of the work. A dome-shaped drop of eyedrop gel covers the beads, so the dents change gradually across the image. The image of slide 2 returns, and the arcs collapse into spots; in the orange inset one long patch becomes three spots. | `fig:trio-eyedrop-dense6` panels. Fade in place: conventional, then after global alignment, then final; then the three panels slide apart into the trio, and the orange inset zooms. | 130 | 25 |
+| 24 | Local refinement deepens the gap between two beads: the dip between them falls from about 0.72 to 0.60 and 0.45. | Native line chart from `profile-eyedrop-dense6.csv`, with the inset cuts. Wipe: the three curves draw one at a time. | 60 | 10 |
+| 25 | In tissue, local refinement matters more. Two slices of chicken breast on bead slides; the tissue is uneven throughout, so the dents change from bead to bead. This is the capture of the raw frame. One broad hump becomes two peaks, and the dip deepens from about 0.74 to 0.58. | `fig:trio-chicken-sparse` panels and native line chart. The same fade sequence as slide 23, then the wipe of the profile. | 130 | 25 |
+| 26 | Four scenes, one pattern: under gel global alignment did most of the work; in tissue local refinement brought the clearest changes. | Thumbnails of the four trios, fading in. | 50 | 5 |
 
-### 8. What it means (2.5 min core + 2.5 flexible)
+### 8. What it means (260 words core, 200 flexible)
 
-| # | Slide message | Visual | Min |
-|---|---|---|---|
-| 27 | How much of the aberration the field shares sets the balance. It depends on the aberrating structure: how finely its refractive index varies and how far it lies from the emitters. Nearby emitters cross largely the same part of a distant structure, so their views shift alike. The gel aberrates mainly through its smooth surface above the beads; the tissue is heterogeneous and lies directly on them. Global is the single corrector, local the per-region corrections: the global stage removes the shared part and must come first, since the local search is bounded; the local stage follows what changes, here pixel by pixel, all from the same capture. | `fig:aberration-segments` (a, b) small; text | 1 |
-| 28 | Back to the table: the "this work" row filled in (Section 6.2, by the three requirements). Price: $N$ times coarser resolution. Limits: shifts only (severe aberration changes the shape of each view's image, not only its position); flat scenes only, since parallax also shifts the views. That same parallax is what lets a light field form a focal stack, and it shifts each point by its own amount, as the local stage already does; this opens the future work. | Requirements table, completed | 1 |
-| 29 | Flexible. Next, two directions. 3D scenes: first an all-in-focus image (the local stage could absorb depth-dependent shifts together with the aberration's), then a true 3D reconstruction from a corrected focal stack, using the about $N$ depth planes per capture. Structured illumination: optical sectioning, keeping each plane of a focal stack free of other depths, without point scanning; and a stripe pattern that breaks dense biological samples into sparse features that are easier to align. Its price: about nine captures instead of one, and the pattern must stay sharp through the aberrating layer. | Text; `fig:axial-parallax` small | 1.5 |
-| 30 | Flexible. Where this could lead (author, 2026-12-06), framed as vision, not result: recovering neuronal activity in vivo and in real time, building on light fields' single-exposure volumes (whole-animal neural activity, Prevedel et al. 2014); more ambitiously, non-invasive high-resolution imaging. The path runs through slide 29: all-in-focus, then 3D, then realistic samples. Say plainly that structured illumination gives up the single exposure, which pulls against "real time", so the speaker raises the tension before the audience does. No claims about moving specimens or reprocessing, which the author removed from Chapter 6. | Text | 1 |
-| 31 | Take-home: an FLFM records the aberration as shifts between views; aligning globally, then locally, and averaging corrects it; demonstrated on beads under gel and in tissue from a single exposure. Wording follows the English abstract (`overleaf/front/abstract.tex`, first draft 2026-12-08), which tells the story in the talk's order. | Text | 0.5 |
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 27 | How much of the dent the field shares sets the balance. Light from two nearby emitters crosses nearly the same part of a distant layer but different parts of a near one. The gel dents mostly at its smooth surface, far above the beads; the tissue lies right on them. Global alignment is the single correction, local refinement the per-region ones. | Morph: two light cones widen from two emitters; with the layer far away their footprints overlap, with it close they separate. | 110 | 15 |
+| 28 | Back to the table: one capture, no PSF, no extra hardware, a correction that changes across the image. The price is resolution: each view is $N$ times blurrier. Limits: shifts only, and flat scenes only, since depth also slides the views. | Requirements table; the "this work" row fills in, check by check. | 100 | 10 |
+| 29 | Flexible. Next: 3D scenes, first an all-in-focus image, then a true 3D reconstruction from a corrected focal stack; structured illumination, to cut thin sections and to make dense samples easier to align, at about nine captures instead of one. | Text, with `fig:axial-parallax` small; fade builds. | 120 | 5 |
+| 30 | Flexible. Where this could lead (author, 2026-12-06), as vision, not result: recovering neuronal activity in vivo and in real time, building on fast single-exposure light fields; more ambitiously, non-invasive high-resolution imaging. Structured illumination gives up the single exposure, which pulls against "real time"; the speaker says so first. | Text | 80 | 0 |
+| 31 | Take-home: an FLFM records the dents as slides between views; aligning globally, then locally, and averaging corrects them; demonstrated on beads under gel and in tissue from a single capture. Wording follows the English abstract. | Text | 50 | 0 |
+
+### Slide numbering
+
+Numbers stay as in the 2026-12-06 design, so the defense dossier's references
+hold. Changes:
+
+- Slide 11 merged into slide 10 (2026-12-15).
+- Slide 12 removed (2026-12-15, author); its parallax figure is in backup B1.
+- Slide 17 (earlier work on splitting the pupil) moved to backup B8 (2026-12-15).
+- Slide 19 (the comparison camera) merged into slide 18 (2026-12-15).
+- Slides 21–22 are one slide, 21 (2026-12-15).
+- Slide 7a is optional.
 
 ### Backup slides
 
-- B1. Derivations of the three factors (Chapter 3, Appendix B).
-- B2. Field of view and sampling: $\alpha$, and the pixel count alone bounds the field (`eq:fov-pixels`, Section 3.4), with the idealized-path limits that the relays remove (Section 3.5).
-- B3. Design table (Appendix C), including the as-built axial numbers (axial range 25.8 µm, axial resolution 3.4 µm).
-- B4. The local score and settings (Appendix A).
+- B1. Depth from parallax and the three factors: `fig:axial-parallax`, the axial resolution ($N$ times coarser), the ideal $7\times7$ numbers (axial range about 22.4 µm, planes about 3.2 µm apart, about $N$ depth planes per capture), and the formulas $\Delta x=\lambda/2NA$ and $\lambda/2NA^2$.
+- B2. Field of view and sampling: $\alpha$, and the pixel count alone bounds the field (`eq:fov-pixels`), with the idealized-path limits that the relays remove.
+- B3. Design table (Appendix C), including the as-built axial numbers.
+- B4. The global cross-correlation, the local score and the settings (Chapter 4, Appendix A).
 - B5. `fig:trio-eyedrop-dense7` and `fig:trio-chicken-dense`, full size.
 - B6. Assumptions of the method: corresponding structure visible in enough views, shifts within the search bounds, a suitable central reference.
 - B7. The full optical path with both cameras (Appendix C).
+- B8. Earlier work on splitting the pupil (Ji et al. 2010; Scrimgeour and Curtis 2012) and digital correction in a scanning light-field microscope (Wu et al. 2021), against the single exposure of the FLFM.
+- Further backup slides for the defense questions, as listed in `supporting-material/defense/talk-notes.md`.
 
 ## Timing
 
-| Segment | Core (min) | Flexible (min) |
-|---|---|---|
-| 1. The problem | 4 | |
-| 2. How it is corrected today | 4 | |
-| 3. Light fields | 6 | |
-| 4. Aberrations as shifts | 5.5 | |
-| 5. Our instrument | 2 | |
-| 6. Reconstruction | 4 | |
-| 7. Results | 4 | |
-| 8. What it means | 2.5 | 2.5 |
-| Total | 32 | 34.5 with flexible slides (35 with the optional agenda) |
+| Segment | Notes (words) | Notes (min) | Animation (min) | Slide changes (min) | Live (min) |
+|---|---|---|---|---|---|
+| 1. The problem | 340 | 2.4 | 0.75 | 0.3 | 3.5 |
+| 2. How it is corrected today | 320 | 2.3 | 0.75 | 0.25 | 3.3 |
+| 3. Light fields | 360 | 2.6 | 1.0 | 0.25 | 3.8 |
+| 4. Aberrations as shifts | 450 | 3.2 | 1.4 | 0.3 | 5.0 |
+| 5. Our instrument | 130 | 0.9 | 0.25 | 0.1 | 1.3 |
+| 6. Reconstruction | 270 | 1.9 | 1.25 | 0.2 | 3.4 |
+| 7. Results | 370 | 2.6 | 1.1 | 0.3 | 4.0 |
+| 8. What it means (core) | 260 | 1.9 | 0.4 | 0.25 | 2.5 |
+| **Core** | **2,500** | **17.9** | **6.9** | **2.0** | **about 27** |
+| Flexible (29, 30) | 200 | 1.4 | 0.1 | 0.2 | 1.7 |
+| Optional agenda (7a) | 30 | 0.2 | 0 | 0.1 | 0.3 |
+| **All** | **2,730** | **19.5** | **7.0** | **2.3** | **about 29** |
 
-To reach about 28 minutes: merge slides 18 and 19; fold slide 24 into slide 23;
-merge slides 10 and 11; drop slides 29 and 30 to one line on slide 31.
+The notes come to about 19.5 minutes read straight through, the colleague's
+20-minute measure. The animation column includes about 10 seconds for each
+formula build. Live, the talk runs about 27 minutes core and about 29 with
+everything, leaving room in the 30–40 minute slot for the occasional question
+mid-talk and for a slower live pace. To shorten: drop slides 29 and 30 to one
+line on slide 31, merge slide 24 into slide 23, and cut slide 26.
 
 ## Left to the builder
 
-- Slide template, colors, fonts, and the progress strip.
-- Exact slide titles (each states its message as a sentence) and speaker notes.
-- How each figure is split into builds, within the derivatives listed above.
+- Palette, motif and the exact look of the layouts (no accent bars under titles
+  or along edges).
+- Exact slide titles (each states its message) and the full speaker notes,
+  within the word budgets above.
+- The geometry of each redrawn figure and how each Morph run is split into
+  states, within the derivatives listed above.
 - Citations on slides: short form (author, year) in a footer line.

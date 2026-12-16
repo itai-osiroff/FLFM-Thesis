@@ -109,6 +109,7 @@ and the average after local refinement is the final rectified image.
   - [Customize a figure](#customize-a-figure)
   - [Troubleshooting](#troubleshooting)
   - [Verification and dense4 provenance](#verification-and-dense4-provenance)
+  - [Validation-camera comparison](#validation-camera-comparison)
 
 ## Chapter 4 figure tools
 
@@ -652,6 +653,34 @@ See [Storage and returned paths](generation-workflow.md#storage-and-returned-pat
 See [Select a version for LaTeX](generation-workflow.md#select-a-version-for-latex).
 Captions remain author-maintained. The shared renderer retains the 3% zoom
 image overlap, and each generation saves its own copy of the renderer.
+
+### Validation-camera comparison
+
+`validation_figure.m` puts the validation camera next to the three trio
+columns, for the common field and for each zoom inset. It builds on a trio
+recipe and adds no registration of its own: `triofig.preparePanels` registers
+the validation capture with the trio's saved transform and crops it to the
+same common field, and `triofig.presentZooms` gives the trio columns exactly
+as in the thesis figure. Only the validation display (a percentile window over
+the common field, then gamma) is set here. The figure is typeset with the
+shared `trio-comparison-template.tex` as a fourth column (pdflatex, then a
+300 dpi PNG through Ghostscript), so it matches the Chapter 5 figures.
+
+```matlab
+addpath('scripts/figure-preparation');
+dir = 'candidate-outputs/figures-source/validation_17_6_dense6_eyedrop';
+validation_figure('setup', dir, 'candidate-outputs/figures-source/17_6_dense6_eyedrop/trio-recipe.json', dataRoot);
+gen = validation_figure('render', dir, dataRoot);   % new generation
+validation_figure('select', dir, gen.generationId); % copy to selected/
+```
+
+Setup records the SHA-256 of the trio recipe and of every capture and
+workspace; render refuses changed inputs. The manifest also records, per
+inset, the normalized cross-correlation of the conventional, global-stage and
+final crops against the validation crop: a diagnostic, not a figure metric.
+The saved trio transform is one rotation and translation, so a small scale
+difference between the validation path and the light-field grid can leave
+offsets of a few grid pixels toward the field edges.
 
 ### Customize a figure
 

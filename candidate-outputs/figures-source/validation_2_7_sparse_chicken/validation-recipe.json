@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "sceneId": "sparse_chicken",
+  "trio": {
+    "recipePath": "candidate-outputs/figures-source/2_7_sparse_chicken/trio-recipe.json",
+    "recipeSha256": "3d5289e8583cfd0ad7874044ef697bcf664e3fb15f2191132a0fab0e2cfb75df",
+    "note": "Registration, common-field crop, zoom boxes and the display of the three trio columns all come from this recipe."
+  },
+  "inputs": [
+    {
+      "role": "thorcam",
+      "relativePath": "thorcam/beads_2um_sparse_chicken_120ms.tif",
+      "sha256": "01107734230f9df4e38430e5d697d62340ea048cf103c14b20acb6cdc0d4bb64"
+    },
+    {
+      "role": "validation",
+      "relativePath": "validation/beads_2um_sparse_chicken_2d8kus.tiff",
+      "sha256": "e54b4b7047453d868afdbc8fb9a6226ca594fe57296877d5364e2a64bc5878df"
+    },
+    {
+      "role": "workspace",
+      "relativePath": "algo_run/regular_sigma_15_best/beads_2um_sparse_chicken_24kus/workspace.mat",
+      "sha256": "9e370ea956db50f088caa62920fb49e12f9c037af13e989d25bb9e45f04f1cbf"
+    },
+    {
+      "role": "localWorkspace",
+      "relativePath": "algo_run/regular_sigma_15_best/beads_2um_sparse_chicken_24kus/workspace.mat",
+      "sha256": "9e370ea956db50f088caa62920fb49e12f9c037af13e989d25bb9e45f04f1cbf"
+    }
+  ],
+  "validationDisplay": {
+    "lowPercentile": 0.5,
+    "highPercentile": 99.99,
+    "gamma": 1,
+    "note": "One window over the whole common-field crop, shared by the full panel and the insets."
+  },
+  "layout": {
+    "mainWidthCm": 3.2,
+    "zoomWidthCm": 1.5,
+    "titles": [
+      "\\shortstack{Conventional\\strut\\\\image\\strut}",
+      "\\shortstack{After global\\strut\\\\alignment\\strut}",
+      "\\shortstack{After local\\strut\\\\refinement (final)\\strut}",
+      "\\shortstack{Validation\\strut\\\\camera\\strut}"
+    ],
+    "note": "Typeset with the thesis trio template (trio-comparison-template.tex), so fonts, boxes and inset placement match the Chapter 5 figures."
+  }
+}

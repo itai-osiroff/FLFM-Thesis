@@ -32,7 +32,7 @@ In the conventional image of the first field (\cref{fig:trio-eyedrop-dense6}, le
 
 Global alignment removes most of this blur: in the global-stage average $G$ (middle), most of the coma-like structures collapse into compact spots, in the upper and lower parts of the field alike.
 
-What remains are places where one shift per view could not overcome most of the aberration. The orange inset is one of them: $G$ shows a single elongated patch where the conventional image shows two overlapping blurs. After local refinement, the same patch appears in the final rectified image $I_{\mathrm{rect}}$ (right) as three distinct spots. In the cyan inset, where $G$ already shows four separate spots, local refinement only makes them slightly more compact.
+What remains are places where one shift per view was not enough. The orange inset is one of them: $G$ shows a single elongated patch where the conventional image shows two overlapping blurs. After local refinement, the same patch appears in the final rectified image $I_{\mathrm{rect}}$ (right) as three distinct spots. In the cyan inset, where $G$ already shows four separate spots, local refinement only makes them slightly more compact.
 
 \begin{figure}[t]
     \centering
@@ -41,7 +41,7 @@ What remains are places where one shift per view could not overcome most of the 
     \label{fig:trio-eyedrop-dense7}
 \end{figure}
 
-The line profile under \cref{fig:trio-eyedrop-dense6} shows that local refinement helps even in the cyan inset. In the conventional image, the two profiled beads form one wide hump: between them, the intensity falls only to about 0.72 of the maximum, hardly below the fainter bead itself. In $G$, the dip between the beads reaches about 0.60, and in $I_{\mathrm{rect}}$ about 0.45. Thus, even where $G$ already separates the beads, local refinement deepens the gap between them.
+The line profile under \cref{fig:trio-eyedrop-dense6} crosses two beads of the cyan inset. In the conventional image, they form one wide hump: between them, the intensity falls only to about 0.72 of the maximum, hardly below the fainter bead itself. In $G$, the dip between the beads reaches about 0.60, and in $I_{\mathrm{rect}}$ about 0.45. Thus, even where $G$ already separates the beads, local refinement deepens the gap between them.
 
 The second field (\cref{fig:trio-eyedrop-dense7}) shows the same correction under a stronger blur. Toward the bottom of the conventional image, the arcs of neighboring beads merge into bright streaks in which single beads cannot be told apart (cyan inset). Even there, $G$ resolves a group of separate spots around one bright bead, and $I_{\mathrm{rect}}$ tightens them further.
 
@@ -60,11 +60,9 @@ The second field (\cref{fig:trio-eyedrop-dense7}) shows the same correction unde
 \label{sec:results-tissue}
 
 % Drafted 2026-11-26 (planning/05-results-plan.md, prose rules from author review). Observations only.
-The other two samples replace the gel with biological tissue. In each, a thin slice of chicken breast, about 100 to 200~$\mu$m thick, lies directly on its own bead slide (\cref{sec:app-samples}). Unlike the drop, whose aberration changes gradually across the field, the tissue is heterogeneous throughout its thickness, so light from neighboring beads crosses different structures on its way to the objective, and the aberration changes from one bead to the next. We show one field from each sample.
+The other two samples replace the gel with a slice of chicken breast, about 100 to 200~$\mu$m thick, lying directly on its own bead slide (\cref{sec:app-samples}). The tissue itself is heterogeneous in structure, so even a slice of uniform thickness aberrates the light of neighboring beads differently, and the aberration changes from one bead to the next rather than gradually across the field. We show one field from each sample (\cref{fig:trio-chicken-sparse,fig:trio-chicken-dense}).
 
-In the first tissue sample (\cref{fig:trio-chicken-sparse}), the conventional image blurs each bead into a soft patch with no clear center. Global alignment restores a compact core in most beads, still surrounded by a wide, faint halo. Local refinement then resolves what $G$ leaves unresolved: the diffuse bead of the orange inset gains a compact center, and the elongated patch of the cyan inset splits into two distinct cores. Along the line profile through these cores, the conventional image gives one broad hump peaking between the beads; $G$ gives two peaks about 9 pixels apart, with a dip to about 0.74 of the maximum, which $I_{\mathrm{rect}}$ deepens to about 0.58.
-
-In the second tissue sample (\cref{fig:trio-chicken-dense}), the two stages divide the work differently. Global alignment already separates a bright cluster near the bottom of the field into individual beads, but leaves the isolated beads above it diffuse. There, most of the gain comes from local refinement: in $I_{\mathrm{rect}}$, the bead of the orange inset collapses into a bright, compact core, and the bead of the cyan inset gains a clear center.
+In tissue, more of the improvement comes from local refinement than under the gel. In the first sample, $G$ restores a compact core in most beads, but within a wide, faint halo. In the second, it separates a bright cluster near the bottom of the field into individual beads, but leaves the isolated beads above it diffuse. $I_{\mathrm{rect}}$ gives these beads compact centers (orange insets, and the cyan inset of the second sample), and splits the elongated patch of the first cyan inset into two cores. Along the line profile through these cores, the conventional image shows one broad hump, whereas $G$ shows two peaks about 9 pixels apart with a dip to about 0.74 of the maximum, which $I_{\mathrm{rect}}$ deepens to about 0.58.
 
 \begin{figure}[!b]
     \centering

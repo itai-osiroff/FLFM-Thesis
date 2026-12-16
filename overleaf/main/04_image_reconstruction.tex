@@ -46,9 +46,9 @@ Translating each view by $d^g_{ij}$ gives the aligned views $V^g_{ij}$. Their pi
 A single translation cannot follow displacements that vary across a view, so the local stage uses $G$ as the reference for every aligned view and selects a displacement at each pixel,
 \begin{equation}
     d^\ell_{ij}(y,x)=\operatorname*{arg\,max}_{s\in\mathcal S}
-    \frac{\mathcal G[\,G\,V^g_{ij,s}\,](y,x)}{\sqrt{\mathcal G[(V^g_{ij,s})^2](y,x)\,\mathcal G[G](y,x)}},
+    \frac{\mathcal G[\,G\,\cdot V^g_{ij,s}\,](y,x)}{\sqrt{\mathcal G[(V^g_{ij,s})^2](y,x)\,\mathcal G[G](y,x)}},
 \end{equation}
-where $V^g_{ij,s}$ is the aligned view shifted by a candidate $s$ from a bounded set $\mathcal S$, possibly in steps finer than one pixel, and $\mathcal G$ is a Gaussian-weighted sum around the pixel. The score thus compares the two images near each pixel, and the maximum is taken independently at each pixel. This is a simplified form of the score of Appendix~\ref{app:reconstruction-method}. Each aligned view is then warped by its displacement field, and the mean over all warped views is the final, locally rectified image,
+where $V^g_{ij,s}$ is the aligned view shifted by a candidate $s$ from a bounded set $\mathcal S$, possibly in steps finer than one pixel, and $\mathcal G$ is a Gaussian filter. The score thus compares the two images in a window around $(y,x)$, and the maximum is taken independently at each pixel. This is a simplified form of the score of Appendix~\ref{app:reconstruction-method}. Each aligned view is then warped by its displacement field, and the mean over all warped views is the final, locally rectified image,
 \begin{equation}
     V^\ell_{ij}(y,x)=\operatorname{Interp}\!\left(V^g_{ij},(y,x)-d^\ell_{ij}(y,x)\right),
     \qquad I_{\mathrm{rect}}(y,x)=\frac{1}{N^2}\sum_{i=1}^{N}\sum_{j=1}^{N}V^\ell_{ij}(y,x).

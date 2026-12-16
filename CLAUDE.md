@@ -2,7 +2,7 @@
 
 Thesis workspace for a thesis on light-field microscopy (Fourier light-field
 microscopy, FLFM) in Isaac Keslassy's lab at the Technion. Working title:
-*Light Field Microscopy for High-Speed High-Fidelity Recovery of Aberrated 2D
+*Light Field Microscopy for High-Speed High-Fidelity Recovery of Aberrated
 Fluorescent Scenes*. This repo tracks the writing, evidence, and supporting
 tools. It is not the main research repository: active reconstruction code
 (`algo`), raw data, and large experiment outputs live elsewhere.

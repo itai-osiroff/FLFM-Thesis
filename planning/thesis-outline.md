@@ -6,7 +6,7 @@
 
 ## Working Title
 
-Light Field Microscopy for High-Speed High-Fidelity Recovery of Aberrated 2D
+Light Field Microscopy for High-Speed High-Fidelity Recovery of Aberrated
 Fluorescent Scenes
 
 ## Chapter Plan

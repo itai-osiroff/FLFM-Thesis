@@ -6,7 +6,7 @@ description: Draft, revise, or audit prose for the FLFM MSc thesis so that it re
 # Thesis prose in the Levin-group voice
 
 This skill writes and edits English prose for the thesis *Light Field
-Microscopy for High-Speed High-Fidelity Recovery of Aberrated 2D Fluorescent
+Microscopy for High-Speed High-Fidelity Recovery of Aberrated Fluorescent
 Scenes*. It merges four sources of guidance into one working method:
 
 1. The project's own rules: `planning/writing-standard.md`,

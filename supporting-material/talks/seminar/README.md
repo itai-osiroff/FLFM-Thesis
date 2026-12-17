@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-17 (seminar.pptx made the master; the generator is archived; text export added)
+> **Reviewed:** 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
 
 The PowerPoint deck for the seminar talk. The design is in
 `docs/superpowers/specs/2026-12-06-seminar-talk-design.md`.
@@ -57,11 +57,18 @@ those.
 - **Slide ids from the design** sit in each content slide's footer, for example `14  ·  Aberrations as shifts`. Removed numbers stay absent, so the defense dossier's references hold. The export reads the id from the footer. Slides without a footer get their id from the layout: the title slide is 1, the closing slide is 31, and the backup divider is B0.
 - **Placeholder shapes** are named `<id>-<kind>-<n>` in PowerPoint's Selection Pane, for example `14-drawing-1`. When you replace a placeholder, give the new shapes names in the same style so the text diff stays readable.
 - **Sections**: one PowerPoint section per segment of the design, plus Backup.
-- **Layouts**:
-  - `TITLE`: dark, used for the title and closing slides
-  - `CONTENT`: white
-  - `BACKUP`: light gray
-  - `DIVIDER`: dark, used for the backup divider
+- **Black background throughout** (supervisor, 2026-12-17, to match her other decks). The theme is a dark one: the master maps background to black and text to white, so new slides, text boxes and tables default to white on black. Theme colors:
+  - text: white `FFFFFF`
+  - background: black `000000`
+  - panels (placeholder fills, table headers): dark gray `1A1F24`
+  - accents: green `2BB673`, orange `E8862A`, cyan `1FA9D6`, muted slate `8C98A5` (footer and animation notes), light gray `C9D3DC`, yellow `F2C14E`
+
+  Use theme colors rather than fixed ones, so that any later palette change stays a theme edit.
+- **Layouts**, all on black:
+  - `TITLE`: title and closing slides, with the 7×7 motif
+  - `CONTENT`: the talk slides
+  - `BACKUP`: the backup slides
+  - `DIVIDER`: the backup divider
 - **Fonts**: Cambria for headings, Calibri for body text.
 - **Speaker notes**: lines starting with `[` are working notes and are not counted against the budget.
 - **Notes budgets**: they live in the `BUDGET` table inside `export-text.py`, copied from "The talk" in the design. Update that table when the design changes.

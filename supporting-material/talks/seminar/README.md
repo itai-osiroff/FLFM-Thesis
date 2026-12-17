@@ -1,0 +1,68 @@
+# Seminar deck
+
+> **Status:** active
+>
+> **Reviewed:** 2026-12-17 (seminar.pptx made the master; the generator is archived; text export added)
+
+The PowerPoint deck for the seminar talk. The design is in
+`docs/superpowers/specs/2026-12-06-seminar-talk-design.md`.
+
+**`seminar.pptx` is the master.** It is the only source of the slides and of
+the speaker notes. Anat and the author both edit it directly in PowerPoint.
+No script rebuilds it.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `seminar.pptx` | The deck, the master |
+| `export-text.py` | Writes `seminar-text.md` from the deck and prints the notes word counts against the design budgets |
+| `seminar-text.md` | Text copy of the deck: each slide's number, design id, title, text, tables and speaker notes. Generated, never edited by hand. It exists so that Git diffs show what changed |
+| `archive/` | The pptxgenjs generator that built the first scaffold on 2026-12-17, plus its draft notes. Frozen: do not rerun it (see `archive/README.md`) |
+
+## Editing the deck
+
+- **In PowerPoint**: open `seminar.pptx`, edit, save.
+- **By Claude, in place**:
+  1. Unpack the `.pptx`, edit the slide XML, and repack.
+  2. Validate by opening the deck through PowerPoint COM and exporting it to PDF. Check that it opens without a repair prompt and that the slides render correctly.
+  3. Run the export.
+- After any edit, refresh the text copy:
+
+  ```powershell
+  python supporting-material/talks/seminar/export-text.py supporting-material/talks/seminar/seminar.pptx supporting-material/talks/seminar/seminar-text.md
+  ```
+
+  Run from this folder, `python export-text.py` does the same. The script uses only the Python standard library. Close the deck in PowerPoint first only if it has unsaved changes you want included.
+
+## Round trip with Anat
+
+- **Before sending a version to her**:
+  1. Run the export.
+  2. Commit `seminar.pptx` and `seminar-text.md` together.
+  3. Send her that exact file.
+- **When she sends a version back**:
+  1. Replace `seminar.pptx` with her file, keeping the same name.
+  2. Run the export.
+  3. Review the `seminar-text.md` diff. Claude summarizes what she changed.
+  4. Commit both files as "Seminar deck: Anat's edits of `<date>`".
+- **One editor at a time.** While Anat has the deck, the author does not edit it, and the other way around. Never merge two diverged `.pptx` files. If both copies did change, pick one as the master and carry the other's changes over by hand, using the text diff as the guide.
+
+The text diff shows wording, notes, titles, tables and shape names. It does not
+show pictures, positions, colors or animations, so look at the deck itself for
+those.
+
+## Conventions
+
+- **Slide ids from the design** sit in each content slide's footer, for example `14  ·  Aberrations as shifts`. Removed numbers stay absent, so the defense dossier's references hold. The export reads the id from the footer. Slides without a footer get their id from the layout: the title slide is 1, the closing slide is 31, and the backup divider is B0.
+- **Placeholder shapes** are named `<id>-<kind>-<n>` in PowerPoint's Selection Pane, for example `14-drawing-1`. When you replace a placeholder, give the new shapes names in the same style so the text diff stays readable.
+- **Sections**: one PowerPoint section per segment of the design, plus Backup.
+- **Layouts**:
+  - `TITLE`: dark, used for the title and closing slides
+  - `CONTENT`: white
+  - `BACKUP`: light gray
+  - `DIVIDER`: dark, used for the backup divider
+- **Fonts**: Cambria for headings, Calibri for body text.
+- **Speaker notes**: lines starting with `[` are working notes and are not counted against the budget.
+- **Notes budgets**: they live in the `BUDGET` table inside `export-text.py`, copied from "The talk" in the design. Update that table when the design changes.
+- **Static first, animations later**: first slide 14, then 20, then 4, then the rest. Each is kept only once it plays correctly in PowerPoint.

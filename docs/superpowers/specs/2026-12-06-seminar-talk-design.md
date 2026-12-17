@@ -2,7 +2,7 @@
 
 > **Status:** active — approved by the author 2026-12-06; the revision of 2026-12-17 awaits the author's review
 >
-> **Reviewed:** 2026-12-17 (revision for the supervisor's outline feedback at the 2026-12-16 meeting: about 30 minutes live, chosen by the author; a problem statement with real conventional and validation-camera images; a shorter light-field segment on the idealized system with no relays and no resolution ratios; the algorithm in 2–3 slides with animations optional; one results slide per sample, with its line profile where the thesis has one; one "Discussion" slide that does not repeat the talk; one "what's next" slide; parallax still open, TODO 6.4); 2026-12-15 (author edits: abbreviations once defined, formulas that carry the main points, PowerPoint 2019 or newer confirmed); 2026-12-15 (revision for a colleague's four notes: speaker notes read straight through, a simpler pitch for listeners with no background, animations with their time counted, and a PowerPoint deck the supervisor can edit; build approach "generate with animations" chosen by the author; synced with the thesis through `5ecffbe`); 2026-12-15 (parallax folded into slides 11 and 15, no slide of its own; author approved); 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`); 2026-12-06
+> **Reviewed:** 2026-12-17 (deck build: the scaffold was generated in `supporting-material/talks/seminar/`, and `seminar.pptx` became the master the same day; the generator is frozen in `archive/`, the speaker notes live only in the deck, and `export-text.py` writes a text copy for diffs; "Deck format and build" updated); 2026-12-17 (revision for the supervisor's outline feedback at the 2026-12-16 meeting: about 30 minutes live, chosen by the author; a problem statement with real conventional and validation-camera images; a shorter light-field segment on the idealized system with no relays and no resolution ratios; the algorithm in 2–3 slides with animations optional; one results slide per sample, with its line profile where the thesis has one; one "Discussion" slide that does not repeat the talk; one "what's next" slide; parallax still open, TODO 6.4); 2026-12-15 (author edits: abbreviations once defined, formulas that carry the main points, PowerPoint 2019 or newer confirmed); 2026-12-15 (revision for a colleague's four notes: speaker notes read straight through, a simpler pitch for listeners with no background, animations with their time counted, and a PowerPoint deck the supervisor can edit; build approach "generate with animations" chosen by the author; synced with the thesis through `5ecffbe`); 2026-12-15 (parallax folded into slides 11 and 15, no slide of its own; author approved); 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`); 2026-12-06
 
 ## Intent
 
@@ -45,8 +45,9 @@ Non-goals:
   the exact local score go to backup slides.
 - Showing both gel fields. The gel sample gets one slide with its first field;
   the second field is backup.
-- Building the deck. This file is the design; the build comes later, from a
-  separate plan.
+- Building the deck. This file is the design; the deck itself is
+  `supporting-material/talks/seminar/seminar.pptx` (see "Deck format and
+  build").
 
 Anti-goals (a failure even if the slides look good):
 
@@ -210,18 +211,24 @@ Anti-goals (a failure even if the slides look good):
 
 ## Deck format and build
 
-The build itself is a later task with its own plan; these are the design
-choices it must keep.
+The deck is `supporting-material/talks/seminar/seminar.pptx`. A generator
+built its scaffold on 2026-12-17, and from then on the `.pptx` is the master
+(see "Handoff rule"). These are the design choices every edit must keep; the
+folder's `README.md` gives the editing and round-trip workflow.
 
 - **Format**: a `.pptx` file, 16:9, built as a structured deck: one theme, a
   few named layouts (title, section, content, full-bleed image), one PowerPoint
   section per segment, speaker notes on every slide. Fonts from the safe list
   (for example Cambria headings, Calibri body), so text fits the same on the
   supervisor's machine.
-- **Generator**: a script (pptxgenjs, or python-pptx) in its own folder outside
-  `overleaf/`, for example `supporting-material/talks/seminar/`, with the
-  speaker notes kept as text the script reads, so their word count can be checked
-  against the budgets of this design.
+- **Scaffold and text copy**: a pptxgenjs script built the scaffold (every
+  slide of this design, with placeholder boxes and draft notes) on 2026-12-17;
+  it is frozen in `supporting-material/talks/seminar/archive/` and must not be
+  rerun. The speaker notes live only in the deck. `export-text.py` writes
+  `seminar-text.md`, a text copy of every slide's title, text, tables and
+  notes, so Git diffs show wording and notes changes, and it prints each
+  slide's notes word count against the budgets of this design (kept in the
+  script).
 - **Static first.** The first complete deck has no Morph: every animated slide
   is a short run of click builds (appear, fade) over the same drawings, and the
   speaker notes are written to work with it. The talk can be given from this
@@ -241,7 +248,7 @@ choices it must keep.
     states. A run of state slides counts as one slide of this design (14a, 14b,
     ... are one slide).
   - *Click builds*: appear, fade, wipe, and an occasional motion path, added to
-    the slide's animation timeline after generation.
+    the slide's animation timeline in PowerPoint.
   Keep the vocabulary small and consistent: Morph for change, fade for
   revealing, wipe for drawing a curve or a profile. No spinning, bouncing or
   flying-in text.
@@ -252,7 +259,7 @@ choices it must keep.
   trio panels and insets in `candidate-outputs/figures-source/*/generations/*/assets/`,
   the raw frame, the alignment-evolution panels) and the validation-camera
   panel of slide 2 (`validation_17_6_dense6_eyedrop/selected/assets/`), each
-  recorded with its source path and hash in a manifest beside the generator.
+  recorded with its source path and hash in a manifest beside the deck.
   The line profiles become native PowerPoint line charts from the CSVs in
   `overleaf/figures/ch05/`.
 - **Equations**: the few formulas of "Formulas" below, written as native
@@ -260,13 +267,16 @@ choices it must keep.
   highlighted in a build as the speaker points to it. Derivations go to backup.
 - **Morph needs PowerPoint 2019 or Microsoft 365**; the supervisor's PowerPoint
   is 2019 or newer (author, 2026-12-15).
-- **Handoff rule**: the generator is the source until the deck goes to the
-  supervisor. From then on the `.pptx` is the master and the generator is
-  frozen; later changes are made in PowerPoint.
+- **Handoff rule** (in force from 2026-12-17): the `.pptx` became the master
+  as soon as the scaffold was built, before the deck went to the supervisor,
+  so that her edits and the author's are never overwritten. The generator is
+  frozen in `archive/`. All later changes are made in the deck, in PowerPoint
+  or by editing its XML in place; one person edits at a time, and two diverged
+  copies are never merged.
 - **Checks**: open and render every slide in PowerPoint (installed on the
   author's machine) to confirm that it opens without a repair prompt and that
-  the Morph runs and builds play in order; count the notes against the budgets;
-  time one rehearsal.
+  the Morph runs and builds play in order; count the notes against the budgets
+  with `export-text.py`; time one rehearsal.
 
 ## Depth rules
 

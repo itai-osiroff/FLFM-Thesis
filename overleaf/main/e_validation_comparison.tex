@@ -1,0 +1,37 @@
+\chapter{Validation-camera comparison}
+\label{app:validation}
+
+% Drafted 2026-12-17 (TODO 4.1-4.3). Supplementary to Chapter 5: the same four scenes, fields, insets and display windows, with the validation camera as a fourth column. No new scene or result. Figures: candidate-outputs/figures-source/validation_*/selected, made by scripts/figure-preparation/validation_figure.m.
+This appendix repeats the four scenes of \cref{ch:results} with a fourth image beside each: the image of the validation camera (\cref{sec:app-optical-layout}). It adds no scene and no result. It shows where the beads of each field lie when they are imaged without the aberrating layer, as a reference for reading the figures of \cref{ch:results}.
+
+The validation camera looks at the sample from the side opposite to the shared objective, through a second objective identical to the first. This objective sits below the slide, so the light it collects crosses the slide but not the gel or the tissue above the beads (\cref{sec:app-samples}). Its image therefore shows the bead layout of the field with little aberration. Its beads also appear smaller than in $I_{\mathrm{rect}}$, because the validation camera uses the full aperture of its objective, whereas each view of the light field uses only part of the pupil (\cref{sec:factors-of-n}). It is a reference for the positions and the number of beads, not for their shape or brightness: it has its own filter, exposure and focus. Its exposures were 1~ms for both eyedrop fields, 2.8~ms for the first chicken sample and 2.2~ms for the second. The reconstruction does not use the validation image.
+
+To place the validation image beside the images of \cref{ch:results}, we scale, rotate and shift it onto the pixel grid of the reconstruction until its beads line up with those of the reconstruction. We then crop it to the field of the figure. The first three columns of each figure, their insets and their display windows are those of the corresponding figure of \cref{ch:results}, unchanged. The validation column has its own display window, linear from the 0.5th to the 99.99th percentile of its field, so that the sparse bright beads do not saturate.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/appD/validation-eyedrop-dense6.pdf}
+    \caption[Validation-camera comparison, eyedrop gel, first field.]{Validation-camera comparison for \cref{fig:trio-eyedrop-dense6} (eyedrop gel, first field). The first three columns, their insets and their display are those of \cref{fig:trio-eyedrop-dense6}; the fourth is the validation camera, registered to the reconstruction and cropped to the same field, with its own display window. In the orange inset, the three spots that local refinement separates in $I_{\mathrm{rect}}$ match three beads of the validation image; the cyan inset shows the same four beads in $G$, $I_{\mathrm{rect}}$ and the validation image.}
+    \label{fig:validation-eyedrop-dense6}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/appD/validation-eyedrop-dense7.pdf}
+    \caption[Validation-camera comparison, eyedrop gel, second field.]{Validation-camera comparison for \cref{fig:trio-eyedrop-dense7} (eyedrop gel, second field). Columns, insets and display as in \cref{fig:validation-eyedrop-dense6}. In the cyan inset, where the conventional image shows only merged streaks, the validation image shows a group of beads around one bright bead, as in $G$ and $I_{\mathrm{rect}}$. Some beads of the validation image appear as faint discs, probably because they lie outside the focus of the validation objective.}
+    \label{fig:validation-eyedrop-dense7}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/appD/validation-chicken-sparse.pdf}
+    \caption[Validation-camera comparison, chicken-breast tissue, first sample.]{Validation-camera comparison for \cref{fig:trio-chicken-sparse} (chicken-breast tissue, first sample). Columns, insets and display as in \cref{fig:validation-eyedrop-dense6}. The cyan inset of the validation image shows two beads where $I_{\mathrm{rect}}$ shows the two cores of the line profile in \cref{fig:trio-chicken-sparse}, and the orange inset a single bead under the halo that remains in $I_{\mathrm{rect}}$.}
+    \label{fig:validation-chicken-sparse}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/appD/validation-chicken-dense.pdf}
+    \caption[Validation-camera comparison, chicken-breast tissue, second sample.]{Validation-camera comparison for \cref{fig:trio-chicken-dense} (chicken-breast tissue, second sample). Columns, insets and display as in \cref{fig:validation-eyedrop-dense6}. The orange inset of the validation image shows a single bead where $I_{\mathrm{rect}}$ shows a compact center. The cyan inset shows two beads close together, which $I_{\mathrm{rect}}$ does not separate: it shows them as one compact center.}
+    \label{fig:validation-chicken-dense}
+\end{figure}

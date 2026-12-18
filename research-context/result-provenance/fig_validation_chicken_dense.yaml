@@ -1,0 +1,39 @@
+figure_id: fig_validation_chicken_dense
+chapter: Appendix D (Validation-camera comparison)
+thesis_location: overleaf/figures/appD/validation-chicken-dense.pdf
+thesis_label: fig:validation-chicken-dense
+companion_of: fig:trio-chicken-dense (research-context/result-provenance/fig_trio_chicken_dense.yaml)
+caption_draft: ""
+status: selected for Appendix D (author request 2026-12-17; supplementary, no new scene or result)
+
+scene:
+  sample: "Beads with chicken-breast tissue, second sample"
+  scene_source: "Same scene, capture, run, crop and zoom insets as fig:trio-chicken-dense; see fig_trio_chicken_dense.yaml for acquisition date, dilution, light-field and conventional exposures, and the reconstruction run and commit."
+  data_root: "C:\\Users\\admin2\\OneDrive - Technion\\office computer files\\images_output\\13_7_26"
+  validation_capture: validation/beads_2um_dense_chicken_2d2kus.tiff
+  validation_capture_sha256: 615de2f60841f1d38fccd1f27c457f468354ed3fd07d0e41e9c38f242dc983c5
+  exposure_validation: "2.2 ms (from the capture file name)"
+  validation_path: "Second N40X-PF objective below the slide, 100 mm lens, Thorlabs FBH510-10 bandpass, Teledyne FLIR Blackfly S BFS-U3-122S6M (Appendix C.1). Its light does not cross the gel or tissue (Appendix C.4)."
+
+reconstruction:
+  source: "Read from the saved workspace of the fig:trio-chicken-dense run (hashes in the selected manifest); never rerun. The reconstruction does not use the validation capture."
+
+figure:
+  pipeline: scripts/figure-preparation/validation_figure.m (builds on the trio recipe; typeset with trio-comparison-template.tex as a fourth column)
+  figure_folder: candidate-outputs/figures-source/validation_13_7_dense_chicken
+  selected_generation: 20261217T135735709Z-8997ef39
+  selected_manifest: candidate-outputs/figures-source/validation_13_7_dense_chicken/selected/manifest.json
+  trio_recipe: candidate-outputs/figures-source/13_7_dense_chicken/trio-recipe.json
+  trio_recipe_sha256: 0d09d6b36b3dd6abb0b92617f772e08e2766d742aa83ac49d7c6ab9ec5731387
+  registration: "Trio recipe's saved transform: validation rotation -2 deg, translation (88, 46) px onto G, after the recipe's camera orientation and downsample factor (bead point pairs)."
+  validation_refinement: "none"
+  display: "Columns 1-3 and their insets exactly as in fig:trio-chicken-dense. Validation column: linear window from the 0.5th to the 99.99th percentile of its common-field crop (0.049 to 20.740), shared by the panel and its insets."
+  pdf_sha256: 384c92016130b8c72e4dc5e40254c4a13dfe5b04be18c6d447967fdb03308e0a
+  copied_to: [overleaf/figures/appD/validation-chicken-dense.pdf]
+  selected_on: 2026-12-17
+
+limitations:
+  - "Comparison is visual; the per-inset normalized cross-correlations in the manifest are diagnostics, not reported metrics."
+  - "The validation camera has its own objective, filter, exposure and focus, and images through the slide; its own aberration is not characterized. It is a reference for bead positions and count, not for shape or brightness."
+  - "Whether the validation images informed the choice of reconstruction parameters or scenes is not recorded."
+  - "Inherits every limitation of fig_trio_chicken_dense.yaml (inferred algo commit, OneDrive timestamps)."

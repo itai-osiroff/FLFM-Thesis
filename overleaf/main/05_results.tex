@@ -6,8 +6,8 @@ This chapter shows what our reconstruction does to aberrated scenes. For four sc
 \section{Imaging setup}
 \label{sec:imaging-setup}
 
-% Drafted 2026-11-25 from the former Chapter 4 (04_our_setup.tex, removed 2026-11-25; Optical configuration) and research-context/physical-system-composition.md. Body facts only; the laser model, coupling, filters and Validation Camera are for the appendix.
-We imaged every sample with the instrument described in \cref{sec:design-parameters}, using two cameras behind the same objective. A flip mirror before the lenslet array sends the light either through the array, which forms the views on one camera, or to the other camera, which records a conventional image of the same FOV. We compare each reconstruction with this conventional image, registered to it.
+% Drafted 2026-11-25 from the former Chapter 4 (04_our_setup.tex, removed 2026-11-25; Optical configuration) and research-context/physical-system-composition.md. Body facts only; the laser model, coupling, filters and Validation Camera details are for the appendix. The validation camera gets one pointer sentence to Appendix D (author, 2026-12-17).
+We imaged every sample with the instrument described in \cref{sec:design-parameters}, using two cameras behind the same objective. A flip mirror before the lenslet array sends the light either through the array, which forms the views on one camera, or to the other camera, which records a conventional image of the same FOV. We compare each reconstruction with this conventional image, registered to it. A third camera, behind a second objective on the other side of the slide, images the beads without the aberrating layer; \cref{app:validation} shows its image of each scene as a reference.
 
 All samples share the same illumination and the same beads. They are excited at 488~nm through the shared objective, and they all contain 2.0~$\mu$m yellow-green fluorescent beads (Thermo Fisher FluoSpheres), which have an emission spectrum centered around 515~nm \cite{thermofisher2026fluospheresYellowGreen}.
 
@@ -24,7 +24,7 @@ The first sample is a single large drop of Systane gel eyedrops covering a layer
         {128.7/0.4289/0.2494/0.5557/0.6755/0.9230/0.3615,261.9/0.4289/0.2094/0.6397/0.6299/1.0141/0.3271,395.1/0.4289/0.2109/0.6443/0.6333/1.0161/0.3267}
         {figures/ch05/profile-inset-eyedrop-dense6}
         {figures/ch05/profile-eyedrop-dense6.csv}{13.75}
-    \caption[Beads under eyedrop gel, first field.]{Beads under eyedrop gel, first field. Left to right: the conventional image, downsampled and registered to the reconstruction; the global-stage average $G$; and the final rectified image $I_{\mathrm{rect}}$, both from one reconstruction run. The insets below each column enlarge the orange and cyan regions. $G$ and $I_{\mathrm{rect}}$ share one display window, so their brightness can be compared; the conventional image is scaled separately. The lower orange inset of the conventional image uses a narrower window to show the faint beads. The display windows of all four figures are listed in \cref{tab:display-windows}. Under each cyan inset, an enlarged cut of it marks in yellow a segment through two neighboring beads, placed on the same beads in each image. The plot shows the intensity along that segment, each profile normalized to its own maximum; distances are in pixels of the reconstruction.}
+    \caption[Beads under eyedrop gel, first field.]{Beads under eyedrop gel, first field. Left to right: the conventional image, downsampled and registered to the reconstruction; the global-stage average $G$; and the final rectified image $I_{\mathrm{rect}}$, both from one reconstruction run. The insets below each column enlarge the orange and cyan regions. $G$ and $I_{\mathrm{rect}}$ share one display window, so their brightness can be compared; the conventional image is scaled separately. The lower orange inset of the conventional image uses a narrower window to show the faint beads. The display windows of all four figures are listed in \cref{tab:display-windows}. Under each cyan inset, an enlarged cut of it marks in yellow a segment through two neighboring beads, placed on the same beads in each image. The plot shows the intensity along that segment, each profile normalized to its own maximum; distances are in pixels of the reconstruction. \Cref{app:validation} repeats all four figures beside an image of the same field taken without the aberrating layer.}
     \label{fig:trio-eyedrop-dense6}
 \end{figure}
 
@@ -37,7 +37,7 @@ What remains are places where one shift per view was not enough. The orange inse
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.84\linewidth]{figures/ch05/trio-eyedrop-dense7.pdf}
-    \caption[Beads under eyedrop gel, second field.]{Beads under eyedrop gel, second field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}.}
+    \caption[Beads under eyedrop gel, second field.]{Beads under eyedrop gel, second field. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}. Validation image in \cref{fig:validation-eyedrop-dense7}.}
     \label{fig:trio-eyedrop-dense7}
 \end{figure}
 
@@ -52,7 +52,7 @@ The second field (\cref{fig:trio-eyedrop-dense7}) shows the same correction unde
         {125.3/0.3185/0/0.5230/0.9229/0.6357/0.1280,258.5/0.2670/0/0.4622/0.8611/0.5935/0.0686,391.7/0.2648/0/0.4717/0.8615/0.5796/0.0657}
         {figures/ch05/profile-inset-chicken-sparse}
         {figures/ch05/profile-chicken-sparse.csv}{19}
-    \caption[Beads in chicken-breast tissue, first sample.]{Beads in chicken-breast tissue, first sample. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}. The cuts under the cyan insets mark the segment through their two beads, and the plot shows the intensity along it, as in \cref{fig:trio-eyedrop-dense6}; its intensity axis starts at 0.4.}
+    \caption[Beads in chicken-breast tissue, first sample.]{Beads in chicken-breast tissue, first sample. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}. The cuts under the cyan insets mark the segment through their two beads, and the plot shows the intensity along it, as in \cref{fig:trio-eyedrop-dense6}; its intensity axis starts at 0.4. Validation image in \cref{fig:validation-chicken-sparse}.}
     \label{fig:trio-chicken-sparse}
 \end{figure}
 
@@ -67,6 +67,6 @@ In tissue, more of the improvement comes from local refinement than under the ge
 \begin{figure}[!b]
     \centering
     \includegraphics[width=0.84\linewidth]{figures/ch05/trio-chicken-dense.pdf}
-    \caption[Beads in chicken-breast tissue, second sample.]{Beads in chicken-breast tissue, second sample. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}.}
+    \caption[Beads in chicken-breast tissue, second sample.]{Beads in chicken-breast tissue, second sample. Columns, insets and display as in \cref{fig:trio-eyedrop-dense6}. Validation image in \cref{fig:validation-chicken-dense}.}
     \label{fig:trio-chicken-dense}
 \end{figure}

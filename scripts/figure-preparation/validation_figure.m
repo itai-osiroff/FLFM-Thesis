@@ -93,6 +93,9 @@ prepared = triofig.preparePanels(globalWorkspace.average_rectified_global_image,
 [panels, zooms] = triofig.presentZooms(prepared, trio.presentation, trio.schemaVersion);
 
 factor = trio.presentation.upsampleFactor;
+if isfield(recipe, 'validationRefinement')
+    prepared.crops.validation = refineValidation(prepared.crops.validation, recipe.validationRefinement);
+end
 [validationMapped, window] = valfig.displayValidation(prepared.crops.validation, recipe.validationDisplay);
 panels.validation = toUint8(imresize(validationMapped, factor, 'nearest'));
 rois = trio.presentation.zoomRois;
@@ -144,6 +147,9 @@ manifest.trioRecipeSha256 = recipe.trio.recipeSha256;
 manifest.inputs = recipe.inputs;
 manifest.registration = prepared.registration;
 manifest.crop = prepared.crop;
+if isfield(recipe, 'validationRefinement')
+    manifest.validationRefinement = recipe.validationRefinement;
+end
 manifest.validationWindow = window;
 manifest.validationDisplay = recipe.validationDisplay;
 manifest.zooms = zoomRecords;
@@ -162,6 +168,18 @@ writeJson(fullfile(figureDir, 'figure-index.json'), index);
 result = struct('generationId', generationId, 'directory', generationDir, ...
     'pdf', fullfile(generationDir, 'figure.pdf'), 'png', fullfile(generationDir, 'figure.png'), ...
     'zooms', zoomRecords);
+end
+
+function refined = refineValidation(crop, refinement)
+% Optional correction of the trio registration, for the validation column only:
+% scale about the centre of the common-field crop, then shift, in pixels of
+% the global-stage grid. The trio recipe and its three columns are untouched.
+[height, width] = size(crop);
+scale = refinement.scale;
+shift = refinement.shiftXY;
+transform = affine2d([scale, 0, 0; 0, scale, 0; ...
+    (1 - scale) * width / 2 + shift(1), (1 - scale) * height / 2 + shift(2), 1]);
+refined = imwarp(crop, transform, 'linear', 'OutputView', imref2d([height, width]));
 end
 
 % --------------------------------------------------------------- select

@@ -38,7 +38,7 @@ excluded from the count.
 | 5 | Results | about 1.9 pages and four trio figures, two with a line profile underneath (4.4 approved 2026-11-26, cut to 1.9 on 2026-12-09 at the supervisor's request; profiles 2026-11-30; imaging-setup preface, one eyedrop sample with two fields, then two tissue samples with one field each; no failure cases) |
 | 6 | Discussion and Conclusions | about 2.8 pages (4 approved 2026-11-12, cut to 2.8 on 2026-12-10 at the supervisor's request; caps opening 75, 6.1 325, 6.2 395, 6.3 455; opening, 6.1 both stages, 6.2 advantages, 6.3 future work; no separate conclusions section, 2026-11-29) |
 
-Appendices: A reconstruction method in detail, B derivations, C system and acquisition details (source file `d_system_details.tex`). There is no additional-results appendix (removed 2026-11-26): the thesis shows no results beyond the four scenes of Chapter 5.
+Appendices: A reconstruction method in detail, B derivations, C system and acquisition details (source file `d_system_details.tex`), D validation-camera comparison (source file `e_validation_comparison.tex`, added 2026-12-17; the four Chapter 5 scenes with the validation camera beside them, nothing new). There is no additional-results appendix (removed 2026-11-26): the thesis shows no results beyond the four scenes of Chapter 5.
 
 History (numbers as on each date; the departure table in `revised-thesis-structure.md` has the records): the
 Chapter 3, 6 and 7 allocations were approved on 2026-11-12. On 2026-11-19 Chapters 3 and 4 were redivided as 3.7

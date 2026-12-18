@@ -45,5 +45,13 @@
       "\\shortstack{Validation\\strut\\\\camera\\strut}"
     ],
     "note": "Typeset with the thesis trio template (trio-comparison-template.tex), so fonts, boxes and inset placement match the Chapter 5 figures."
+  },
+  "validationRefinement": {
+    "scale": 1.045,
+    "shiftXY": [
+      -0.5,
+      0
+    ],
+    "note": "Scale about the crop centre, then shift (x, y), in global-stage pixels, applied to the validation column only. Found 2026-12-17 by a grid search (scale 0.95-1.05 in 0.005 steps, shift 0.5 px steps) maximizing the correlation of the whole common field with the final image; whole-field correlation 0.457 to 0.630, both insets then within 1 px. The trio recipe's validation downsample factor for this scene (0.0734) is about 4.5% below the other three scenes (about 0.077), which this corrects."
   }
 }

@@ -658,11 +658,12 @@ image overlap, and each generation saves its own copy of the renderer.
 
 `validation_figure.m` puts the validation camera next to the three trio
 columns, for the common field and for each zoom inset. It builds on a trio
-recipe and adds no registration of its own: `triofig.preparePanels` registers
-the validation capture with the trio's saved transform and crops it to the
-same common field, and `triofig.presentZooms` gives the trio columns exactly
-as in the thesis figure. Only the validation display (a percentile window over
-the common field, then gamma) is set here. The figure is typeset with the
+recipe: `triofig.preparePanels` registers the validation capture with the
+trio's saved transform and crops it to the same common field, and
+`triofig.presentZooms` gives the trio columns exactly as in the thesis figure.
+This script sets the validation display (a percentile window over the common
+field, then gamma) and, when the recipe has a `validationRefinement` block,
+corrects the validation column's registration first (see below). The figure is typeset with the
 shared `trio-comparison-template.tex` as a fourth column (pdflatex, then a
 300 dpi PNG through Ghostscript), so it matches the Chapter 5 figures.
 
@@ -678,9 +679,17 @@ Setup records the SHA-256 of the trio recipe and of every capture and
 workspace; render refuses changed inputs. The manifest also records, per
 inset, the normalized cross-correlation of the conventional, global-stage and
 final crops against the validation crop: a diagnostic, not a figure metric.
-The saved trio transform is one rotation and translation, so a small scale
-difference between the validation path and the light-field grid can leave
-offsets of a few grid pixels toward the field edges.
+The saved trio transform is one rotation and translation, so an error in the
+trio recipe's validation downsample factor leaves offsets of a few grid pixels
+toward the field edges. An optional `validationRefinement` block in the
+validation recipe (`scale`, `shiftXY`, `note`) corrects this for the validation
+column only: the registered crop is scaled about its centre, then shifted, in
+global-stage pixels, before the display is applied. The trio recipe and the
+three trio columns are untouched, and the manifest copies the block. Only
+`validation_17_6_dense6_eyedrop` uses it (scale 1.045, shift (-0.5, 0) px,
+found by a grid search against the final image; its note records the search).
+Its trio recipe's downsample factor, 0.0734, is about 4.5% below the other
+three scenes' (about 0.077).
 
 ### Customize a figure
 

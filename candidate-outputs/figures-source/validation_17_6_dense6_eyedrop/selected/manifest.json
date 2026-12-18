@@ -1,8 +1,8 @@
 {
-  "generationId": "20261216T130720644Z-3a67c7c6",
-  "createdUtc": "2026-12-16T13:07:22Z",
+  "generationId": "20261217T151511927Z-8fe5d25d",
+  "createdUtc": "2026-12-17T15:15:15Z",
   "sceneId": "dense6_eyedrop",
-  "recipeSha256": "08b1b8c2859d05555bf915769787bf6df762460428213ab59ffbcf0cee336918",
+  "recipeSha256": "92c05f988fb7d6224809bb3052e094637c4e9ce965eb047dc6ef67b3a844f228",
   "trioRecipePath": "candidate-outputs/figures-source/17_6_dense6_eyedrop/trio-recipe.json",
   "trioRecipeSha256": "f3691986b8054571e111c4518a9b34782020a0b2c55db788e4f275cad3de1cdd",
   "inputs": [
@@ -51,9 +51,17 @@
     "height": 218,
     "width": 123
   },
+  "validationRefinement": {
+    "scale": 1.045,
+    "shiftXY": [
+      -0.5,
+      0
+    ],
+    "note": "Scale about the crop centre, then shift (x, y), in global-stage pixels, applied to the validation column only. Found 2026-12-17 by a grid search (scale 0.95-1.05 in 0.005 steps, shift 0.5 px steps) maximizing the correlation of the whole common field with the final image; whole-field correlation 0.457 to 0.630, both insets then within 1 px. The trio recipe's validation downsample factor for this scene (0.0734) is about 4.5% below the other three scenes (about 0.077), which this corrects."
+  },
   "validationWindow": [
-    0.070380635207439243,
-    39.558310162699954
+    0.075085393136488765,
+    36.017742374829048
   ],
   "validationDisplay": {
     "lowPercentile": 0.5,
@@ -68,9 +76,9 @@
         "height": 89,
         "width": 80
       },
-      "nccFinalVsValidation": 0.16132878681530627,
-      "nccGlobalVsValidation": 0.12633748895072811,
-      "nccConventionalVsValidation": 0.13728194304319521
+      "nccFinalVsValidation": 0.79934645871403087,
+      "nccGlobalVsValidation": 0.72140605120671142,
+      "nccConventionalVsValidation": 0.3862311777763181
     },
     {
       "id": 2,
@@ -78,14 +86,14 @@
         "height": 107,
         "width": 122
       },
-      "nccFinalVsValidation": 0.37315406128324147,
-      "nccGlobalVsValidation": 0.39121415839004064,
-      "nccConventionalVsValidation": 0.28124120828583077
+      "nccFinalVsValidation": 0.87465918059629444,
+      "nccGlobalVsValidation": 0.834595365075535,
+      "nccConventionalVsValidation": 0.3410408899598712
     }
   ],
   "nccNote": "Normalized cross-correlation of the registered, undisplayed crops inside each zoom box, against the validation crop. A diagnostic only; the figure is judged visually.",
   "repository": {
-    "commit": "705dfe3bad747b5f68044a7251c80cfe16b12e85",
+    "commit": "dfac88681ff8a2ff61d853c5697ff662e705091d",
     "relevantWorkingTreeDirty": true,
     "files": [
       {
@@ -122,7 +130,7 @@
       },
       {
         "path": "scripts/figure-preparation/validation_figure.m",
-        "sha256": "f01cc8be8e199abc13f502b1d6bf9a4993579d3b9fde7d835b60096a740e6d57"
+        "sha256": "88083da07b04bf5a879c7ac76b8cee9973e5a92aef159174ad472bc2f3fca7f9"
       },
       {
         "path": "scripts/figure-preparation/+triofig/addCalibrationPoint.m",
@@ -418,15 +426,15 @@
   "outputs": [
     {
       "name": "figure.pdf",
-      "sha256": "eed478f2804540cd130ca6e456679ebc301fef5513de0d5dd7e8af7f54995ff8"
+      "sha256": "79d1c6306ae8d7ab38994fe7b7ae8b1c87f6964b23c7b318f6f695ab94d3dd8c"
     },
     {
       "name": "figure.png",
-      "sha256": "a2c2200c363a64dd92b77e32eae308100e4710fa02f1221487be7f9ddce08210"
+      "sha256": "831aa4c8079006e6fd62e44a228ceea2348db6196feacff59d1fe211036d4154"
     },
     {
       "name": "validation-recipe.json",
-      "sha256": "08b1b8c2859d05555bf915769787bf6df762460428213ab59ffbcf0cee336918"
+      "sha256": "92c05f988fb7d6224809bb3052e094637c4e9ce965eb047dc6ef67b3a844f228"
     },
     {
       "name": "latex/validation-layout.tex",
@@ -446,7 +454,7 @@
     },
     {
       "name": "assets/validation_panel.png",
-      "sha256": "1ca4815bfcd37803d397c5dc2c00d4f068d7ba3a02fa3aa9f49a3f9438218a82"
+      "sha256": "a2e8fd350026318d9de535c7af24ac2971d97937d880cf73d41d6060d34fea36"
     },
     {
       "name": "assets/thorcam_zoom_1.png",
@@ -462,7 +470,7 @@
     },
     {
       "name": "assets/validation_zoom_1.png",
-      "sha256": "f3220c1aeca115db0ec91e01a1fb3f59d7dcea9210adf5285a48547728848a8a"
+      "sha256": "505e9d26854f4dfa1b666e79d89fbb92320dfba59c013bfa3836f54e14450802"
     },
     {
       "name": "assets/thorcam_zoom_2.png",
@@ -478,7 +486,7 @@
     },
     {
       "name": "assets/validation_zoom_2.png",
-      "sha256": "1f0cfce6f9d2571d46534e76a8fbeb55cf3b065e3db52b4b09ae782407eefe57"
+      "sha256": "7c514df1c7836742584d24edd756d2f9bef038fbe1c4ee976058fb71d5a14bc4"
     }
   ]
 }

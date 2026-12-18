@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "sceneId": "dense_chicken",
+  "trio": {
+    "recipePath": "candidate-outputs/figures-source/13_7_dense_chicken/trio-recipe.json",
+    "recipeSha256": "0d09d6b36b3dd6abb0b92617f772e08e2766d742aa83ac49d7c6ab9ec5731387",
+    "note": "Registration, common-field crop, zoom boxes and the display of the three trio columns all come from this recipe."
+  },
+  "inputs": [
+    {
+      "role": "thorcam",
+      "relativePath": "thorcam/beads_2um_dense_chicken_50ms.tif",
+      "sha256": "96f02dfa32dec4fe4c12eb6c26870bcd72961742e9039dea6311f6ce7370abb9"
+    },
+    {
+      "role": "validation",
+      "relativePath": "validation/beads_2um_dense_chicken_2d2kus.tiff",
+      "sha256": "615de2f60841f1d38fccd1f27c457f468354ed3fd07d0e41e9c38f242dc983c5"
+    },
+    {
+      "role": "workspace",
+      "relativePath": "algo_run/power_compare/power_2/beads_2um_dense_chicken_24kus/workspace.mat",
+      "sha256": "931d60db210af59d1b0662175898a86b2df100d40da90b47dff4609866aa187b"
+    },
+    {
+      "role": "localWorkspace",
+      "relativePath": "algo_run/power_compare/power_2/beads_2um_dense_chicken_24kus/workspace.mat",
+      "sha256": "931d60db210af59d1b0662175898a86b2df100d40da90b47dff4609866aa187b"
+    }
+  ],
+  "validationDisplay": {
+    "lowPercentile": 0.5,
+    "highPercentile": 99.99,
+    "gamma": 1,
+    "note": "One window over the whole common-field crop, shared by the full panel and the insets."
+  },
+  "layout": {
+    "mainWidthCm": 3.2,
+    "zoomWidthCm": 1.5,
+    "titles": [
+      "\\shortstack{Conventional\\strut\\\\image\\strut}",
+      "\\shortstack{After global\\strut\\\\alignment\\strut}",
+      "\\shortstack{After local\\strut\\\\refinement (final)\\strut}",
+      "\\shortstack{Validation\\strut\\\\camera\\strut}"
+    ],
+    "note": "Typeset with the thesis trio template (trio-comparison-template.tex), so fonts, boxes and inset placement match the Chapter 5 figures."
+  }
+}

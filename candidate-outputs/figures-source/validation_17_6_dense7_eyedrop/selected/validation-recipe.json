@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "sceneId": "dense7_eyedrop",
+  "trio": {
+    "recipePath": "candidate-outputs/figures-source/17_6_dense7_eyedrop/trio-recipe.json",
+    "recipeSha256": "af06a4791d0f239cc06570c8d7b673afb496ee109756d15b9f396f93304ee6e2",
+    "note": "Registration, common-field crop, zoom boxes and the display of the three trio columns all come from this recipe."
+  },
+  "inputs": [
+    {
+      "role": "thorcam",
+      "relativePath": "thorcam/1to40/beads_2um_dense7_eyedrop_2d8ms.tif",
+      "sha256": "d87d766fc93d15415ed8557113cd76722f7ec2a8a29e56bf5905e0c0ee513b60"
+    },
+    {
+      "role": "validation",
+      "relativePath": "validation/1to40/beads_2um_dense7_eyedrop_1kus_closest.tiff",
+      "sha256": "db49a9712d50e2ea467bf5ae62c5b38d3e973b956daf1838ea97db6a2f9d1334"
+    },
+    {
+      "role": "workspace",
+      "relativePath": "algo_run/sigma_11d5_maxdisp_8/beads_2um_dense7_eyedrop_680us/workspace.mat",
+      "sha256": "577b2f5bb0c35658d09a83606535fc17ce8c49b1260fe7654d764411faddad9d"
+    },
+    {
+      "role": "localWorkspace",
+      "relativePath": "algo_run/sigma_11d5_maxdisp_8/beads_2um_dense7_eyedrop_680us/workspace.mat",
+      "sha256": "577b2f5bb0c35658d09a83606535fc17ce8c49b1260fe7654d764411faddad9d"
+    }
+  ],
+  "validationDisplay": {
+    "lowPercentile": 0.5,
+    "highPercentile": 99.99,
+    "gamma": 1,
+    "note": "One window over the whole common-field crop, shared by the full panel and the insets."
+  },
+  "layout": {
+    "mainWidthCm": 3.2,
+    "zoomWidthCm": 1.5,
+    "titles": [
+      "\\shortstack{Conventional\\strut\\\\image\\strut}",
+      "\\shortstack{After global\\strut\\\\alignment\\strut}",
+      "\\shortstack{After local\\strut\\\\refinement (final)\\strut}",
+      "\\shortstack{Validation\\strut\\\\camera\\strut}"
+    ],
+    "note": "Typeset with the thesis trio template (trio-comparison-template.tex), so fonts, boxes and inset placement match the Chapter 5 figures."
+  }
+}

@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-14
+> **Reviewed:** 2026-12-18 (T-003 done; T-005 serves Q-001; T-018 added); 2026-12-14
 
 Optional evidence and reading tasks; the format is in `README.md`. Drafted with the tier-A answers (2026-12-13). Each task names the questions it serves; all are optional, and every answer it serves already concedes the missing evidence. Nothing here needs a change to the thesis text. Runs in `algo` are the author's to make; the dossier work ran nothing there.
 
@@ -27,11 +27,13 @@ Optional evidence and reading tasks; the format is in `README.md`. Drafted with 
 ### T-003: Validation-camera view of the inset beads
 
 - **Serves:** Q-001, Q-002, Q-019, Q-024, Q-059
-- **Produce:** For the orange inset of Figure 5.1 and the cyan inset of Figure 5.3 (and, if easy, all four figures), the validation-camera image of the same region next to the conventional image, $G$ and $I_{\mathrm{rect}}$, with a bead count per inset. The captures are already registered to $G$ in the trio pipeline (validation point pairs and saved transforms in each `candidate-outputs/figures-source/<scene>/selected/metadata/trio-recipe.json`); the July chicken folders, including 13 July (Figure 5.4), also hold `validate_rectification` workspaces with overlays and difference images (`research-context/datasets-and-runs-broad.md`). Compare counts and relative spacing, not absolute positions, since $I_{\mathrm{rect}}$ keeps the mean view geometry (C-008).
+- **Produce:** For the orange inset of Figure 5.1 and the cyan inset of Figure 5.3 (and, if easy, all four figures), the validation-camera image of the same region next to the conventional image, $G$ and $I_{\mathrm{rect}}$, with a bead count per inset.
+
+  Done 2026-12-17: Appendix D (`overleaf/main/e_validation_comparison.tex`) shows the validation image beside all four Chapter 5 figures, with the Chapter 5 insets; the captions give the count where it matters (Figure D.1 orange: three beads; D.1 cyan: four; D.3 cyan: two; D.4 orange: one, cyan: two close beads that $I_{\mathrm{rect}}$ merges). Figure folders `candidate-outputs/figures-source/validation_*`; provenance `research-context/result-provenance/fig_validation_*.yaml`. The 2026-12-18 dossier update measured the D.3 and D.4 cyan spacings (Q-001, Q-063). A count for every inset in a table was not made; the captions cover the insets the questions name.
 - **Why it helps:** It is the only independent check of whether the three spots of Figure 5.1 and the two cores of Figure 5.3 are beads. If the counts agree, Q-001 turns from a concession into evidence; if not, better to know before the defense.
 - **Effort:** medium
 - **Answer stands without it:** yes
-- **Decision:** open
+- **Decision:** done
 
 ### T-004: Reruns of one scene: parameter sensitivity and a null test
 
@@ -44,7 +46,7 @@ Optional evidence and reading tasks; the format is in `README.md`. Drafted with 
 
 ### T-005: Write down the acquisition and selection facts only the author knows
 
-- **Serves:** Q-002, Q-005, Q-015, Q-016, Q-019, Q-026, Q-028, Q-029, Q-030, Q-034, Q-035, Q-046, Q-052
+- **Serves:** Q-001, Q-002, Q-005, Q-015, Q-016, Q-019, Q-026, Q-028, Q-029, Q-030, Q-034, Q-035, Q-046, Q-052
 - **Produce:** A short note (in `research-context/` or the provenance records) answering: (a) how the conventional image was focused relative to the light-field capture, and how much time passed between the two; (b) why the validation-camera images were left out of the evaluation, and whether any sweep used the validation-oracle path (method note §11.3); (c) how each of the four parameter sets of Table A.1 was chosen: by eye, from a sweep leaderboard ranked by the image-sharpness composite (method note §10.3), or both (the run folders are named `sigma_11d5_maxdisp_8`, `regular_sigma_15_best` and `power_compare/power_2`); (d) how many samples, fields and light-field captures were acquired and reconstructed, and how the four fields and their insets were chosen; (e) whether the conventional-camera rotation of −2° saved in all four trio recipes was set by hand or is the end of the automatic search range (−2° to 2°). (f) Why every run used $q=1$ and the $G$ reference in a single pass, and whether any sweep tried $q=2$, another local reference (`center_view`, `iterative_subtractive_max_rebuild`; method note §6) or field smoothing (Q-026, Q-029, Q-030). (g) Bench facts: how the 400 px extraction pitch was set, by hand or from the detected view circles of the interactive path (method note §3.2) (Q-034); how the lenslet array was placed at the pupil image and the camera focused on the lenslet focal plane, and whether any collimation or telecentricity check was made (Q-035); why a dry objective was used (Q-046).
 - **Why it helps:** These answers are facts, not analysis, and the dossier cannot supply them. Without (b), (c) and (d), Q-002, Q-005 and Q-016 rest on "I chose", which invites a harder follow-up.
 - **Effort:** small
@@ -155,6 +157,15 @@ Optional evidence and reading tasks; the format is in `README.md`. Drafted with 
 - **Serves:** Q-061
 - **Produce:** Reading notes on A. Llavador et al., "Resolution improvements in integral microscopy with Fourier plane recording," Opt. Express 24(18), 20792–20798 (2016), and G. Scrofani et al., "FIMic: design for ultimate 3D-integral microscopy of in-vivo biological samples," Biomed. Opt. Express 9(1), 335–346 (2018). For each: where the lenslet array sits, whether the paper discusses the Shack–Hartmann geometry, and whether it treats aberrations. Neither paper is local or in `literature/notes/`; the citations come from the reference list of Guo et al. 2019 (refs. 14 and 15), not from a read source.
 - **Why it helps:** Q-061 asks who introduced the pupil-plane design and whether earlier work discussed aberrations; the repository knows these two papers only through Guo's one-line description.
+- **Effort:** small
+- **Answer stands without it:** yes
+- **Decision:** open
+
+### T-018: Refit Figure D.1's validation scale against $G$
+
+- **Serves:** Q-019, Q-064
+- **Produce:** Repeat the grid search that set Figure D.1's validation refinement (scale 0.95 to 1.05 in steps of 0.005, shift in 0.5 px steps, whole common field), but maximizing the correlation with $G$, and if possible with the conventional image, instead of $I_{\mathrm{rect}}$. Record the best scale and shift next to the current 1.045 and $(-0.5,0)$ px in `candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/validation-recipe.json` and its provenance record. If the scale comes out near 1.045, switch the recipe to the $G$ fit and say in Appendix D which image each registration step uses. This is item 1 of the 2026-12-18 suggestion list and may be under way elsewhere.
+- **Why it helps:** Q-064's strongest objection is that D.1's scale was fitted to the image under test. A matching scale from $G$, together with the factor ratio $0.077/0.0734\approx1.049$, removes it, and it confirms that the four-pixel offsets Q-019 could read as distortion were a calibration error.
 - **Effort:** small
 - **Answer stands without it:** yes
 - **Decision:** open

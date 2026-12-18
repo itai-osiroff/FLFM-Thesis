@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-14
+> **Reviewed:** 2026-12-18 (E-002 added); 2026-12-14
 
 Confirmed errors, for the author to act on or not; the format is in `README.md`.
 
@@ -15,3 +15,11 @@ The merge of the 155 raw panel questions (2026-12-13, thesis at commit `8959915`
 - **Evidence:** Section 3.6 (03_light_field_microscope.tex:152): "gives each view about 550~$\mu$m, sampled at $\alpha\approx1.3$". Section 3.6 (:154): "so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}". Appendix B.1 (b_derivations.tex:16): "Resolving $\Delta x_{LF}$ needs at least two pixels across it, so Nyquist sampling is $\alpha\ge2$". Appendix B.1 (:36): "$p\approx1.99~\mu$m and, with $\Delta x_{LF}=2.58~\mu$m (\cref{sec:app-resolution}), $\alpha\approx1.29$". Appendix B.1, Undersampling (:38): "If $\alpha<2$ the pixel, not the optics, limits the lateral resolution, which becomes about $2p$ instead of $\Delta x_{LF}$" and "For our instrument, $2p\approx4~\mu$m against the optical $\Delta x_{LF}=2.58~\mu$m quoted in \cref{sec:design-parameters}".
 - **Suggested correction:** In Section 3.6, replace "so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}" with "so each view has an optical resolution of 2.58~$\mu$m (\cref{tab:app-ideal-fill}); sampled at $\alpha\approx1.3$, its pixels limit it to about 4~$\mu$m (Appendix~\ref{sec:app-sampling}), about twice the 2~$\mu$m beads in \cref{ch:results}". Alternatively, keep "comparable" only if the author means the optical figure and says so. Correct talk slide 18 the same way. Section 6.2 says the resolution "is that of a view, $N$ times coarser than the diffraction limit"; check that this sentence is meant optically.
 - **Reported:** 2026-12-13
+
+### E-002: Section 5.3 calls a pair of beads "isolated beads"
+
+- **Location:** Chapter 5, Section 5.3 (Beads in chicken-breast tissue), second paragraph (overleaf/main/05_results.tex:65).
+- **Error:** The text says that in the second tissue sample $G$ "leaves the isolated beads above it diffuse" and that $I_{\mathrm{rect}}$ "gives these beads compact centers (orange insets, and the cyan inset of the second sample)". Figure D.4 shows that the cyan inset of that sample holds two close beads, which $I_{\mathrm{rect}}$ shows as one compact center. The orange inset does hold a single bead.
+- **Evidence:** Figure D.4 caption (overleaf/main/e_validation_comparison.tex): "The cyan inset shows two beads close together, which $I_{\mathrm{rect}}$ does not separate: it shows them as one compact center." Measured spacing about 3.25 px, about 6.5 µm (Q-063).
+- **Suggested correction:** Replace "leaves the isolated beads above it diffuse" with "leaves the beads above it diffuse", or keep "isolated" and add after the parenthesis: "; the validation image shows that the cyan inset holds two close beads, which $I_{\mathrm{rect}}$ does not separate (\cref{fig:validation-chicken-dense})". The first is shorter and within the Chapter 5 word target.
+- **Reported:** 2026-12-18 (fixed the same day: "isolated" removed, author approval)

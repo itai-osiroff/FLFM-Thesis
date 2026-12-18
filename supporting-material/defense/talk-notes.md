@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-14
+> **Reviewed:** 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
 
 Simplifications in the talk that may draw fire, and backup-slide candidates, by question ID.
 
@@ -21,7 +21,7 @@ Simplifications in the talk that may draw fire, and backup-slide candidates, by 
 | 17 (The idea is known; what the single exposure adds) | The contribution is separated from scene-based Shack-Hartmann sensing and solar adaptive optics in one line | Q-007 |
 | 18 (Our microscope: 7×7 views) | A lateral resolution of 2.58 µm is quoted, while Appendix B.1 bounds the sampled view at about 4 µm | Q-025 |
 | 19 (A conventional camera on the same path) | The setup is shown with no coverslip and the dry objective's own aberration left out | Q-012 |
-| 19 (A conventional camera on the same path) | The validation camera is not mentioned; Appendix C.1 says its images are "not used in this thesis", though they register and crop the Chapter 5 figures | Q-002 |
+| 19 (A conventional camera on the same path) | The validation camera is not mentioned on this slide, though Section 5.1 names it and Appendix D shows its images beside every Chapter 5 figure (since 2026-12-17) | Q-002 |
 | 20 (Global, then local) | The 49 global shifts are shown as one number per view, with no check that they form one wavefront | Q-022 |
 | 20 (Global, then local) | All 49 views are averaged at equal weight, dark and clipped ones included | Q-027 |
 | 21-22 (One shift per view is not enough) | The local warp is shown as registering both regions, with no null test that it cannot invent spots | Q-001 |
@@ -37,7 +37,7 @@ Simplifications in the talk that may draw fire, and backup-slide candidates, by 
 | Question | Backup slide would show |
 | --- | --- |
 | Q-001 | The orange inset of `fig:trio-eyedrop-dense6` and the cyan inset of `fig:trio-chicken-sparse` cropped at full size, the conventional image, G and I_rect side by side: crops of Figures 5.1 and 5.3 (B5 shows other figures, `fig:trio-eyedrop-dense7` and `fig:trio-chicken-dense`, so it does not cover these insets). A null test would need T-004. |
-| Q-002 | The full optical path with both cameras (existing B7), marking where the validation camera sits. Its images of the inset beads would need T-003. |
+| Q-002 | The full optical path with both cameras (existing B7), marking where the validation camera sits, then one Appendix D figure (D.1: the three orange-inset beads). |
 | Q-003 | The central view and the unaligned mean next to the conventional image, G and I_rect. This needs new runs, T-001. |
 | Q-004 | No thesis figure supports speed. A runtime and frame-rate line would need T-002. |
 | Q-005 | The settings table of Appendix A (existing B4), one row per scene, beside the four final images. A sensitivity sweep would need T-004. |

@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-14
+> **Reviewed:** 2026-12-18 (C-011 lists Q-063); 2026-12-14
 
 Concept entries; the format is in `README.md`. Each entry is meant for the whiteboard: what to draw first, the derivation tied to the thesis numbering, the usual misreadings, and two or three questions to test yourself. Equation names are the thesis `\label` names (for example `eq:axial-lf`, Eq. 3.5); the equations of Chapter 4 and Appendix A have no labels and are cited by number (Eq. 4.1 to 4.3, Eq. A.1 to A.6). Numbers come from the thesis at commit `8959915` or are derived here from its numbers; derived values are marked "derived". The entries are ordered optics first (C-001 to C-009), then the design (C-010, C-011), then the reconstruction (C-012 to C-014).
 
@@ -270,7 +270,7 @@ Concept entries; the format is in `README.md`. Each entry is meant for the white
   - Derive $\alpha\ge2$ from the OTF cut-off of a view.
   - What resolution does $I_{\mathrm{rect}}$ reach, which number would you quote, and was it measured?
   - How much misalignment does $q=1$ leave per view, in micrometres?
-- **Questions:** Q-014, Q-024, Q-025, Q-026, Q-044, Q-057
+- **Questions:** Q-014, Q-024, Q-025, Q-026, Q-044, Q-057, Q-063
 - **Readiness:** not yet
 
 ### C-012: Why the global stage must come first

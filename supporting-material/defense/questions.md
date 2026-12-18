@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-14
+> **Reviewed:** 2026-12-18 (Appendix D: Q-001, Q-002, Q-019, Q-024, Q-059 updated; Q-063 to Q-065 added); 2026-12-14
 
 Ranked question entries; the format is in `README.md`. Merged from the 155 raw panel questions (`panel/`, fate of each in `panel/merge-record.md`) and verified against the thesis at commit `8959915`. Tiers rank likelihood times damage: A likely and costly if answered badly, B plausible or likely but easy, C unlikely or mostly a knowledge test. All answer fields are drafted; none is `pending`.
 
@@ -22,78 +22,97 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - audience (R-audience-17): How do you know the warp is not sharpening noise into the shape of $G$ and producing spots that are not there?
   - seed (R-seed-01): Results are judged by eye on four author-chosen scenes with per-scene parameters and no ground truth; are the three orange-inset spots real beads?
 - **Trigger:** Section 5.2 (05_results.tex): "After local refinement, the same patch appears in the final rectified image $I_{\mathrm{rect}}$ (right) as three distinct spots."; Appendix A.2 (a_reconstruction_method.tex): "Because the local warp maximizes agreement with $G$, it can change the local shape and spacing of features as well as align them across views."; fig:trio-eyedrop-dense6 orange inset (PDF p. 32) and fig:trio-chicken-sparse cyan inset (PDF p. 34).
-- **Why it bites:** It goes to whether the headline result is real. The local stage has every ingredient of template bias: a per-pixel argmax over 289 candidates, no smoothness term, a reference $G$ that contains the view itself, and an admitted ability to change shape and spacing (Appendix A.2). There is no null test and no ground truth, so "they look like beads" is the only answer the thesis gives.
-- **Short answer:** I cannot prove from the thesis that every spot is a bead, and I did not run a null test; that is a real gap. What I can say is that the warp creates no new values: at $q=1$ every output pixel is a copy of a pixel of the same view within $\pm8$ px per axis. It can duplicate bright pixels, so it does not conserve intensity, but it cannot put a bright spot where no view has bright pixels nearby. And in the orange inset the reference $G$ is one elongated patch, not three spots, so the three spots are not a copy of the template. The best independent check available is the validation camera, which sees these beads from below without the gel or tissue.
+- **Why it bites:** It goes to whether the headline result is real. The local stage has every ingredient of template bias: a per-pixel argmax over 289 candidates, no smoothness term, a reference $G$ that contains the view itself, and an admitted ability to change shape and spacing (Appendix A.2). Appendix D now puts the validation camera beside each figure, which answers the bead count in the insets the question names, but there is still no null test of the mechanism itself.
+- **Short answer:** For the two insets named, the validation camera answers it. In Figure D.1 it shows three beads in the orange inset, where $I_{\mathrm{rect}}$ shows three spots and $G$ one patch; in Figure D.3 it shows two beads where $I_{\mathrm{rect}}$ shows two cores, at the same spacing (Appendix D). It sees the beads from below the slide, without the gel or the tissue, and the reconstruction does not use it; its registration is one global scale, rotation and shift, which cannot add a bead to an inset. What I have not done is a null test, so I cannot show in general that the local stage never sharpens what is not there. The mechanism limits it too: at $q=1$ every output pixel is a copy of a pixel of the same view within $\pm8$ px, so no spot can appear where no view has bright pixels nearby.
 - **Full answer:** What the warp can and cannot do. Every run used $q=1$ and $m=8$ (Table A.1), so each local displacement is a whole number of pixels within $\pm8$ px, about $\pm16~\mu$m (derived, $p\approx1.99~\mu$m). Each output pixel of a warped view takes the value of that view at $(y,x)-d^\ell_{ij}(y,x)$ (Eq. A.6), and at integer shifts this is a re-indexing without interpolation blur (C-014). The warp therefore creates no new values. It can, however, copy one bright pixel into several outputs and skip others, which adds or removes integrated intensity, so it can sharpen a feature and change its spacing, as Appendix A.2 says; nothing conserves the total intensity (method note §5.6). What it cannot do is put a bright spot where no view has bright pixels within $\pm8$ px.
 
   Why template bias is possible in principle. The displacement at each pixel is an independent argmax over $17^2=289$ candidates (Appendix A.2; C-013), against $G$, which contains each view with weight $1/49$ (Appendix A.1). Three things limit it but do not exclude it: matching uses copies thresholded at 5% of each image's own maximum, so dim pixels are zero before scoring; the Gaussian window ($\sigma_\ell$ 11.5 to 20 px, about 23 to 40 µm, derived) pools evidence over a region much larger than one bead; and the $0.1M$ floor makes dim regions score by raw correlation instead of dividing small numbers by small numbers (C-013).
 
   What argues for real beads in these insets (reasoning, not a test). Template bias reproduces the template. In the orange inset of Figure 5.1, $G$ shows one elongated patch and $I_{\mathrm{rect}}$ three spots: the output has structure the reference lacks, which suggests that the views agree with each other on it; each view is warped independently, so this is not shown. Figure 5.3 is defended the other way: along its profile $G$ already gives two peaks about 9 pixels apart (Section 5.3), and $G$ comes from one rigid shift per view, so the split was there before any per-pixel warp; the local stage deepened an existing split rather than creating one. The line profiles are consistent with real beads but are not a test, since a deeper dip after the local warp is also what template bias could produce. The gel profile runs through the cyan inset of Figure 5.1, where $G$ already shows four separate spots, so it says nothing about the orange inset; its dip deepens from about 0.60 in $G$ to 0.45 in $I_{\mathrm{rect}}$ (Section 5.2). The tissue profile runs through the two cores of Figure 5.3, where $G$ already gives two peaks with a dip to about 0.74, which $I_{\mathrm{rect}}$ deepens to about 0.58 (Section 5.3).
 
-  What is missing. No null test (views with no common structure), no bead count against a reference. The conventional image shows "two overlapping blurs" where $I_{\mathrm{rect}}$ shows three spots (Section 5.2), so the count is open. The validation camera images these beads without the gel or tissue in the path (Appendix C.4), and its captures are already registered to $G$ in my figure pipeline; showing it beside the insets (T-003) and running a null test (T-004) would settle the question.
+  What the validation camera shows (Appendix D). It images the beads from below the slide, so its light crosses neither the gel nor the tissue (Appendix C.4), and the reconstruction does not use it. Figure D.1, orange inset: three beads at the positions of the three spots of $I_{\mathrm{rect}}$, where $G$ shows one elongated patch and the conventional image "two overlapping blurs". Figure D.3, cyan inset: two beads where $I_{\mathrm{rect}}$ shows the two cores of the line profile. Their spacing is about 9.2 px of the reconstruction grid in the validation image, 9.1 px in $I_{\mathrm{rect}}$ and 8.8 px in $G$ (derived 2026-12-18 from the two brightest local maxima of the exported, 4x upsampled inset images; display-mapped 8-bit values, so about $\pm0.25$ px at best). That registration is the trio transform, fitted to $G$, not to $I_{\mathrm{rect}}$, so the reconstruction did not place the two cores apart.
+
+  Why the registration does not make this circular (Q-064). Each figure has one global transform for the whole field: a scale, a rotation and a shift, plus for Figure D.1 a further 4.5% scale and half-pixel shift fitted to $I_{\mathrm{rect}}$. None of these can add a bead to an inset or rearrange the beads inside one. They can absorb a uniform scale, rotation or offset of $I_{\mathrm{rect}}$ (Q-019).
+
+  What is still missing. No null test (views with no common structure, T-004): the validation camera confirms these insets, by eye, but does not show that the local stage never sharpens noise elsewhere. Figure D.4 shows the limit in the other direction, two close beads that $I_{\mathrm{rect}}$ does not separate (Q-063). Whether the validation images guided the choice of parameters or scenes is not recorded (T-005(b)); if they did, they are not independent evidence on those scenes.
 - **Evidence:**
   - overleaf/main/a_reconstruction_method.tex: Appendix A.1 ("each view also contributes to its own local reference"), A.2 (Eqs. A.3–A.6; $q=1$, stride one; argmax "independently at each position"; "it can change the local shape and spacing of features"), Table A.1 ($m=8$, $q=1$, $\sigma_\ell$ 11.5–20, local threshold 0.05, $\beta$).
   - overleaf/main/05_results.tex: Section 5.2 (orange inset: one elongated patch in $G$, three spots in $I_{\mathrm{rect}}$, "two overlapping blurs"; cyan inset: $G$ "already shows four separate spots"; the profile is in the cyan inset, dips 0.72, 0.60, 0.45); Section 5.3 (two cores about 9 px apart; $G$ gives two peaks; dips 0.74, 0.58).
   - overleaf/main/d_system_details.tex: Appendix C.4 (validation objective below the slide; light does not cross the tissue).
+  - overleaf/main/e_validation_comparison.tex: Appendix D (Figure D.1 caption: "the three spots that local refinement separates in $I_{\mathrm{rect}}$ match three beads of the validation image"; Figure D.3 caption: "two beads where $I_{\mathrm{rect}}$ shows the two cores of the line profile"; Figure D.4 caption: two close beads $I_{\mathrm{rect}}$ does not separate).
+  - candidate-outputs/figures-source/validation_2_7_sparse_chicken/selected/assets/validation_zoom_2.png, local_zoom_2.png, global_zoom_2.png (the spacing measured above).
+  - research-context/result-provenance/fig_validation_eyedrop_dense6.yaml and fig_validation_chicken_sparse.yaml (registration, refinement, limitations).
   - research-context/method-notes/rectification-pipeline/end-to-end-pipeline-explanation.md: §5.6 (no intensity conservation), §13 (no automatic test that a feature is a real bead).
   - candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/metadata/trio-recipe.json and candidate-outputs/figures-source/2_7_sparse_chicken/selected/metadata/trio-recipe.json (validation point pairs and saved transforms); scripts/figure-preparation/README.md (the validation capture is used "for registration and common-field crop selection").
   - supporting-material/defense/concepts.md: C-013 (score, floor, window), C-014 (backward warp, re-indexing at $q=1$).
-- **Concede or defend:** Concede that there is no null test and no independent count, so the spots are consistent with beads, not shown to be beads, and that the warp can sharpen and move features. Defend that the warp only re-indexes pixels of the same view within $\pm8$ px and that the three spots of the orange inset of Figure 5.1 are absent from the template $G$, so they are not a copy of the reference. For Figure 5.3, defend that $G$ already gives two peaks, so the local stage deepened an existing split rather than creating one.
+- **Concede or defend:** Concede that there is no null test, so the local stage is not shown in general never to sharpen what is not there, and that the warp can sharpen and move features. Defend with Appendix D: in both insets named, the validation camera, which bypasses the gel and the tissue and is not used by the reconstruction, shows the same number of beads as $I_{\mathrm{rect}}$, and for Figure 5.3 the same spacing to a fraction of a pixel. Also defend that the three spots of Figure 5.1 are absent from the template $G$, and that for Figure 5.3 $G$ already gives two peaks.
 - **Traps:**
-  - Do not say "the three spots are three beads" as a fact, or quote a bead count.
+  - Say "the validation image shows three beads there", not "the three spots are three beads": the validation image is a reference with its own optics, compared by eye.
+  - Do not say the validation camera shows that the local stage creates no artifacts anywhere; it confirms the named insets.
+  - Do not say the registration is independent of the reconstruction: it is one global transform fitted to $G$, and for Figure D.1 a further scale fitted to $I_{\mathrm{rect}}$ (Q-064).
   - Do not say the warp conserves intensity or cannot change shape; Appendix A.2 says it can.
   - Do not call the local score a confidence; it is rescaled per pixel and is not comparable across pixels (method note §5.4).
-  - Do not say the validation camera confirmed anything: its images were used only to register and crop the figures.
+  - Do not quote the per-inset correlations in the figure manifests as a metric; they are diagnostics.
 - **Follow-ups:**
   - Would smoothing the displacement fields help? The implementation can smooth them afterwards, but no run did (Appendix A.2); it would suppress per-pixel noise at the cost of following sharp changes, and it was not tested.
   - Why is each view part of its own reference? $G$ is the mean of all aligned views, so each view has weight 1/49 in it (Appendix A.1). Shum and Szeliski downweight for the same reason (C-012); the thesis runs one pass and does not correct for it.
+  - Is agreement by eye enough? It settles the count in these insets. The spacing was measured only for the Figure 5.3 pair (above); a bead-by-bead match over all four fields would make it a number, and was not done.
 - **Status:** needs-author-evidence
-- **Tasks:** T-003, T-004
+- **Tasks:** T-003, T-004, T-005
 - **Concepts:** C-013, C-014
-- **Text note:** Appendix A.2 states the risk ("can change the local shape and spacing of features") but Chapter 5 reads the inset spots as beads without a caveat. Section 5.3's "splits into two distinct cores" is the author's call: along the profile $G$ already gives two peaks with a dip to about 0.74. Information only.
+- **Text note:** Appendix A.2 states the risk ("can change the local shape and spacing of features"); Chapter 5 reads the inset spots as beads, and Appendix D now backs that reading for the orange inset of Figure 5.1 and the cyan inset of Figure 5.3. Section 5.3's "splits into two distinct cores" is the author's call: along the profile $G$ already gives two peaks with a dip to about 0.74. Information only.
 - **Readiness:** not yet
 
-### Q-002: Why is the validation camera not used as ground truth?
+### Q-002: Why is the validation camera only a reference, in an appendix?
 
 - **Tier:** A
 - **Kind:** weakness
 - **Seats:** optics, microscopy, evaluation, audience
-- **Question:** You built a second objective below the slide that images the beads without their light crossing the gel or the tissue, which is close to a ground truth, and then write that its images are not used. Why not, and without it, how do you know that $I_{rect}$ puts the beads where they are, with the right count and spacing?
+- **Question:** You built a second objective below the slide that images the beads without their light crossing the gel or the tissue, which is close to a ground truth. Why is it shown only in an appendix and compared by eye, instead of being used in Chapter 5 to measure bead count, spacing and position error in $I_{rect}$?
 - **Variants:**
   - optics (R-optics-10): Why are its images not used to check bead positions, separations and counts in $I_{rect}$, given that the local warp can change shape and spacing?
   - evaluation (R-evaluation-01): It is the one ground truth for the tissue scenes; what would it show for Figures 5.3 and 5.4? If it could not be used, why not image the bare bead slide at the same field before adding the gel or the tissue?
   - audience (R-audience-14): That is your ground truth; why is it not in Chapter 5?
-- **Trigger:** Appendix C.1, Validation camera (d_system_details.tex): "Its images are not used in this thesis."; Appendix C.4, Chicken breast: "The objective of the validation camera sits below the slide and collects fluorescence that does not cross the tissue."
-- **Why it bites:** The thesis built the closest thing it has to ground truth and then says its images are not used. An examiner will read that as a missed check or, worse, as a check that was looked at and dropped.
-- **Short answer:** The validation camera looks at the beads from below, through the slide, so its light does not cross the gel or the tissue; for bead positions and counts it is the best reference I have. I kept it out of the thesis evaluation, and that leaves the count and spacing in $I_{\mathrm{rect}}$ unverified; I concede that. It is not a full ground truth: it is a second objective, camera, filter and sampling, and the excitation still comes through the sample from above. The captures exist for all four scenes and are already registered to $G$ in my figure pipeline, so putting them beside the insets is a small step.
-- **Full answer:** What it is. A second N40X-PF objective faces the sample from the other side and images it, through a 100 mm lens and a 510/10 nm bandpass, onto its own camera (Appendix C.1). In the chicken samples the stack is slide, beads, chicken, with the shared objective above, so the validation objective collects fluorescence that does not cross the tissue (Appendix C.4); under gel it likewise looks from the slide side. Appendix C.1 ends: "Its images are not used in this thesis."
+- **Trigger:** Appendix D, first paragraph (e_validation_comparison.tex): "It adds no scene and no result." and "as a reference for reading the figures of \cref{ch:results}"; Appendix D, third paragraph: "we scale, rotate and shift it onto the pixel grid of the reconstruction until its beads line up with those of the reconstruction"; Section 5.1 (05_results.tex): "A third camera, behind a second objective on the other side of the slide, images the beads without the aberrating layer".
+- **Why it bites:** The thesis now shows the closest thing it has to ground truth, but only as a supplementary appendix judged by eye, registered to the reconstruction it is meant to check. An examiner will ask why it is not the evaluation, and whether lining it up with the reconstruction makes the agreement circular.
+- **Short answer:** It is in the thesis: Appendix D shows the validation image beside all four Chapter 5 figures, and Section 5.1 and every Chapter 5 caption point to it. It sees the beads from below the slide, so its light crosses neither the gel nor the tissue, and the reconstruction does not use it. I use it as a reference for where the beads are and how many, not as a ground truth: it has its own objective, filter, exposure and focus, it uses the full aperture, and the excitation still comes through the sample. It agrees with $I_{\mathrm{rect}}$ in the insets of Chapter 5, and in Figure D.4 it shows two close beads that $I_{\mathrm{rect}}$ does not separate. The comparison is by eye; I did not turn it into a count or position-error metric.
+- **Full answer:** What it is. A second N40X-PF objective faces the sample from the other side and images it, through a 100 mm lens and a 510/10 nm bandpass, onto its own camera (Appendix C.1). In the chicken samples the stack is slide, beads, chicken, with the shared objective above, so the validation objective collects fluorescence that does not cross the tissue (Appendix C.4); under gel it likewise looks from the slide side. Appendix C.1 now ends: "The reconstruction does not use its images; they appear only in Appendix D, as a reference beside the figures of Chapter 5."
 
-  What the record shows. The decision not to use it in the body was taken on 2026-11-24, and the claim that external cameras provide evaluation was retired on 2026-11-26 (`planning/open-questions.md`; `planning/claim-tracker.md`). The reason is not recorded (T-005). The captures do exist for every Chapter 5 scene: the trio figure pipeline requires a validation capture and uses it for registration and for choosing the common crop, and each selected recipe stores its point pairs and saved transform. The archive also holds `validate_rectification` folders for the July chicken captures, with validation workspaces, overlays and difference images, including the 13 July folder of Figure 5.4 (`research-context/datasets-and-runs-broad.md`); no result from them is recorded in the thesis or the provenance records.
+  What the thesis shows (Appendix D, added 2026-12-17). Each Chapter 5 figure again, same fields, insets and display windows, with the validation image as a fourth column. Figure D.1: three beads in the orange inset where $I_{\mathrm{rect}}$ shows three spots and $G$ one patch; the same four beads in the cyan inset. Figure D.2: a group of beads around one bright bead in the cyan inset, as in $G$ and $I_{\mathrm{rect}}$, where the conventional image shows merged streaks. Figure D.3: two beads where $I_{\mathrm{rect}}$ shows the two cores of the line profile, 9.2 px apart against 9.1 px in $I_{\mathrm{rect}}$ (derived, Q-001); one bead under the remaining halo in the orange inset. Figure D.4: one bead in the orange inset; in the cyan inset two close beads that $I_{\mathrm{rect}}$ shows as one compact center (Q-063).
 
-  What it would and would not show. It would show how many beads lie in the orange inset of Figure 5.1 and the cyan inset of Figure 5.3, and their relative spacing. It would not give absolute positions to compare: $I_{\mathrm{rect}}$ keeps the mean geometry of the views, and a displacement common to all views is never corrected (C-008). Bead brightness may also differ, because the excitation crosses the sample and changes how bright each bead is, not where it is (C-002). Its own imaging through the slide is not characterized; the slide thickness is not recorded.
+  How it is registered (Q-064). One global transform per figure. The trio pipeline orients the capture, downsamples it by a factor from matching bead pairs (0.0734 to 0.0773 over the four scenes), rotates it by the angle between $-2^\circ$ and $2^\circ$ that best correlates with $G$, and shifts it to the peak of the normalized cross-correlation with $G$. For Figure D.1 only, a further scale of 1.045 and shift of $(-0.5,0)$ px were fitted by whole-field correlation with $I_{\mathrm{rect}}$, because that scene's factor (0.0734) was about 4.5% below the other three (about 0.077). A global transform cannot add, remove or rearrange beads inside an inset, so the counts are not fitted; it can hide a uniform scale, rotation or offset of $I_{\mathrm{rect}}$ (Q-019).
 
-  No image of the bare bead slide at the same field, before adding the gel or tissue, is recorded; it would serve the same purpose for both samples (T-008).
+  Why only by eye. Results are judged visually, with no evaluation protocol (author, 2026-11-25). The validation camera was first kept out of the thesis (2026-11-24) and the claim that external cameras provide evaluation was retired (2026-11-26); on 2026-12-17 the author added Appendix D as a supplementary reference, with no new scene or result (`planning/revised-thesis-structure.md`, departure table). Why it was not used earlier is not recorded (T-005(b)). The archive also holds `validate_rectification` folders for the July chicken captures, with validation workspaces, overlays and difference images, including the 13 July folder of Figure 5.4 (`research-context/datasets-and-runs-broad.md`); no result from them is recorded.
+
+  What it does not give. Absolute positions: $I_{\mathrm{rect}}$ keeps the mean geometry of the views, a displacement common to all views is never corrected (C-008), and the global registration absorbs any uniform part of it. Brightness: the excitation crosses the sample and sets each bead's brightness (C-002), and the validation path has its own filter and exposure. Its own imaging through the slide is not characterized; the slide thickness is not recorded. No image of the bare bead slide at the same field, before adding the gel or tissue, is recorded (T-008).
 - **Evidence:**
-  - overleaf/main/d_system_details.tex: Appendix C.1, Validation camera ("Its images are not used in this thesis"); Appendix C.4, Chicken breast (stack order; validation objective below the slide).
-  - planning/open-questions.md: row "Does the Validation Camera appear in the thesis at all?" (resolved 2026-11-24).
+  - overleaf/main/e_validation_comparison.tex: Appendix D (first paragraph: supplementary, no new scene or result; second: what the camera sees and its limits, "The reconstruction does not use the validation image"; third: registration and display; Figures D.1 to D.4 captions).
+  - overleaf/main/05_results.tex: Section 5.1 (the third camera, pointing to Appendix D); captions of Figures 5.1 to 5.4 (pointers to Appendix D).
+  - overleaf/main/d_system_details.tex: Appendix C.1, Validation camera (hardware; images used only in Appendix D); Appendix C.4, Chicken breast (stack order; validation objective below the slide).
+  - research-context/result-provenance/fig_validation_eyedrop_dense6.yaml, fig_validation_eyedrop_dense7.yaml, fig_validation_chicken_sparse.yaml, fig_validation_chicken_dense.yaml (registration, Figure D.1 refinement, display, limitations).
+  - candidate-outputs/figures-source/validation_*/validation-recipe.json and selected/manifest.json (inputs and hashes; per-inset correlations as diagnostics).
+  - planning/revised-thesis-structure.md: departure row 2026-12-17 (Appendix D added at the author's request).
+  - planning/open-questions.md: row "Does the Validation Camera appear in the thesis at all?" (resolved 2026-11-24, updated 2026-12-17).
   - planning/claim-tracker.md: row "ThorCam and Validation Camera comparisons…" (retired 2026-11-26).
-  - scripts/figure-preparation/README.md: required inputs ("Validation capture | Additional camera image for registration and common-field crop selection").
-  - candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/metadata/trio-recipe.json (and the three other selected recipes): validation point pairs, `validationRotationDegrees`, `validationTranslationXY`.
   - research-context/datasets-and-runs-broad.md: rows "July dense chicken validation" and "July sparse chicken validation" (`validate_rectification` workspaces, overlays, difference images).
   - research-context/method-notes/rectification-pipeline/end-to-end-pipeline-explanation.md: §11.3 (validation workspaces; an oracle used for selection is not independent).
   - supporting-material/defense/concepts.md: C-002, C-008.
-- **Concede or defend:** Concede that the one independent check of bead count and spacing was available and not reported, and that the reason is a decision, not a technical barrier. Defend that it is a reference for counts and relative spacing, not a ground truth for the reconstruction's geometry, and that the data are in hand.
+- **Concede or defend:** Concede that the comparison is by eye and supplementary, with no bead count or position-error metric, and that the registration lines the validation image up with the reconstruction ($G$ for all four figures, and for Figure D.1 a further scale fitted to $I_{\mathrm{rect}}$). Defend that it is shown for every scene, that the reconstruction never uses it, that a global transform cannot create agreement in counts or in arrangements within an inset, and that it is reported where it disagrees (Figure D.4).
 - **Traps:**
-  - Do not say the validation camera has no usable images, or that it could not be registered; it was registered for every figure.
-  - Do not call it ground truth without the caveats (other objective, sampling, excitation through the sample).
-  - Do not imply it was compared and agreed. Overlays and difference images exist in the archive for July captures, but no outcome is recorded; if you looked at them, say what you saw.
+  - Do not call it ground truth without the caveats (other objective, filter, exposure and focus, full aperture, excitation through the sample, uncharacterized slide).
+  - Do not say it was registered independently of the reconstruction (Q-064).
+  - Do not say Appendix D shows new results; it repeats the Chapter 5 scenes.
+  - Do not imply the July `validate_rectification` overlays were compared and agreed; no outcome from them is recorded. If you looked at them, say what you saw.
+  - Do not wait to be asked about Figure D.4: say that the validation image shows two beads there that $I_{\mathrm{rect}}$ does not separate (Q-063).
 - **Follow-ups:**
   - Did the validation camera guide the choice of parameters or scenes? The sweep code has an optional validation-oracle path (method note §11.3); the provenance of the four runs does not say whether it was used. Answer from your own record (T-005); if it was used, it is not independent evidence on those scenes.
-  - Is the validation image itself aberration-free? It images through the slide with a dry objective, and the slide's thickness is not recorded, so its own aberration is not characterized, nor is its effect on counting 2 µm beads at the view's resolution.
+  - Is the validation image itself aberration-free? It images through the slide with a dry objective, and the slide's thickness is not recorded, so its own aberration is not characterized. Some of its beads are out of focus (Figure D.2; Q-065).
+  - Why only in an appendix? Chapter 5 reports observations within its page budget, and the validation column is a reference for reading its figures, not a fourth result; Section 5.1 and every Chapter 5 caption point to it.
+  - Why was Figure D.1's scale refined, and against which image? Q-064.
 - **Status:** needs-author-evidence
 - **Tasks:** T-003, T-005
 - **Concepts:** C-008
-- **Text note:** Appendix C.1 says the validation images "are not used in this thesis", but the figure pipeline used them to register and crop the four Chapter 5 figures (`scripts/figure-preparation/README.md`, required inputs). "Not used in the evaluation" would be exact. Information only.
+- **Text note:** Appendix D's third paragraph says the validation image is moved "until its beads line up with those of the reconstruction", and the Figure D.1 caption says "registered to the reconstruction". The trio registration is to $G$; only Figure D.1's extra scale is fitted to $I_{\mathrm{rect}}$. Naming which image each step uses would pre-empt the circularity question (Q-064). Information only.
 - **Readiness:** not yet
 
 ### Q-003: Is the gain over a stopped-down microscope only the light?
@@ -811,6 +830,44 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Text note:** E-001: Section 3.6 (03_light_field_microscope.tex) says each view "resolves 2.58 µm"; with $\alpha\approx1.3$ the sampled resolution is about $2p\approx4~\mu$m (Appendix B.1). Suggested fix in `errors-found.md`.
 - **Readiness:** not yet
 
+### Q-064: Is Appendix D circular, since the validation image is registered to the reconstruction?
+
+- **Tier:** A
+- **Kind:** weakness
+- **Seats:** seed
+- **Question:** Appendix D says the validation image is scaled, rotated and shifted "until its beads line up with those of the reconstruction", and for Figure D.1 you refined its scale by 4.5% to best match $I_{\mathrm{rect}}$. If the reference is fitted to the result, what is left of the comparison?
+- **Variants:** none
+- **Trigger:** Appendix D, third paragraph (e_validation_comparison.tex): "we scale, rotate and shift it onto the pixel grid of the reconstruction until its beads line up with those of the reconstruction"; Figure D.1 caption: "registered to the reconstruction".
+- **Why it bites:** A reference tuned to the output cannot confirm the output. If the author cannot say which image each registration step used and what a global fit can and cannot hide, the whole appendix reads as self-confirming.
+- **Short answer:** The registration is one global transform per figure: a scale, a rotation and a shift for the whole field. The trio pipeline fits it to $G$, not to $I_{\mathrm{rect}}$: scale from matching bead pairs, rotation and shift by correlation with $G$. Only for Figure D.1 did I refine the scale by 4.5% and the shift by half a pixel against $I_{\mathrm{rect}}$, because that scene's downsample factor was 0.0734 against about 0.077 in the other three; their ratio, about 1.049, gives nearly the same correction without looking at $I_{\mathrm{rect}}$. A global transform cannot add a bead, remove one or rearrange beads inside an inset, so the counts and local arrangements are not fitted. What it can hide is a uniform scale, rotation or offset of $I_{\mathrm{rect}}$, and Appendix D says nothing about those.
+- **Full answer:** The trio registration (all four figures). The capture is oriented ($-90^\circ$ in the recipes), then downsampled by a factor estimated from matching bead pairs: 0.0734 (Figure D.1), 0.0771 (D.2), 0.0768 (D.3), 0.0773 (D.4). It is then rotated by the angle, from $-2^\circ$ to $2^\circ$ in steps of $0.25^\circ$, that best correlates with $G$, and shifted to the peak of the normalized cross-correlation with $G$ (`+triofig/preparePanels.m`). The transform is saved in each trio recipe and replayed unchanged; the same registration crops the Chapter 5 figures.
+
+  The Figure D.1 refinement. With the trio transform, the beads of D.1's upper insets were off by up to about four pixels, growing toward the field edge, the signature of a scale error. A grid search (scale 0.95 to 1.05 in steps of 0.005, shift in 0.5 px steps) maximizing the correlation of the whole common field with $I_{\mathrm{rect}}$ gave scale 1.045 and shift $(-0.5,0)$ px; the whole-field correlation rose from 0.457 to 0.630, and both insets then agree within 1 px (validation recipe note). The other three scenes have no refinement. The ratio of the factors, $0.077/0.0734\approx1.049$, predicts the same correction from the bead-pair calibration alone, so the refinement fixed the calibration of one scene rather than bending the reference toward the result. Refitting the scale against $G$ would show this directly (T-018).
+
+  What a global fit can and cannot do. Four numbers for the whole field (two for D.1's refinement) cannot create a bead in an inset, remove one, or change the arrangement of beads inside it: the counts and local spacings of Appendix D are not fitted. They can absorb any uniform scale, rotation or offset of $I_{\mathrm{rect}}$ relative to the sample, so Appendix D cannot test absolute geometry (Q-019).
+- **Evidence:**
+  - overleaf/main/e_validation_comparison.tex: Appendix D, third paragraph (registration); Figure D.1 caption.
+  - scripts/figure-preparation/+triofig/preparePanels.m (orientation, downsampling, rotation sweep and normalized cross-correlation against the global-stage average, or the saved transform).
+  - scripts/figure-preparation/validation_figure.m (`refineValidation`: scale about the crop center, then shift, validation column only).
+  - candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/validation-recipe.json (`validationRefinement`: scale 1.045, shift (-0.5, 0), search and correlation in its note).
+  - candidate-outputs/figures-source/17_6_dense6_eyedrop/trio-recipe.json and the three other trio recipes (`cameraPreparation.validation.downsampleFactor`; saved validation rotation and translation).
+  - research-context/result-provenance/fig_validation_eyedrop_dense6.yaml (registration and refinement recorded).
+- **Concede or defend:** Concede that the registration uses the reconstruction ($G$ for all four figures, $I_{\mathrm{rect}}$ for Figure D.1's refinement) and that Appendix D cannot detect a uniform scale, rotation or offset error of $I_{\mathrm{rect}}$. Defend that a global transform cannot create agreement in bead counts or in arrangements within an inset, which is all Appendix D claims, and that D.1's refinement matches the ratio of the calibration factors.
+- **Traps:**
+  - Do not say the validation image was registered independently of the reconstruction.
+  - Do not say every figure was refined; only Figure D.1 was.
+  - Do not quote the per-inset correlations of Figure D.1 as agreement: its scale was fitted by the same kind of correlation.
+  - Do not claim Appendix D validates absolute positions or distances across the field (Q-019).
+- **Follow-ups:**
+  - Why not register by bead centroids with a similarity transform? It would give a residual per bead, a distortion map; not done.
+  - Why register to $G$ and not to the conventional image? The conventional beads are coma-like arcs (Section 5.2), a poor target; $G$ has compact spots and is not produced by the local stage.
+  - What were the inset correlations? In all eight insets the final image correlates better with the validation image than $G$ does, for example 0.80 against 0.72 in the orange inset of Figure D.1 (manifests); diagnostics only, and D.1's are biased by its refinement.
+- **Status:** answerable
+- **Tasks:** T-018
+- **Concepts:** none
+- **Text note:** Appendix D's registration paragraph says only "until its beads line up with those of the reconstruction", and the Figure D.1 caption "registered to the reconstruction". Naming $G$ for the trio step and $I_{\mathrm{rect}}$ for D.1's refinement, with the factor ratio, would answer this question in the text. Information only.
+- **Readiness:** not yet
+
 ## Tier B
 
 ### Q-018: Board: the OTF of the averaged views against the full pupil
@@ -875,7 +932,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - audience (R-audience-09): Does $I_{rect}$ put each bead at its true position, or only make the views agree? Can a distance measured between two beads be trusted?
 - **Trigger:** Section 4.2 (04_image_reconstruction.tex): "The global stage finds one translation for each entire view, with the central view $V_{cc}$ as the reference." and "and that the central view is a suitable reference"; Abstract: "blur fluorescence images and displace their features".
 - **Why it bites:** The abstract says aberrations "displace" features, but the method measures only shifts between views. If the author cannot say whose geometry $I_{\mathrm{rect}}$ has, the examiner can argue that bead positions and distances in the results are uncontrolled, and that the conventional image, distorted the same way, cannot reveal it.
-- **Short answer:** Relative shifts cannot see what all views share. The global stage anchors the image to the central view only on average over the field. Locally, every view is matched to $G$, so $I_{\mathrm{rect}}$ puts each bead near the mean of its 49 view positions, roughly where the full-pupil mean tilt puts it. The field-varying part of that tilt stays as distortion. The validation camera could measure it; its images only register and crop the figures, and were not used as evidence.
+- **Short answer:** Relative shifts cannot see what all views share. The global stage anchors the image to the central view only on average over the field. Locally, every view is matched to $G$, so $I_{\mathrm{rect}}$ puts each bead near the mean of its 49 view positions, roughly where the full-pupil mean tilt puts it. The field-varying part of that tilt stays as distortion. Appendix D now shows the validation camera, which bypasses the sample, beside every figure: after one global scale, rotation and shift, its beads agree with $I_{\mathrm{rect}}$ to about a pixel or two in the insets, so the field-varying distortion is small there. That global fit absorbs any uniform scale, rotation or offset, so the common part stays unmeasured, and the full field was not measured.
 - **Full answer:** The model. View $k$ shows an emitter at $x$ at $x+s_k(x)$, with $s_k$ proportional to the mean wavefront slope over segment $k$ at that field point (C-003; Section 4.1).
 
   What is unobservable. Eq. 4.1 compares each view with $V_{cc}$ and Eq. 4.2 with $G$; both compare views with each other. Adding one $c(x)$ to every $s_k$ changes no difference between views and so no score (derived). The common part is the mean of $s_k$ over segments, which for equal segments is the mean slope over the whole pupil, the full-pupil tilt $T(x)$ (derived; intensity-weighted if views differ in brightness).
@@ -891,27 +948,30 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - The local stage does move features from their post-global positions, toward $G$ (Figure 4.2: mean local displacements $(-4.6,-4.5)$ and $(1.6,2.7)$ px). The new position is the mean view's, not proven true.
   - Depth parallax adds a defocus-like map and is confounded with the aberration (Q-020).
 
-  Measuring it. The validation camera looks from below the slide and collects fluorescence that does not cross the tissue (Appendix C.4), and the gel lies above the beads. Appendix C.1 says its images are "not used in this thesis"; in fact they register and crop the figures (Q-002). The validation point pairs and transforms saved by the trio pipeline already register them to $G$, so they are the existing route to comparing bead spacings in $I_{\mathrm{rect}}$ with an image that bypasses the sample, which would measure the residual distortion (T-003). Using the central view instead of $G$ as the local reference, an option of the implementation (method note §6), would keep the central view's own distortion instead of the mean.
+  Measuring it. Appendix D now shows the validation camera beside every Chapter 5 figure. It looks from below the slide and collects fluorescence that crosses neither the gel nor the tissue (Appendix C.4). It is registered by one global transform: a scale from bead point pairs, a rotation and shift by correlation with $G$, and for Figure D.1 a further scale (1.045) and shift fitted to $I_{\mathrm{rect}}$ over the whole field (Q-064). That fit absorbs whatever part of the distortion is a uniform scale, rotation or shift; the field-varying part would show as offsets between the validation beads and the reconstructed ones. By eye the inset beads agree to about a pixel or two (about 2 to 4 µm at $p\approx1.99$ µm), and for the Figure 5.3 pair the spacing is 9.2 px in the validation image against 9.1 px in $I_{\mathrm{rect}}$ (derived, Q-001). So in the insets the field-varying distortion is at most a pixel or two; over the full field it was not measured. A bead-by-bead fit of the validation image to $I_{\mathrm{rect}}$ by a similarity transform would turn the residuals into a distortion map; it was not done. Before Figure D.1's refinement, its upper insets were off by up to about four pixels, growing toward the field edge; that scene's downsample factor was 0.0734 against about 0.077 in the other three, so the offset is most simply a registration scale error, which a uniform rescaling removed (T-018 would confirm it without $I_{\mathrm{rect}}$). Using the central view instead of $G$ as the local reference, an option of the implementation (method note §6), would keep the central view's own distortion instead of the mean.
 - **Evidence:**
   - overleaf/main/04_image_reconstruction.tex: Section 4.1 (shifts from segment slopes); Section 4.2, Eqs. 4.1–4.3 ("with the central view $V_{cc}$ as the reference"; "the central view is a suitable reference"); Figure 4.2 caption (local stage uses $G$ including the selected view; mean local displacements).
   - overleaf/main/a_reconstruction_method.tex: Appendix A.1 (equal-weight mean; "each view also contributes to its own local reference"), A.2.
-  - overleaf/main/d_system_details.tex: Appendix C.1 (validation camera, "not used in this thesis"), C.4 (validation objective below the slide; fluorescence that does not cross the tissue; gel over the beads).
+  - overleaf/main/d_system_details.tex: Appendix C.1 (validation camera; its images appear only in Appendix D), C.4 (validation objective below the slide; fluorescence that does not cross the tissue; gel over the beads).
+  - overleaf/main/e_validation_comparison.tex: Appendix D (registration paragraph; Figures D.1 to D.4).
+  - research-context/result-provenance/fig_validation_eyedrop_dense6.yaml (Figure D.1 refinement: scale 1.045, shift (-0.5, 0) px, fitted to the final image; insets within 1 px after it).
   - overleaf/front/abstract.tex ("blur fluorescence images and displace their features").
   - candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/metadata/trio-recipe.json and the other three trio recipes (validation capture, rotation and translation used to register the figures).
   - research-context/method-notes/rectification-pipeline/end-to-end-pipeline-explanation.md: §6 (reference modes `global_average`, `center_view`).
   - supporting-material/defense/panel/merge-record.md (R-optics-11, R-evaluation-18 merged here).
   - supporting-material/defense/concepts.md: C-003, C-004, C-008.
-- **Concede or defend:** Concede that the method does not put beads at their true positions: the field-varying common tilt remains, its size is unmeasured, and the abstract's "displace" is answered only for the part that differs between views. Defend that this part is what blurs the average, that no self-referenced method can see the common part, and that the remaining distortion is roughly the one the conventional image already has.
+- **Concede or defend:** Concede that the method does not put beads at their true positions: the field-varying common tilt remains, it was checked only by eye in the insets of Appendix D, and any uniform part of it is absorbed by the registration and so unmeasured. The abstract's "displace" is answered only for the part that differs between views. Defend that this part is what blurs the average, that no self-referenced method can see the common part, that the remaining distortion is roughly the one the conventional image already has, and that in the insets the validation camera puts it at a pixel or two.
 - **Traps:**
   - Do not say $I_{\mathrm{rect}}$ keeps the central view's geometry; only the field-average offset comes from it.
   - Do not say registration to the conventional image validates bead positions; both carry roughly the same distortion.
   - Do not claim distances between beads are accurate; they are not measured.
+  - Do not say Appendix D shows that $I_{\mathrm{rect}}$ puts beads at their true positions: a global registration absorbs uniform scale, rotation and offset, and for Figure D.1 the scale was fitted to $I_{\mathrm{rect}}$.
 - **Follow-ups:**
-  - How large can the distortion be? Unknown; T-003 would measure relative spacings.
-  - Why were the validation images not used as evidence? Author fact (T-005(b)).
+  - How large can the distortion be? In the insets of Appendix D, a pixel or two by eye; over the full field, not measured.
+  - Why is the validation camera only a reference, compared by eye? Q-002; why it was left out earlier is an author fact (T-005(b)).
   - Would a mean-of-views reference be better than $V_{cc}$? The local stage already uses one in effect; the global anchor only sets a constant offset.
 - **Status:** needs-author-evidence
-- **Tasks:** T-003, T-005
+- **Tasks:** T-003, T-005, T-018
 - **Concepts:** C-008
 - **Text note:** Section 4.2 introduces $V_{cc}$ as "the reference" and closes on the assumption "that the central view is a suitable reference", but never says whose geometry $I_{rect}$ keeps; since the local stage uses $G$ as the reference for every aligned view, the central one included, it follows the mean over views, and saying so would block the reading that $I_{rect}$ inherits the central view's own field-varying displacement.
 - **Readiness:** not yet
@@ -1109,7 +1169,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 
   Sensitivity. Each image's segment was fitted through that image's own bead peaks after a local registration (provenance records), so a one-pixel registration error of the conventional image is absorbed by the fit. Moving the segment across the beads was not tested; none is recorded. The smallest separation resolved in $I_{\mathrm{rect}}$ was not measured; per-bead statistics would replace one hand-chosen pair (T-006).
 
-  The Figure 5.3 follow-up (R-evaluation-14): the conventional profile is one hump between $G$'s two peaks, so the profile alone cannot exclude that the reconstruction placed the beads apart; the validation camera would check the spacing (T-003; Q-019).
+  The Figure 5.3 follow-up (R-evaluation-14): the conventional profile is one hump between $G$'s two peaks, so the profile alone cannot exclude that the reconstruction placed the beads apart. Appendix D settles it: Figure D.3's validation image shows two beads there, 9.2 px apart against 9.1 px in $I_{\mathrm{rect}}$ and 8.8 px in $G$ (derived, Q-001), and that figure's registration is fitted to $G$, not to $I_{\mathrm{rect}}$. The reconstruction did not push them apart.
 - **Evidence:**
   - overleaf/main/05_results.tex: Section 5.2 (0.72, 0.60, 0.45, "hardly below the fainter bead itself"), Section 5.3 (two peaks about 9 pixels apart; 0.74 and 0.58), Figure 5.1 caption (each profile normalized to its own maximum).
   - overleaf/figures/ch05/profile-eyedrop-dense6.csv and overleaf/figures/ch05/profile-chicken-sparse.csv (plotted values).
@@ -1120,7 +1180,9 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - planning/claim-tracker.md: profile row (safe for these two segments; not field-wide).
   - supporting-material/defense/panel/merge-record.md (R-optics-18 misreading merged here).
   - supporting-material/defense/concepts.md: C-011, C-014.
-- **Concede or defend:** Concede that there is no formal criterion, that each figure has one hand-chosen segment, that the pairs are far above the resolution limit, and that sensitivity was not tested. Defend the narrow claim the text makes, a deeper dip along these segments, consistent with the insets, and that the raw peaks support the same reading.
+  - overleaf/main/e_validation_comparison.tex: Figure D.3 caption ("two beads where $I_{\mathrm{rect}}$ shows the two cores of the line profile").
+  - candidate-outputs/figures-source/validation_2_7_sparse_chicken/selected/assets/validation_zoom_2.png and local_zoom_2.png (the spacing).
+- **Concede or defend:** Concede that there is no formal criterion, that each figure has one hand-chosen segment, that the pairs are far above the resolution limit, and that sensitivity was not tested. Defend the narrow claim the text makes, a deeper dip along these segments, consistent with the insets, that the raw peaks support the same reading, and that for Figure 5.3 the validation camera shows the two beads at the same spacing.
 - **Traps:**
   - Do not compare 0.72 with the Rayleigh 0.73; it is measured against the brighter bead and the conventional pair is not resolved.
   - Do not call the profiles a resolution measurement.
@@ -1128,6 +1190,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Follow-ups:**
   - Why normalize at all? For display; the raw values are in the provenance files and tell the same story.
   - What is the smallest separation you resolve? Not measured (T-006).
+  - Did the reconstruction place the Figure 5.3 beads apart? No: the validation image shows the same two beads at the same spacing (Figure D.3).
 - **Status:** answerable
 - **Tasks:** T-006, T-003
 - **Concepts:** C-011
@@ -2057,6 +2120,44 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Text note:** none
 - **Readiness:** not yet
 
+### Q-063: Why does $I_{\mathrm{rect}}$ not separate the two beads of Figure D.4?
+
+- **Tier:** B
+- **Kind:** weakness
+- **Seats:** seed
+- **Question:** In Figure D.4 the validation camera shows two beads in the cyan inset, where $I_{\mathrm{rect}}$ shows one compact center, and Section 5.3 calls them isolated beads. Did the reconstruction fail there, and what is the smallest separation it resolves?
+- **Variants:** none
+- **Trigger:** Figure D.4 caption (e_validation_comparison.tex): "The cyan inset shows two beads close together, which $I_{\mathrm{rect}}$ does not separate: it shows them as one compact center."; Section 5.3 (05_results.tex): "leaves the isolated beads above it diffuse. $I_{\mathrm{rect}}$ gives these beads compact centers (orange insets, and the cyan inset of the second sample)".
+- **Why it bites:** It is the one place where the reference disagrees with the reconstruction, and Chapter 5 presents that inset as a success. The examiner can ask whether "compact center" hides a merged pair, and how many other spots are pairs.
+- **Short answer:** It is the resolution limit, not a misalignment. The two beads are about 3.25 px of the reconstruction grid apart in the validation image, about 6.5 µm. A view resolves about 4 µm with our pixels, the average is no sharper than one view, and in tissue the views keep a residual halo, so two unequal beads 6.5 µm apart merge. The reconstruction gathers them into one compact center on the pair, not into a diffuse blob. The validation camera separates them because it uses the full aperture. I report the disagreement in the Figure D.4 caption, and Section 5.3 no longer calls them isolated beads (E-002).
+- **Full answer:** The measurement (derived 2026-12-18). In the exported cyan inset of Figure D.4, upsampled four times by nearest neighbour, the two brightest local maxima of the validation image are 13 upsampled pixels apart: 3.25 px of the reconstruction grid, about 6.5 µm at $p\approx1.99$ µm (the provenance records note that the object-space pixel size is not confirmed). The fainter is about 0.63 of the brighter (display-mapped values, linear window). In $I_{\mathrm{rect}}$ the main peak lies within a pixel of the brighter validation bead, with a shoulder toward the fainter one; by eye it is one spot.
+
+  Why they merge. A view's optical resolution is 2.58 µm, but sampled at $\alpha\approx1.3$ its pixels limit it to about $2p\approx4$ µm (Appendix B.1; C-011; E-001). Averaging aligned views recovers no lost spatial frequency, so $I_{\mathrm{rect}}$ is no sharper than one view (Section 6.2: "Its resolution is that of a view, $N$ times coarser than the diffraction limit of the full objective"). In tissue each view also keeps the blur that shifts do not remove, the halo of Section 5.3. Two 2 µm beads 6.5 µm apart, one brighter, then give one elongated center. The validation camera uses the full aperture, $N=7$ times finer optically (Section 3.3), and separates them.
+
+  What it says about the method. The local stage aligns views; it does not raise resolution above a view's. Figure D.4 shows roughly where merging starts in tissue. Nothing points to misplacement: the merged spot sits on the pair.
+- **Evidence:**
+  - overleaf/main/e_validation_comparison.tex: Figure D.4 caption.
+  - overleaf/main/05_results.tex: Section 5.3 ("the isolated beads above it"; "compact centers (orange insets, and the cyan inset of the second sample)").
+  - overleaf/main/06_discussion_and_conclusions.tex: Section 6.2 ("Its resolution is that of a view").
+  - overleaf/main/b_derivations.tex: Appendix B.1 (about $2p\approx4$ µm).
+  - candidate-outputs/figures-source/validation_13_7_dense_chicken/selected/assets/validation_zoom_2.png and local_zoom_2.png (the measurement; zoom ROI and 4x upsampling in candidate-outputs/figures-source/13_7_dense_chicken/trio-recipe.json).
+  - research-context/result-provenance/fig_validation_chicken_dense.yaml.
+  - supporting-material/defense/errors-found.md: E-001, E-002.
+- **Concede or defend:** Concede that $I_{\mathrm{rect}}$ does not separate beads about 6.5 µm apart in this tissue field, and that Section 5.3 called them isolated beads until 2026-12-18. Defend that this is the expected view-resolution limit, not a failure of alignment: the merged center sits on the pair, and the thesis claims no resolution beyond a view's.
+- **Traps:**
+  - Do not say the pair is resolved, or that other parameters would resolve it; no run tested that.
+  - Do not quote 2.58 µm as the view's resolution (E-001).
+  - Do not blame the registration of the validation image: the main peak of $I_{\mathrm{rect}}$ sits within a pixel of the brighter bead.
+- **Follow-ups:**
+  - What is the smallest separation you do resolve? Not measured; the profiled pairs are about 9.5 and 18 µm apart (Q-024).
+  - Are other spots of Chapter 5 merged pairs? Possibly, below about 6 µm; only the insets were compared with the validation image.
+  - Would a deconvolution of the average separate them? Not tried; it would need a PSF, which the method avoids (Section 6.2).
+- **Status:** answerable
+- **Tasks:** none
+- **Concepts:** C-011
+- **Text note:** Section 5.3 says $G$ "leaves the isolated beads above it diffuse" and that $I_{\mathrm{rect}}$ "gives these beads compact centers (orange insets, and the cyan inset of the second sample)", but Figure D.4 shows that the cyan inset holds two close beads. Recorded as E-002; fixed 2026-12-18 ("isolated" removed).
+- **Readiness:** not yet
+
 ## Tier C
 
 ### Q-049: Thresholding at a fraction of each image's maximum
@@ -2483,12 +2584,13 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - literature/notes/liu-2018-lattice-light-sheet-adaptive-optics.md (p. 1: independent AO for excitation and detection).
   - supporting-material/defense/concepts.md: C-002.
   - supporting-material/defense/author-tasks.md: T-003.
+  - overleaf/main/e_validation_comparison.tex: Appendix D (validation images of all four scenes; a reference for positions and counts, not brightness).
 - **Concede or defend:** Concede that the excitation was not characterized, that brightness variation is not separated from detection effects, and that the time between the two captures is not recorded. Defend that in wide-field imaging the excitation cannot blur a bead, and that all 49 views and, if nothing moved, both captures share the same excitation.
 - **Traps:**
   - Do not present the confocal PSF product as taken from the repository's sources.
   - Do not say the excitation is uniform; only a design disc is recorded (Q-060).
 - **Follow-ups:**
-  - Could you see the excitation pattern? The validation camera below the slide records fluorescence that does not cross the tissue but is excited through it (Appendix C.4), so its bead brightnesses show the excitation without the detection aberration (reasoning; T-003).
+  - Could you see the excitation pattern? The validation camera below the slide records fluorescence that does not cross the tissue but is excited through it (Appendix C.4), so its bead brightnesses show the excitation without the detection aberration (reasoning). Its images are now beside every Chapter 5 figure in Appendix D; their brightness was not analysed.
   - Does the gel scene have the same issue? The drop lies over the beads (Appendix C.4); if the shared objective sits above it, as for the chicken, the excitation crosses the drop too (reasoning).
 - **Status:** answerable
 - **Tasks:** T-003
@@ -2615,5 +2717,36 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Status:** answerable
 - **Tasks:** none
 - **Concepts:** C-006
+- **Text note:** none
+- **Readiness:** not yet
+
+### Q-065: Why are some validation beads faint discs?
+
+- **Tier:** C
+- **Kind:** concept
+- **Seats:** seed
+- **Question:** In Figure D.2 some beads of the validation image appear as faint discs, not points. If the validation camera sees the beads without the aberrating layer, why are they blurred, and does that weaken it as a reference?
+- **Variants:** none
+- **Trigger:** Figure D.2 caption (e_validation_comparison.tex): "Some beads of the validation image appear as faint discs, probably because they lie outside the focus of the validation objective."
+- **Why it bites:** Appendix D presents the validation image as showing the bead layout "with little aberration"; blurred beads in it invite the question whether it is a reliable reference, and the caption's "probably" shows the cause is not established.
+- **Short answer:** Most likely defocus. The validation objective is focused on its own, and the full aperture of a 0.75 NA objective has a shallow focus, about $\lambda/(2NA^2)\approx0.5$ µm (Eq. 3.1), so a bead slightly off its focal plane spreads into a disc. A view of the light field has $N^2=49$ times that axial range (Section 3.3), so the same bead stays compact in $G$ and $I_{\mathrm{rect}}$. For counting and positions a defocused bead still marks its place at the disc center; the validation image is a reference for those, not for shape.
+- **Full answer:** Focus. The validation capture of this field is named `_1kus_closest`, and the acquisition folder also holds `_far` and `_closer` captures of the same field (data root `16_6_26/validation/1to40/`), so its focus was set by eye among several positions; the chosen one is not recorded as best for all beads. Why some beads would sit off the plane is not established: the beads are dried on the slide, but some may lie in the gel above it or on a tilted slide (reasoning, not observed).
+
+  Why the light field is not affected. $\mathrm{Range}_{z,o}=\lambda/(2NA^2)$ for the full aperture (Eq. 3.1), and a view's axial range is $N^2$ times larger (Section 3.3), about 22 µm at $N=7$ (derived). Defocus of a micrometre spreads a full-aperture image but barely changes a view.
+
+  What it means for Appendix D. A defocused bead is dim and wide but centred where the bead is, so counts and positions remain readable; brightness and shape are not compared (Appendix D, second paragraph).
+- **Evidence:**
+  - overleaf/main/e_validation_comparison.tex: Figure D.2 caption; second paragraph ("a reference for the positions and the number of beads, not for their shape or brightness: it has its own filter, exposure and focus").
+  - overleaf/main/03_light_field_microscope.tex: Eq. 3.1 (axial range of the conventional microscope), Section 3.3 ($N^2$ axial range of a view).
+  - research-context/result-provenance/fig_validation_eyedrop_dense7.yaml (validation capture `beads_2um_dense7_eyedrop_1kus_closest.tiff`); data root `16_6_26/validation/1to40/` (also `_far` and `_closer` captures of the field).
+- **Concede or defend:** Concede that the cause is inferred, not shown, and that the validation focus was set by eye. Defend that defocus changes the size, not the center, of a bead, so the reference still serves for counts and positions.
+- **Traps:**
+  - Do not say the validation image is aberration-free; its slide and focus are not characterized.
+  - Do not say the discs are beads at another depth as a fact.
+- **Follow-ups:**
+  - Would a focus stack of the validation camera help? It would show whether the discs come into focus at another plane; the `_far` and `_closer` captures may already show it, and were not compared.
+- **Status:** answerable
+- **Tasks:** none
+- **Concepts:** none
 - **Text note:** none
 - **Readiness:** not yet

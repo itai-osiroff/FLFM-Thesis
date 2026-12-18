@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-14
+> **Reviewed:** 2026-12-18 (Appendix D update record); 2026-12-14
 
 ## Purpose
 
@@ -209,3 +209,7 @@ Optional, when the committee's names become known: give each seat the relevant p
 - Build: `cd overleaf && latexmk thesis`; `thesis.log` reports `Output written on thesis.pdf (69 pages)`. Copy at `build/defense-panel/thesis.pdf` (Git-ignored).
 - Talk outline: the `## The talk` section (with "Backup slides") of `docs/superpowers/specs/2026-12-06-seminar-talk-design.md` (approved 2026-12-06, last reviewed 2026-12-09), copied to `build/defense-panel/talk-outline.md`. The slides are not built yet.
 - Final counts (checker output, 2026-12-14): 62 questions (tier A 18, B 30, C 14), 14 concepts, 17 author tasks (T-001 to T-017), 1 confirmed thesis error (E-001), 155 raw panel questions, all merged. No answer field is pending.
+
+## Update record
+
+- 2026-12-18, Appendix D (validation-camera comparison, added 2026-12-17; working tree, not yet committed at the time of the update). Q-001 and Q-002 rewritten around the validation images (Q-002 retitled), Q-019 and Q-024 updated, Q-059 pointed to Appendix D. New entries: Q-064 (tier A, registration and circularity), Q-063 (tier B, the unresolved pair of Figure D.4), Q-065 (tier C, defocused validation beads), T-018 (refit Figure D.1's scale against $G$), E-002 (Section 5.3 calls the Figure D.4 pair "isolated beads"). T-003 closed as done. Spacings quoted in Q-001, Q-024 and Q-063 were measured on the exported inset images (two brightest local maxima). Checker: 65 questions (tier A 19, B 31, C 15), 14 concepts, 18 author tasks, 2 confirmed thesis errors, 155 raw panel questions; no answer field pending.

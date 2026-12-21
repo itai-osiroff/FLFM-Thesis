@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-18 (Appendix D: Q-001, Q-002, Q-019, Q-024, Q-059 updated; Q-063 to Q-065 added); 2026-12-14
+> **Reviewed:** 2026-12-21 (Q-003: two baselines, two gains; in-band SNR; 3D follow-up, linked from Q-020); 2026-12-18 (Appendix D: Q-001, Q-002, Q-019, Q-024, Q-059 updated; Q-063 to Q-065 added); 2026-12-14
 
 Ranked question entries; the format is in `README.md`. Merged from the 155 raw panel questions (`panel/`, fate of each in `panel/merge-record.md`) and verified against the thesis at commit `8959915`. Tiers rank likelihood times damage: A likely and costly if answered badly, B plausible or likely but easy, C unlikely or mostly a knowledge test. All answer fields are drafted; none is `pending`.
 
@@ -128,16 +128,21 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - seed (R-seed-03): A microscope stopped down to $NA_{view}\approx0.1$ has the same resolution and little aberration blur; is the gain over it only the $N^2$ light?
 - **Trigger:** Section 5.1 (05_results.tex): "We compare each reconstruction with this conventional image, registered to it."; Figure 5.1 caption (fig:trio-eyedrop-dense6, PDF p. 32): "the conventional image, downsampled and registered to the reconstruction"; talk outline, slide 2: "These 2 µm beads should look like dots."
 - **Why it bites:** It questions what the method adds at all. Each view already has $NA_{view}\approx0.1$ and so little aberration blur; if the central view alone looks like $I_{\mathrm{rect}}$, the gain is light, not correction, and the comparison with a full-NA image downsampled to 2 µm pixels flatters the method.
-- **Short answer:** In sharpness, no: the best $I_{\mathrm{rect}}$ can reach is the sharpness of one view, the same as a microscope stopped down to $NA_{view}$; the thesis says the resolution is that of a view. The gain is light at that resolution, from one capture: the views inside the $7\times7$ grid cover about 42 times the pupil area of the central view, so a stopped-down microscope would need that much longer exposure for the same signal. I did not show the central view or the unaligned mean next to $G$ and $I_{\mathrm{rect}}$, and I should have; those are the fair baselines.
+- **Short answer:** In sharpness, no: the best $I_{\mathrm{rect}}$ can reach is the sharpness of one view, the same as a microscope stopped down to $NA_{view}$; the thesis says the resolution is that of a view. The two baselines show two different gains. Against the stopped-down microscope or the central view the gain is light, not sharpness: the views inside the $7\times7$ grid cover about 42 times the pupil area of the central view, so a stopped-down microscope would need that much longer exposure for the same signal. Against the conventional image the gain is sharpness, not light: it collects the same photons, but those from the outer segments land in the wrong place. Only the aligned average has both, and the alignment is what turns the outer segments' light into signal instead of blur. I did not show the central view or the unaligned mean next to $G$ and $I_{\mathrm{rect}}$, and I should have; those are the fair baselines for the light.
 - **Full answer:** Resolution. Each view is a conventional microscope of aperture $NA_{view}$ (Section 3.3), and averaging recovers no spatial frequencies beyond a view's (Section 6.2; C-005). So $I_{\mathrm{rect}}$ cannot be sharper than one unaberrated view, and a microscope stopped down to $NA_{view}\approx0.1$ has the same limit. The thesis does not claim otherwise.
 
   Light. A stopped-down microscope uses one segment of the pupil; the FLFM records all of them at once. The pupil image is 22.5 mm across and the $7\times7$ grid 21 mm, so the views inside the grid cover about $381~\text{mm}^2$, about 42 times one 3 mm segment (derived from Appendices B.2 and C.1; a pupil-area count, ignoring the vignetting of Appendix C.2 and the dimmer edge views). At shot noise that is about $\sqrt{42}\approx6.5$ times the signal-to-noise ratio of the central view at the same exposure (derived). Aligning first is what lets the outer views add to the central one without blurring it. That is the gain, and it matters for the short exposures used (680 µs under gel, Table C.2).
+
+  Why the light is information, not only brightness. A view's OTF is the autocorrelation of its segment, the same disc centred at zero frequency wherever the segment sits; the segment's position adds only a linear phase, the tilt, which is the shift (C-005). Once the shifts are removed, every view is an independent noisy measurement of the same band, and averaging raises the signal-to-noise ratio at every frequency in it. Near the view's cutoff, where the OTF is small and a single short exposure leaves those frequencies in the noise, this can make detail usable that one view cannot show: the cutoff is unchanged, but the practical resolution within it can improve (derived; not measured in the thesis).
+
+  Two baselines, two gains. The stopped-down microscope has the view's sharpness and one segment's light; the conventional image has all the light and the full-pupil blur, since its outer-segment photons are displaced by their own tilts (Section 4.1, aberrations as shifts). The aligned average has the view's sharpness and the light of the whole grid. So against the first the gain is light, and against the second it is sharpness. What neither the FLFM nor the alignment recovers is the band above the view's cutoff: it comes from interference between segments, which the views never record (C-005).
 
   Aberration. Each view still carries its own segment's tilt, which varies across the field, so the central view alone is a sharp but warped image, displaced by its own segment's tilt field; $I_{\mathrm{rect}}$ keeps the mean geometry of the views instead (C-008). Neither is the true geometry.
 
   Baselines. The conventional image is what the same microscope gives at full NA, so it shows what a user would otherwise record, but it is a separate capture, downsampled to the 1.99 µm grid (Q-015). The central view and the plain mean of the unaligned views share the capture with $G$ and $I_{\mathrm{rect}}$ and are the fairer comparison; neither is shown (T-001). Ng and Hanrahan compared their light-field correction with a reduced-aperture image of comparable light-gathering power, the same kind of baseline. An iris closed to NA 0.1 would add the same comparison with a second capture.
 - **Evidence:**
   - overleaf/main/03_light_field_microscope.tex: Section 3.3 (each view a conventional microscope of aperture $NA_{view}$), Section 3.6 ($NA_{view}\approx0.1$).
+  - overleaf/main/04_image_reconstruction.tex: Section 4.1 (aberrations as shifts; the full-aperture image as the sum of shifted views).
   - overleaf/main/06_discussion_and_conclusions.tex: Section 6.2 ("Its resolution is that of a view … averaging recovers no lost spatial frequencies").
   - overleaf/main/b_derivations.tex: Appendix B.2 (22.5 mm pupil image, 3 mm pitch, ratio 7.5).
   - overleaf/main/d_system_details.tex: Appendix C.2 (vignetting), Appendix C.5 ($7\times7$ grid), Table C.2 (680 µs, 24 ms).
@@ -146,10 +151,13 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - supporting-material/defense/concepts.md: C-005, C-008.
 - **Concede or defend:** Concede that the sharpness gain over a stopped-down microscope is nil by construction, and that the central view and the unaligned mean are not shown. Defend the light: the full aperture's photons at the view's resolution from one exposure, which a stopped-down microscope cannot have.
 - **Traps:**
-  - Do not claim $I_{\mathrm{rect}}$ is sharper than a perfect view, or that averaging improves resolution.
+  - Do not claim $I_{\mathrm{rect}}$ is sharper than a perfect view, or that averaging raises the resolution limit; it can only make frequencies below the view's cutoff stand out of the noise.
   - Do not quote "49 times the light": the corner views are dark and the edge views dimmer (Figure 3.4 caption) and partial (Appendix B.2); the pupil-area count is about 42, and no photon ratio was measured.
   - Do not say the conventional image is the right baseline for resolution; it is the baseline for what a user would otherwise record.
+  - Do not present the in-band SNR gain as a result: no SNR was measured and no central view at matched exposure is shown (T-001). It is the reason for the method, not evidence for it.
 - **Follow-ups:**
+  - Are the outer segments then only extra photons? For the 2D image, yes: after alignment they measure the same band as the central view. Their shifts carry more (the wavefront slope at each segment, and parallax in a 3D sample), but the method uses that only to align and then averages it away (C-008).
+  - Is the light all a stopped-down microscope lacks? For the 2D scenes of Chapter 5, yes. It also lacks the other perspectives: one view has no parallax, so it cannot separate depths, while one FLFM capture separates about $N$ depth planes (Section 6.3; Q-020). Joint 3D reconstruction and aberration correction is future work and not shown here.
   - Then why not simply use a stopped-down microscope with a longer exposure? Because the exposure is what the single capture is for: dynamics and photobleaching. That argument is not tested in the thesis, which has no moving sample (Q-004).
   - How much of the improvement from the conventional image to $G$ is the small aperture alone? Not measured; the central view beside $G$ would show it (T-001).
 - **Status:** needs-author-evidence
@@ -1013,6 +1021,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Follow-ups:**
   - How would you test it? Beads at two known depths; none recorded.
   - Does a fiducial break the single-capture claim? No, if it is in the same capture; it adds a sample requirement.
+  - Why not a stopped-down microscope instead? It has one perspective and no parallax, so it cannot separate depths; see Q-003 (two baselines, and 3D as what the single capture adds beyond light).
 - **Status:** answerable
 - **Tasks:** none
 - **Concepts:** C-006, C-008

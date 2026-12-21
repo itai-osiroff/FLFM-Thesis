@@ -1,0 +1,246 @@
+% System schematic of our FLFM, Appendix C (fig:app-system), placed
+% 2026-12-21 at the author's request. Style after Chung et al. 2019 (Optica
+% 6, 647, Fig. 1) for panel (a) and the inset of Guo et al. 2019 (Opt.
+% Express 27, 25573, Fig. 1a) for panel (b). Values from
+% main/d_system_details.tex and Chapter 3 (B1). Working copy and history:
+% candidate-outputs/schematics/flfm-system-chung-guo/ (keep the two in sync).
+% Uses only arrows.meta, loaded by misc/my-general.tex.
+%
+% The path is unfolded (author, 2026-12-21: folding adds nothing), so the
+% dichroic and the flip mirror only mark where a beam joins or leaves; on the
+% bench the short-pass dichroic transmits the excitation and reflects the
+% emission. Not to scale; 7 lenslets drawn across the pupil image (the bench
+% fits 7.5).
+\definecolor{fsEmit}{RGB}{46,139,87}      % emission (515 nm)
+\definecolor{fsExc}{RGB}{0,114,178}       % excitation (488 nm)
+\definecolor{fsView}{RGB}{230,140,0}      % views, as in the Chapter 3 figures
+\definecolor{fsNear}{RGB}{213,94,0}       % panel (b): -dz
+\definecolor{fsFar}{RGB}{0,114,178}       % panel (b): +dz
+\begin{tikzpicture}[
+    x=1cm,y=1cm,
+    font=\footnotesize,
+    name/.style={font=\footnotesize,text=black!85,inner sep=1pt,align=center},
+    val/.style={font=\scriptsize,text=black!70,inner sep=1pt,align=center},
+    panel/.style={font=\normalsize\bfseries,inner sep=0pt},
+    lensel/.style={draw=black!60,fill=fsExc!7,line width=0.5pt},
+    axisl/.style={draw=black!25,line width=0.4pt},
+    plane/.style={draw=black!40,dash pattern=on 2.5pt off 1.8pt,line width=0.45pt},
+    emit/.style={fill=fsEmit,fill opacity=0.17,draw=none},
+    emitedge/.style={draw=fsEmit!80!black,line width=0.35pt},
+    excite/.style={fill=fsExc,fill opacity=0.16,draw=none},
+    side/.style={fill=black,fill opacity=0.06,draw=none},
+    barrel/.style={draw=black!40,fill=black!5,line width=0.45pt,rounded corners=1.5pt},
+    relayray/.style={draw=fsEmit!70!black,line width=0.35pt},
+    span/.style={{Bar[width=1.5mm]}-{Bar[width=1.5mm]},draw=black!50,line width=0.4pt},
+    bracket/.style={draw=black!50,line width=0.45pt}
+]
+% ================================================================ (a)
+% ---- geometry (cm; not to scale) ----
+% sample 0 | objective 0.9 | back pupil 1.5 | dichroic 2.6 | tube lens 3.8
+% | native image plane 5.2 | Fourier lens 7.2 | filters 7.55 | flip mirror 8.9
+% | MLA 10.4 | lenslet focal plane 11.3 | relay lenses 12.6, 14.5 | sensor
+\def\xo{0.9}  \def\xp{1.5}  \def\xd{2.6}  \def\xt{3.8}  \def\xn{5.2}
+\def\xf{7.2}  \def\xe{7.55} \def\xfm{8.9} \def\xm{10.4} \def\xq{11.3}
+\def\fa{1.3}  \def\fb{0.6}                    % camera relay (bench ratio 0.375; drawn wider)
+\pgfmathsetmacro{\xa}{\xq+\fa}
+\pgfmathsetmacro{\xr}{\xa+\fa}
+\pgfmathsetmacro{\xb}{\xr+\fb}
+\pgfmathsetmacro{\xs}{\xb+\fb}
+\pgfmathsetmacro{\mc}{\fb/\fa}
+\def\hp{0.5}                                  % half pupil (collimated beam)
+\def\hq{1.1}                                  % half pupil image at the MLA
+\pgfmathsetmacro{\dm}{2*\hq/7}                % lenslet pitch, 7 across
+\def\yn{1.62}                                 % row of names above the path
+\def\yl{-1.55}                                % row of names below the path
+
+% optical axis
+\draw[axisl] (-3.0,0) -- (\xs+0.35,0);
+
+% ---- validation path (left of the sample, gray) ----
+\def\xvo{-0.9} \def\xvl{-2.0} \def\xvc{-2.7}
+\fill[side] (0,0) -- (\xvo,\hp) -- (\xvl,\hp) -- (\xvc,0) -- (\xvl,-\hp) -- (\xvo,-\hp) -- cycle;
+\draw[barrel,draw=black!25,fill=black!3]
+    (\xvo+0.35,-0.42) -- (\xvo-0.6,-0.75) -- (\xvo-0.6,0.75) -- (\xvo+0.35,0.42) -- cycle;
+\draw[lensel,draw=black!40,fill=black!3] (\xvo,0) ellipse (0.07 and 0.55);
+\draw[lensel,draw=black!40,fill=black!3] (\xvl,0) ellipse (0.07 and 0.68);
+\fill[black!30] (\xvc-0.1,-0.42) rectangle (\xvc,0.42);
+\node[val,anchor=south] at (\xvl,0.72) {100~mm};
+\node[val,anchor=north,text=black!60] at (-1.75,\yl+0.35)
+    {validation objective\\and camera\\(reference only)};
+
+% ---- emission beam of one on-axis emitter ----
+\fill[emit] (0,0) -- (\xo,\hp) -- (\xt,\hp) -- (\xn,0) -- (\xf,\hq) -- (\xm,\hq)
+    -- (\xm,-\hq) -- (\xf,-\hq) -- (\xn,0) -- (\xt,-\hp) -- (\xo,-\hp) -- cycle;
+\draw[emitedge] (0,0) -- (\xo,\hp) -- (\xt,\hp) -- (\xn,0) -- (\xf,\hq) -- (\xm,\hq);
+\draw[emitedge] (0,0) -- (\xo,-\hp) -- (\xt,-\hp) -- (\xn,0) -- (\xf,-\hq) -- (\xm,-\hq);
+% each lenslet focuses its part of the pupil to a spot: one view
+\foreach \k in {-3,...,3} {
+    \pgfmathsetmacro{\yc}{\k*\dm}
+    \fill[emit] (\xm,{\yc-0.5*\dm}) -- (\xq,\yc) -- (\xm,{\yc+0.5*\dm}) -- cycle;
+}
+% camera relay: each view is imaged, inverted and demagnified, onto the sensor
+\foreach \k in {-3,...,3} {
+    \draw[relayray] (\xq,{\k*\dm}) -- (\xa,{\k*\dm}) -- (\xr,0)
+        -- (\xb,{-\k*\dm*\mc}) -- (\xs,{-\k*\dm*\mc});
+}
+
+% ---- sample ----
+\draw[draw=black!35,fill=black!8,line width=0.35pt] (-0.06,-0.95) rectangle (0.06,0.95);
+\foreach \y in {-0.7,-0.38,0,0.3,0.66} {\fill[fsEmit!80!black] (0.0,\y) circle (0.032);}
+
+% ---- excitation (488 nm), joining at the dichroic ----
+\fill[excite] (\xd-0.11,2.95) -- (\xd+0.11,2.95) -- (\xd+0.11,0.11) -- (\xo,0.11)
+    -- (\xo,-0.11) -- (\xd-0.11,-0.11) -- cycle;
+\draw[draw=black!55,fill=black!15,line width=0.4pt,rounded corners=1.5pt]
+    (\xd-0.28,2.95) rectangle (\xd+0.28,3.3);
+\draw[draw=black!50,fill=fsExc!20,line width=0.4pt] (\xd-0.22,2.56) rectangle (\xd+0.22,2.63);
+\draw[lensel] (\xd,2.2) ellipse (0.26 and 0.055);
+\node[name,anchor=west] at (\xd+0.38,3.12) {488~nm laser};
+\node[val,anchor=west] at (\xd+0.38,2.6) {line filter};
+\node[val,anchor=west] at (\xd+0.38,2.2) {250~mm lens};
+\draw[draw=fsExc!60!black,line width=1.1pt,line cap=round] (\xd-0.5,-0.5) -- (\xd+0.5,0.5);
+
+% ---- planes ----
+\draw[plane] (\xp,-1.0) -- (\xp,1.0);
+\draw[plane] (\xn,-1.25) -- (\xn,1.25);
+\draw[plane] (\xq,-1.4) -- (\xq,1.4);
+
+% ---- objective (tapered barrel around its back pupil) and lenses ----
+\draw[barrel,fill opacity=0.7]
+    (\xo-0.35,-0.42) -- (\xp+0.12,-0.78) -- (\xp+0.12,0.78) -- (\xo-0.35,0.42) -- cycle;
+\draw[lensel] (\xo,0) ellipse (0.07 and 0.56);
+\draw[lensel] (\xt,0) ellipse (0.09 and 0.82);
+\draw[lensel] (\xf,0) ellipse (0.11 and 1.42);
+\draw[lensel] (\xa,0) ellipse (0.1 and 1.2);
+\draw[lensel] (\xb,0) ellipse (0.08 and 0.75);
+% field stop at the native image plane
+\draw[draw=black!70,line width=1.1pt] (\xn,0.5) -- (\xn,1.0);
+\draw[draw=black!70,line width=1.1pt] (\xn,-0.5) -- (\xn,-1.0);
+% emission filters
+\foreach \dx in {0,0.12} {
+    \draw[draw=black!45,fill=fsEmit!18,line width=0.4pt] (\xe+\dx,-1.28) rectangle (\xe+\dx+0.06,1.28);
+}
+% flip mirror (out of the path for light-field captures) and the conventional camera
+\draw[draw=black!55,dash pattern=on 4pt off 2.5pt,line width=0.7pt] (\xfm-1.12,-1.12) -- (\xfm+1.12,1.12);
+\draw[draw=black!45,dash pattern=on 4pt off 2.5pt,line width=0.45pt,-{Stealth[length=1.6mm]}]
+    (\xfm,0) -- (\xfm,2.42);
+\draw[lensel] (\xfm,1.98) ellipse (0.28 and 0.055);
+\fill[black!30] (\xfm-0.32,2.45) rectangle (\xfm+0.32,2.58);
+\node[name,anchor=south] at (\xfm,2.62) {conventional camera\\[-1pt]\textcolor{black!70}{\scriptsize 300~mm lens; flip mirror in}};
+% name written along the mirror, on its lower-right side
+\node[name,rotate=45,fill=white,fill opacity=0.75,text opacity=1,inner sep=1.2pt]
+    at ({\xfm-0.32+0.17},{-0.32-0.17}) {flip mirror};
+% microlens array
+\foreach \k in {-3,...,3} {
+    \draw[draw=black!65,fill=black!6,line width=0.45pt]
+        (\xm-0.055,{\k*\dm-0.5*\dm}) rectangle (\xm+0.055,{\k*\dm+0.5*\dm});
+}
+% views in the lenslet focal plane, and on the sensor
+\foreach \k in {-3,...,3} {\fill[fsView] (\xq,{\k*\dm}) circle (0.038);}
+\draw[draw=black!65,fill=black!12,line width=0.5pt] (\xs,-0.62) rectangle (\xs+0.11,0.62);
+\foreach \k in {-3,...,3} {\fill[fsView] (\xs-0.03,{-\k*\dm*\mc}) circle (0.03);}
+
+% ---- names, above ----
+\node[name,anchor=south] at (-0.3,\yn-0.55) {sample};
+\node[name,anchor=south] at (\xo+0.62,\yn-0.55) {objective\\[-1pt]\textcolor{black!70}{\scriptsize $40\times$, $NA$ 0.75}};
+\node[name,anchor=south] at (\xn,\yn-0.25) {native\\image plane};
+\node[name,anchor=south] at (\xf,\yn) {Fourier lens\\[-1pt]\textcolor{black!70}{\scriptsize 750~mm}};
+\node[name,anchor=north] at (\xm,\yl) {MLA\\[-1pt]\textcolor{black!70}{\scriptsize 3~mm, 55~mm}};
+\node[val,anchor=south] at (\xa,\yn-0.35) {400~mm};
+\node[val,anchor=south] at (\xb,\yn-0.75) {150~mm};
+\node[name,anchor=north] at (\xs+0.05,-0.72) {sensor};
+% ---- names, below ----
+\node[name,anchor=north] at (\xp-0.2,\yl+0.45) {back\\pupil};
+\node[name,anchor=north] at (\xd+0.1,\yl+0.45) {dichroic\\[-1pt]\textcolor{black!70}{\scriptsize SP 490~nm}};
+\node[name,anchor=north] at (\xt+0.4,\yl+0.45) {tube lens\\[-1pt]\textcolor{black!70}{\scriptsize 250~mm}};
+\node[name,anchor=north] at (\xe-0.15,\yl) {emission\\filters};
+\node[name,anchor=south] at (\xq,1.45) {views};
+
+% ---- focal lengths (symbol-only axis, as in Chung et al.) ----
+\def\yb{-2.55}
+\foreach \a/\b/\t in {0/\xo/obj, \xt/\xn/TL, \xn/\xf/FL, \xf/\xm/FL, \xm/\xq/MLA,
+                      \xq/\xa/c1, \xa/\xr/c1, \xr/\xb/c2, \xb/\xs/c2}
+    {\draw[span] (\a,\yb) -- (\b,\yb);
+     \node[val,anchor=north] at ({0.5*(\a+\b)},\yb-0.06) {$f_{\t}$};}
+
+% ---- groups ----
+\def\yg{-3.1}
+\foreach \a/\b/\t in {0/\xn/{objective and tube lens, $M=50$},
+                      \xn/\xm/{Fourier lens, $D_{proj}=22.5$~mm},
+                      \xq/\xs/{camera relay, $M_{cam}=0.375$}}
+    {\draw[bracket] (\a+0.05,\yg+0.1) -- (\a+0.05,\yg) -- (\b-0.05,\yg) -- (\b-0.05,\yg+0.1);
+     \node[name,anchor=north] at ({0.5*(\a+\b)},\yg-0.06) {\t};}
+
+\node[panel,anchor=north west] at (-3.0,3.3) {(a)};
+
+% ================================================================ (b)
+% Depth-coded rays (Guo-style inset), idealized: the Fourier lens sees the
+% intermediate image; three emitters on axis at -dz, 0, +dz from the native
+% image plane. Paraxial trace: a ray reaching the MLA at height y leaves the
+% emitter at distance s=f+dz with height s*y/f at the Fourier lens, and
+% reaches the lenslet focal plane at y_k - y*fm*dz/f^2. A bundle through
+% lenslet k is centered at y_k(1-fm*dz/f^2) and has width d*fm*|dz|/f^2.
+\begin{scope}[shift={(0.9,-6.75)}]
+    \def\f{2.4} \def\fm{1.4} \def\d{0.9}
+    \draw[axisl] (-3.6,0) -- (\f+\fm+0.35,0);
+    \draw[plane] (-\f,-1.75) -- (-\f,1.75);
+    \draw[plane] (\f+\fm,-1.75) -- (\f+\fm,1.75);
+    \draw[lensel] (0,0) ellipse (0.1 and 1.95);
+    \foreach \k in {-1,0,1} {
+        \draw[draw=black!65,fill=black!6,line width=0.45pt]
+            (\f-0.055,{\k*\d-0.5*\d}) rectangle (\f+0.055,{\k*\d+0.5*\d});
+    }
+    \foreach \dz/\c in {0/fsEmit, 0.8/fsFar, -0.8/fsNear} {
+        \pgfmathsetmacro{\s}{\f+\dz}
+        \foreach \k in {-1,0,1} {
+            \foreach \e in {-0.5,0.5} {
+                \pgfmathsetmacro{\y}{(\k+\e)*\d}
+                \pgfmathsetmacro{\h}{\s*\y/\f}
+                \pgfmathsetmacro{\yv}{\k*\d-\y*\fm*\dz/(\f*\f)}
+                \draw[draw=\c,line width=0.45pt]
+                    (-\s,0) -- (0,\h) -- (\f,\y) -- (\f+\fm,\yv);
+            }
+        }
+        \fill[\c] (-\s,0) circle (0.055);
+    }
+    \node[val,anchor=north,fill=white,text=fsFar] at (-3.2,-0.14) {$+\Delta z$};
+    \node[val,anchor=north,fill=white,text=fsEmit!80!black] at (-2.4,-0.14) {$0$};
+    \node[val,anchor=north,fill=white,text=fsNear] at (-1.6,-0.14) {$-\Delta z$};
+    \node[name,anchor=south] at (-\f,1.8) {native\\image plane};
+    \node[name,anchor=south] at (0,2.0) {Fourier lens};
+    \node[name,anchor=south] at (\f,1.8) {MLA};
+    \node[name,anchor=south] at (\f+\fm,1.8) {views};
+    \foreach \a/\b/\t in {-\f/0/FL, 0/\f/FL, \f/\f+\fm/MLA}
+        {\draw[span] (\a,-2.2) -- (\b,-2.2);
+         \node[val,anchor=north] at ({0.5*(\a+\b)},-2.26) {$f_{\t}$};}
+
+    % enlarged views: blur in every view, shift only off axis (scaled by G)
+    \def\G{2.4} \def\xv{5.55} \def\hv{0.55}
+    \foreach \k/\t in {1/top, 0/central, -1/bottom} {
+        \pgfmathsetmacro{\yc}{\k*1.35}
+        \draw[draw=black!30,line width=0.35pt] (\f+\fm,{\k*\d}) -- (\xv-\hv,\yc);
+        \draw[draw=black!45,fill=black!2,line width=0.45pt]
+            (\xv-\hv,\yc-\hv) rectangle (\xv+\hv,\yc+\hv);
+        \foreach \dz/\c in {0.8/fsFar, -0.8/fsNear} {
+            \pgfmathsetmacro{\sh}{-\k*\d*\fm*\dz/(\f*\f)*\G}
+            \pgfmathsetmacro{\r}{0.5*\d*\fm*abs(\dz)/(\f*\f)*\G}
+            \fill[\c,fill opacity=0.3] (\xv,\yc+\sh) circle (\r);
+            \draw[\c,line width=0.4pt] (\xv,\yc+\sh) circle (\r);
+        }
+        \fill[fsEmit!85!black] (\xv,\yc) circle (0.045);
+        \node[val,anchor=west] at (\xv+\hv+0.08,\yc) {\t\\view};
+    }
+    \node[val,anchor=north] at (\xv,-1.95) {enlarged};
+
+    % legend
+    \begin{scope}[shift={(8.1,0.55)}]
+        \foreach \t/\c/\yy in {{in focus}/fsEmit/0.5,
+                               {$+\Delta z$, farther from the Fourier lens}/fsFar/0,
+                               {$-\Delta z$, nearer to it}/fsNear/-0.5} {
+            \draw[draw=\c,line width=1.2pt] (0,\yy) -- (0.45,\yy);
+            \node[name,anchor=west] at (0.55,\yy) {\t};
+        }
+    \end{scope}
+    \node[panel,anchor=north west] at (-3.9,2.55) {(b)};
+\end{scope}
+\end{tikzpicture}

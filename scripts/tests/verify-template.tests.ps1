@@ -44,10 +44,11 @@ function New-Fixture {
         $body += "\include{main/$name}"
         Set-Content -LiteralPath (Join-Path $root "main/$name.tex") -Value "\chapter{$($MainChapters[$name])}" -Encoding UTF8
     }
-    $body += '\appendix', '\include{main/a_reconstruction_method}', '\include{main/b_derivations}','\include{main/d_system_details}', '\end{document}'
+    $body += '\appendix', '\include{main/a_reconstruction_method}', '\include{main/b_derivations}','\include{main/d_system_details}', '\include{main/e_validation_comparison}', '\end{document}'
     Set-Content -LiteralPath (Join-Path $root 'main/a_reconstruction_method.tex') -Value '\chapter{Reconstruction method in detail}' -Encoding UTF8
     Set-Content -LiteralPath (Join-Path $root 'main/b_derivations.tex') -Value '\chapter{Additional derivations}' -Encoding UTF8
     Set-Content -LiteralPath (Join-Path $root 'main/d_system_details.tex') -Value '\chapter{System and acquisition details}' -Encoding UTF8
+    Set-Content -LiteralPath (Join-Path $root 'main/e_validation_comparison.tex') -Value '\chapter{Validation-camera comparison}' -Encoding UTF8
     Set-Content -LiteralPath (Join-Path $root 'thesis.tex') -Value $body -Encoding UTF8
     return $root
 }

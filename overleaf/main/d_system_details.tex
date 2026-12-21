@@ -6,6 +6,15 @@ This appendix records the hardware of our instrument, the limits behind the desi
 \section{Optical layout}
 \label{sec:app-optical-layout}
 
+\Cref{fig:app-system} shows the paths described in this section.
+
+\begin{figure}[tbp]
+    \centering
+    \resizebox{\textwidth}{!}{\input{figures/appC/system-schematic}}
+    \caption[The optical layout of our instrument.]{The optical layout of our instrument, unfolded along the emission path. (a) The objective and tube lens image the sample with magnification $M=50$, the Fourier lens images the back pupil onto the microlens array (MLA) at a diameter $D_{proj}=22.5$~mm, and a camera relay of magnification $M_{cam}=0.375$ maps the views onto the sensor. Rays are drawn for one on-axis emitter. The 488~nm excitation joins at the dichroic; on the bench the short-pass dichroic reflects the emission, so the drawing marks only where the excitation enters. The flip mirror sends the light to the conventional camera instead, and the validation camera (gray) views the sample from the other side. (b) Three emitters on the axis, at $-\Delta z$, $0$ and $+\Delta z$ from the native image plane, traced paraxially through the Fourier lens and three lenslets. Every view blurs the defocused emitters, but only the off-axis views shift them, in proportion to their distance from the axis (insets, enlarged). Not to scale.}
+    \label{fig:app-system}
+\end{figure}
+
 \paragraph{Illumination.} A Coherent Sapphire 488-200 CDRH laser supplies 488~nm light; 20~mW is a commonly used setting, but neither the power at the sample nor the setting of each acquisition is recorded. A Thorlabs FBH488-3 laser-line filter (488~nm, 3~nm FWHM) cleans the beam. A 250~mm, 1-inch expanding lens and the objective then spread it over a disc about 500~$\mu$m across at the focal plane in the design, close to the 550~$\mu$m field of view. A Thorlabs DMSP490L short-pass dichroic (490~nm cutoff) separates the excitation from the fluorescence at the shared objective.
 
 \paragraph{Objective and Fourier relay.} The same Thorlabs N40X-PF objective ($40\times$, $f_{obj}=5$~mm, $NA=0.75$, working distance 0.66~mm, entrance pupil 7.5~mm, field number 25~mm) focuses the illumination and collects the fluorescence. The tube lens has $f_{TL}=250$~mm rather than the objective's nominal 200~mm, because the bench needed more room after the objective; this gives $M=50$. A 2-inch stop at the native image plane passes about 1.02~mm of object field and does not limit the field. The Fourier lens (Thorlabs ACT508-750-A, $f_{FL}=750$~mm) relays the back pupil onto the lenslet array. Two Edmund Optics \#67044 band-pass filters (520~nm center, 41~nm FWHM) sit right after it. Because they are before the flip mirror, both cameras record fluorescence only.

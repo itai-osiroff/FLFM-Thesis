@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-21 (placed in Appendix C as Figure C.1, fig:app-system)
+> **Reviewed:** 2026-12-21 (panel (b) offsets renamed to Delta z_im; sign checked against fig:axial-parallax)
 
 A TikZ system schematic of our instrument. On 2026-12-21 the author chose to place it in
 Appendix C: it is `overleaf/figures/appC/system-schematic.tex`, input in
@@ -68,9 +68,15 @@ the validation objective with its 100 mm lens.
    dichroic only marks where the excitation joins.
 2. **Placement (decided 2026-12-21: Appendix C).** Figure 3.3 stays as it
    is in Chapter 3.
-3. **Panel (b) sign convention.** The text calls $+\Delta z$ "farther from the
-   Fourier lens", which is in native-image space. It does not say which
-   specimen depth this is. Check against the convention of `fig:axial-parallax`
-   before writing a caption.
+3. **Panel (b) sign convention (checked 2026-12-21).** Panel (b) is drawn
+   in the native image plane, so its offsets are $\pm\Delta z_{im}$, the
+   image-space defocus of Appendix B, which is $M^2$ times the sample offset.
+   A ray-matrix check of the objective and tube lens ($f=5$ and $250$ mm)
+   shows that an emitter 0.01 mm farther from the objective images 25 mm
+   nearer the tube lens, so farther from the Fourier lens. Axial magnification
+   keeps the direction. So $+\Delta z_{im}$ is an emitter farther from the
+   objective: the out-of-focus emitter of `fig:axial-parallax`, which draws it
+   $\Delta z$ behind the focal plane, away from the optics. The legend and the
+   caption now say this in terms of the sample.
 4. Not to scale. Seven lenslets are drawn across the pupil image, while the
    bench fits 7.5. The camera relay is drawn wider than 0.375.

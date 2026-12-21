@@ -175,8 +175,11 @@
 
 % ================================================================ (b)
 % Depth-coded rays (Guo-style inset), idealized: the Fourier lens sees the
-% intermediate image; three emitters on axis at -dz, 0, +dz from the native
-% image plane. Paraxial trace: a ray reaching the MLA at height y leaves the
+% intermediate image; the images of three emitters on axis at -dz_im, 0,
+% +dz_im from the native image plane (Appendix B's Delta z_im). Axial
+% magnification M^2 keeps the direction: an emitter farther from the
+% objective images farther from the Fourier lens (+dz_im), the out-of-focus
+% emitter of fig:axial-parallax (ray-matrix check, 2026-12-21). Paraxial trace: a ray reaching the MLA at height y leaves the
 % emitter at distance s=f+dz with height s*y/f at the Fourier lens, and
 % reaches the lenslet focal plane at y_k - y*fm*dz/f^2. A bundle through
 % lenslet k is centered at y_k(1-fm*dz/f^2) and has width d*fm*|dz|/f^2.
@@ -203,9 +206,9 @@
         }
         \fill[\c] (-\s,0) circle (0.055);
     }
-    \node[val,anchor=north,fill=white,text=fsFar] at (-3.2,-0.14) {$+\Delta z$};
+    \node[val,anchor=north east,fill=white,text=fsFar] at (-3.12,-0.1) {$+\Delta z_{im}$};
     \node[val,anchor=north,fill=white,text=fsEmit!80!black] at (-2.4,-0.14) {$0$};
-    \node[val,anchor=north,fill=white,text=fsNear] at (-1.6,-0.14) {$-\Delta z$};
+    \node[val,anchor=north west,fill=white,text=fsNear] at (-1.68,-0.1) {$-\Delta z_{im}$};
     \node[name,anchor=south] at (-\f,1.8) {native\\image plane};
     \node[name,anchor=south] at (0,2.0) {Fourier lens};
     \node[name,anchor=south] at (\f,1.8) {MLA};
@@ -235,8 +238,8 @@
     % legend
     \begin{scope}[shift={(8.1,0.55)}]
         \foreach \t/\c/\yy in {{in focus}/fsEmit/0.5,
-                               {$+\Delta z$, farther from the Fourier lens}/fsFar/0,
-                               {$-\Delta z$, nearer to it}/fsNear/-0.5} {
+                               {$+\Delta z_{im}$: emitter farther from the objective}/fsFar/0,
+                               {$-\Delta z_{im}$: emitter nearer to it}/fsNear/-0.5} {
             \draw[draw=\c,line width=1.2pt] (0,\yy) -- (0.45,\yy);
             \node[name,anchor=west] at (0.55,\yy) {\t};
         }

@@ -2,7 +2,7 @@
   "note": "Data images in seminar.pptx: source, processing and hash. PowerPoint may rename or recompress media when it saves, so the hashes describe the images as inserted.",
   "images": [
     {
-      "file": "ppt/media/raw-view-center.png",
+      "file": "ppt/media/image10.png",
       "sha256": "0e2563420225f28d2e1fef6f4828fe9f1cb9766040b922b445cca47493dfa3b6",
       "slides": [
         "14f"
@@ -26,11 +26,20 @@
           8648.221
         ],
         "gamma": 0.7,
-        "enlargement": "4x nearest neighbor"
+        "enlargement": "4x nearest neighbor",
+        "croppedInPowerPoint": {
+          "visibleColumnRowWidthHeight": [
+            2645,
+            2256,
+            188,
+            188
+          ],
+          "why": "the cut corner of the top view; both views cropped alike"
+        }
       }
     },
     {
-      "file": "ppt/media/raw-view-top.png",
+      "file": "ppt/media/image9.png",
       "sha256": "b6c827672e8adeb29e30b3e215ec82f63a509f5b7258d83e670db289acccfc62",
       "slides": [
         "14f"
@@ -54,7 +63,806 @@
           8648.221
         ],
         "gamma": 0.7,
-        "enlargement": "4x nearest neighbor"
+        "enlargement": "4x nearest neighbor",
+        "croppedInPowerPoint": {
+          "visibleColumnRowWidthHeight": [
+            2645,
+            1056,
+            188,
+            188
+          ],
+          "why": "the cut corner of the top view; both views cropped alike"
+        }
+      }
+    },
+    {
+      "file": "ppt/media/image1.png",
+      "sha256": "e0d24ac5781a389bdf5ecd1861dc1673e3675a76fc9aab3b828715940205a21c",
+      "slides": [
+        "2",
+        "23a"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, conventional image",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/thorcam_downsampled.png",
+        "sha256": "64fdb6923ab6da9cddd26007f59bbc89e177b6697147fec0b6ea6999e999e506"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "2x nearest neighbor of the source file"
+      },
+      "name": "gel-conventional"
+    },
+    {
+      "file": "ppt/media/image13.png",
+      "sha256": "e0a2c8d797aa3347217307c6a9f27405c65541e271efc115ce2b72ce0bc98496",
+      "slides": [
+        "23b"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, global-stage average",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/global_average.png",
+        "sha256": "6b9fef97a1c170ac67d5cf12585fc552d3ca3ca66f3de4333bbd13289fea2ece"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "2x nearest neighbor of the source file"
+      },
+      "name": "gel-global"
+    },
+    {
+      "file": "ppt/media/image16.png",
+      "sha256": "ca63b417e8b3da34235e02cb3f25ab9df5b1a106c7a8c802413c8861884b4575",
+      "slides": [
+        "23c"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, final rectified image",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/local_average.png",
+        "sha256": "624baf081e866b9772349a754820bd0f1197e02bc73bcefcae3b6fa66ac9a604"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "2x nearest neighbor of the source file"
+      },
+      "name": "gel-final"
+    },
+    {
+      "file": "ppt/media/image4.png",
+      "sha256": "7b5868e5f6850fd9abad4eb8b8861f01908ce9b39c31674b272d3413ccf27420",
+      "slides": [
+        "2"
+      ],
+      "thesisFigure": "fig:validation-eyedrop-dense6, validation camera",
+      "source": {
+        "path": "candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/selected/assets/validation_panel.png",
+        "sha256": "a2e8fd350026318d9de535c7af24ac2971d97937d880cf73d41d6060d34fea36"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "2x nearest neighbor of the source file"
+      },
+      "name": "gel-validation"
+    },
+    {
+      "file": "ppt/media/image2.png",
+      "sha256": "cb9d5ce3b982c4454a203d3fbfff69470d26243011692c796fb43e0a4e4c9457",
+      "slides": [
+        "2"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, conventional image, crop",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/thorcam_downsampled.png",
+        "sha256": "64fdb6923ab6da9cddd26007f59bbc89e177b6697147fec0b6ea6999e999e506"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then gamma 0.6 on the 8-bit values, the same for all four zooms",
+        "enlargement": "16x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          22,
+          56,
+          40,
+          40
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the 123x218 field (the source file is 4x these)"
+      },
+      "name": "gel-conventional-arcs"
+    },
+    {
+      "file": "ppt/media/image5.png",
+      "sha256": "99bc9807fa9e5c4424ff7a700292a9bbe505f55a4ab46aa866e2aa173b004958",
+      "slides": [
+        "2"
+      ],
+      "thesisFigure": "fig:validation-eyedrop-dense6, validation camera, crop",
+      "source": {
+        "path": "candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/selected/assets/validation_panel.png",
+        "sha256": "a2e8fd350026318d9de535c7af24ac2971d97937d880cf73d41d6060d34fea36"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then gamma 0.6 on the 8-bit values, the same for all four zooms",
+        "enlargement": "16x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          22,
+          56,
+          40,
+          40
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the 123x218 field (the source file is 4x these)"
+      },
+      "name": "gel-validation-arcs"
+    },
+    {
+      "file": "ppt/media/image3.png",
+      "sha256": "e9d5e6331fd1ababa2ca8c5bc72e2001b230a0f9ae780abaac81a54a21e69907",
+      "slides": [
+        "2"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, conventional image, crop",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/thorcam_downsampled.png",
+        "sha256": "64fdb6923ab6da9cddd26007f59bbc89e177b6697147fec0b6ea6999e999e506"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then gamma 0.6 on the 8-bit values, the same for all four zooms",
+        "enlargement": "16x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          40,
+          158,
+          40,
+          40
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the 123x218 field (the source file is 4x these)"
+      },
+      "name": "gel-conventional-streaks"
+    },
+    {
+      "file": "ppt/media/image6.png",
+      "sha256": "8a1cc3bcc1398b70ea3289c38734023ac1b68bc93469cea1be9a7cb8b298b752",
+      "slides": [
+        "2"
+      ],
+      "thesisFigure": "fig:validation-eyedrop-dense6, validation camera, crop",
+      "source": {
+        "path": "candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/selected/assets/validation_panel.png",
+        "sha256": "a2e8fd350026318d9de535c7af24ac2971d97937d880cf73d41d6060d34fea36"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then gamma 0.6 on the 8-bit values, the same for all four zooms",
+        "enlargement": "16x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          40,
+          158,
+          40,
+          40
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the 123x218 field (the source file is 4x these)"
+      },
+      "name": "gel-validation-streaks"
+    },
+    {
+      "file": "ppt/media/image11.png",
+      "sha256": "9728354a45e4877fd461d2bd18fc92407a64a0bfe2de2ca378defcdb88f4cc1d",
+      "slides": [
+        "23a",
+        "23d"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, conventional, orange inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/thorcam_zoom_1_emphasis.png",
+        "sha256": "83699cac06435773f954650d193159f766ec24661a203cbea2535800507b6d37"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "6x nearest neighbor of the source file",
+        "note": "narrower display window, as in the thesis figure, to show the faint beads"
+      },
+      "name": "gel-conventional-orange"
+    },
+    {
+      "file": "ppt/media/image14.png",
+      "sha256": "761d346539ef20ce7ca0ac8c0b96646c1d850af0933db0f67f83b7a656aa5097",
+      "slides": [
+        "23b",
+        "23d"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, global, orange inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/global_zoom_1.png",
+        "sha256": "ac5a381286d7b7dcfc848f1488e649bdeeae52b9c09b93f60ea57844cb3f3e78"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.678 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      },
+      "name": "gel-global-orange"
+    },
+    {
+      "file": "ppt/media/image17.png",
+      "sha256": "c5cd859cd4a9bced165d0d8b1dd9f6f8960cf7173724743fa6986faf21b0e9e5",
+      "slides": [
+        "23c",
+        "23d"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, final, orange inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/local_zoom_1.png",
+        "sha256": "ac924c2a46fef8a5165dba725e492fec13c08f660870e7b040aef5015553c3a1"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.678 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      },
+      "name": "gel-final-orange"
+    },
+    {
+      "file": "ppt/media/image19.png",
+      "sha256": "b8e509668888a17795147eb1fc8d2c3fa4581cba6cf11198c3ee81f933fd0110",
+      "slides": [
+        "23d"
+      ],
+      "thesisFigure": "fig:validation-eyedrop-dense6, validation camera, orange inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/selected/assets/validation_zoom_1.png",
+        "sha256": "505e9d26854f4dfa1b666e79d89fbb92320dfba59c013bfa3836f54e14450802"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 3.000 on the 8-bit values",
+        "enlargement": "6x nearest neighbor of the source file"
+      },
+      "name": "gel-validation-orange"
+    },
+    {
+      "file": "ppt/media/image12.png",
+      "sha256": "9da0718e4be258c83eb88c372994f760ea2c903c021fbd5cbaf739b07c836710",
+      "slides": [
+        "23a",
+        "23e"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, conventional, cyan inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/thorcam_zoom_2.png",
+        "sha256": "5b5bdab6e6d80ca3fcebd2b65edafbbd1c7683e31c5835188325c410ae0e8992"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "6x nearest neighbor of the source file"
+      },
+      "name": "gel-conventional-cyan"
+    },
+    {
+      "file": "ppt/media/image15.png",
+      "sha256": "86af61fb218e77e6d60121041c29b20281cfef084e6a021cef670dfd4432be1a",
+      "slides": [
+        "23b",
+        "23e"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, global, cyan inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/global_zoom_2.png",
+        "sha256": "0d4f119eebc8229e9f022141c32bcda0f9dc3292f27b76a2006691340514b9d7"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "6x nearest neighbor of the source file"
+      },
+      "name": "gel-global-cyan"
+    },
+    {
+      "file": "ppt/media/image18.png",
+      "sha256": "bb498ac7d141e2e060fa6ae9ed7edc28ec388c00282618ab88eb011698314820",
+      "slides": [
+        "23c",
+        "23e"
+      ],
+      "thesisFigure": "fig:trio-eyedrop-dense6, final, cyan inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/17_6_dense6_eyedrop/selected/assets/local_zoom_2.png",
+        "sha256": "e32c8605458e22d4ed1d55ac140ab8f2690da11488c32c1ea0437b4a1c6d6676"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "6x nearest neighbor of the source file"
+      },
+      "name": "gel-final-cyan"
+    },
+    {
+      "file": "ppt/media/image20.png",
+      "sha256": "51f310d67951b1cb79685a1d72a55fd69984452e873b0b5ff05a26a17c76935d",
+      "slides": [
+        "23e"
+      ],
+      "thesisFigure": "fig:validation-eyedrop-dense6, validation camera, cyan inset",
+      "source": {
+        "path": "candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/selected/assets/validation_zoom_2.png",
+        "sha256": "7c514df1c7836742584d24edd756d2f9bef038fbe1c4ee976058fb71d5a14bc4"
+      },
+      "processing": {
+        "display": "as in the thesis figure, unchanged",
+        "enlargement": "6x nearest neighbor of the source file"
+      },
+      "name": "gel-validation-cyan"
+    },
+    {
+      "file": "ppt/media/image21.png",
+      "name": "tissue1-conventional",
+      "sha256": "5571f7fe67d3d64d406b0df4b19bd0aee2dc569e51f97969d72297a7040e5124",
+      "slides": [
+        "25a"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-conventional",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/thorcam_downsampled.png",
+        "sha256": "581300c9434dfe11e96911ff1304344838b42ca29cf4c8edab871c4ca01fdfb7"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "8x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          0,
+          62,
+          122,
+          155
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)",
+        "croppedInPowerPoint": {
+          "visibleColumnRowWidthHeight": [
+            1,
+            65.95,
+            117,
+            148.65
+          ],
+          "why": "the black border left by registering the conventional image; all stages cropped alike"
+        }
+      }
+    },
+    {
+      "file": "ppt/media/image24.png",
+      "name": "tissue1-global",
+      "sha256": "896c2c6485ad41b946f441b98b3e18df0dd47dac2672ae9255264e6b836a75da",
+      "slides": [
+        "25b"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-global",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/global_average.png",
+        "sha256": "b30718b1b8a53db68266a2ad166c7b45c6a782552f20a158fe5cc9daeeb50151"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "8x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          0,
+          62,
+          122,
+          155
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)",
+        "croppedInPowerPoint": {
+          "visibleColumnRowWidthHeight": [
+            1,
+            65.95,
+            117,
+            148.65
+          ],
+          "why": "the black border left by registering the conventional image; all stages cropped alike"
+        }
+      }
+    },
+    {
+      "file": "ppt/media/image27.png",
+      "name": "tissue1-final",
+      "sha256": "df546dfa4d31016406c925f11e5fd17405d7b81d92a3adb5790d67aedd801911",
+      "slides": [
+        "25c"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-final",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/local_average.png",
+        "sha256": "c11f1c55ae20fbb6cb60de002e1d2171fea6917a5a2e2412aaf656c2b3312f16"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "8x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          0,
+          62,
+          122,
+          155
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)",
+        "croppedInPowerPoint": {
+          "visibleColumnRowWidthHeight": [
+            1,
+            65.95,
+            117,
+            148.65
+          ],
+          "why": "the black border left by registering the conventional image; all stages cropped alike"
+        }
+      }
+    },
+    {
+      "file": "ppt/media/image23.png",
+      "name": "tissue1-conventional-orange",
+      "sha256": "667cdf9a6b04ea920ba5977de10fecde1927db9b3a20cab3f7e62fdf1ccd884a",
+      "slides": [
+        "25a"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-conventional-orange",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/thorcam_zoom_1.png",
+        "sha256": "b1f29a41d6bc0b827f064fdc2bb417a88b0baf38af0cfab044c4a8ef7c86e15b"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 2.090 on the 8-bit values",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image26.png",
+      "name": "tissue1-global-orange",
+      "sha256": "317d6761e695f6f9b1f0bfa41467fe24ef6c04a4f2d522de8e963f6ee0711a31",
+      "slides": [
+        "25b"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-global-orange",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/global_zoom_1.png",
+        "sha256": "8e3fbf3c7c9134cfa5d7ad8379a360943b3eda2f7ea0a207e371396f4a3832da"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.861 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image29.png",
+      "name": "tissue1-final-orange",
+      "sha256": "73f133835a1935ad33b533c7cf6564e48310a8a4b25d4286077b95945ccd3f08",
+      "slides": [
+        "25c"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-final-orange",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/local_zoom_1.png",
+        "sha256": "3c26916afcc4f28fb51cc0c3c47b78e63e3c0f57db27034e89bfbb085998ee54"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.861 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image22.png",
+      "name": "tissue1-conventional-cyan",
+      "sha256": "a57e8809ac72579d3cf41208b61446146f96040b1b05a0f03110d95a592d3bd9",
+      "slides": [
+        "25a",
+        "25d"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-conventional-cyan",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/thorcam_zoom_2.png",
+        "sha256": "e7a28d855490dfcb61763193a8d2740aa004db79ae1a99a0e21d44491e8da384"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.386 on the 8-bit values",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image25.png",
+      "name": "tissue1-global-cyan",
+      "sha256": "1c87da2fa3eb20e9645d8df9a2412665745039c0fc6288f2ace83b10cea27141",
+      "slides": [
+        "25b",
+        "25d"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-global-cyan",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/global_zoom_2.png",
+        "sha256": "de17d927fb2f544f7131411ae047034fbb440b7447a98d4680423d3f0188a6e1"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.678 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image28.png",
+      "name": "tissue1-final-cyan",
+      "sha256": "e961ca6c448fc86c05a03bb38ba96819d1e14c920c52b2d61189ae4e0818a4a3",
+      "slides": [
+        "25c",
+        "25d"
+      ],
+      "thesisFigure": "fig:trio-chicken-sparse, tissue1-final-cyan",
+      "source": {
+        "path": "candidate-outputs/figures-source/2_7_sparse_chicken/selected/assets/local_zoom_2.png",
+        "sha256": "b3e94698a1efb2f99fa2b682af1db5a60b351c8b20e0be0a358d3d904ce4efdf"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.678 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image30.png",
+      "name": "tissue1-validation-cyan",
+      "sha256": "af6d1246d800158cf291a48121243ed9d46aaf6b2350609d3e67b840200d9aa0",
+      "slides": [
+        "25d"
+      ],
+      "thesisFigure": "fig:validation-chicken-sparse, tissue1-validation-cyan",
+      "source": {
+        "path": "candidate-outputs/figures-source/validation_2_7_sparse_chicken/selected/assets/validation_zoom_2.png",
+        "sha256": "e876d8d052555e9c89d31d10cdc5183473348845ac2133d6453b3b647504eb1b"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.232 on the 8-bit values",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image31.png",
+      "name": "tissue2-conventional",
+      "sha256": "46908e146d23ed8180f4848ba249c7e8b02188f8cee7164cfeae205c957081ba",
+      "slides": [
+        "26a"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-conventional",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/thorcam_downsampled.png",
+        "sha256": "5208cd643895ea6f20e4ba89d13e63b54911c98fb90c6e20d9c2931b99999172"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "8x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          0,
+          0,
+          123,
+          218
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)"
+      }
+    },
+    {
+      "file": "ppt/media/image34.png",
+      "name": "tissue2-global",
+      "sha256": "d78191c5503a96b3d0111b6ef23862b070ed8a3444f9763708e7357a084b6bfe",
+      "slides": [
+        "26b"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-global",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/global_average.png",
+        "sha256": "687bba6729bdbbf05a51f84385f5e71f7f31e5dc59fec4b324cb9423ea6fae2a"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "8x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          0,
+          0,
+          123,
+          218
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)"
+      }
+    },
+    {
+      "file": "ppt/media/image37.png",
+      "name": "tissue2-final",
+      "sha256": "7934cef2a88237cde0b567fcacaddf227004592e6d4579588ca145322c2bd27f",
+      "slides": [
+        "26c"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-final",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/local_average.png",
+        "sha256": "04ad4a0e71165404e06117e4c6b309fe10606ff15b0d845712a9ae9d1802745d"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "8x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          0,
+          0,
+          123,
+          218
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)"
+      }
+    },
+    {
+      "file": "ppt/media/image33.png",
+      "name": "tissue2-conventional-orange",
+      "sha256": "d0c21d75394bed70424fa029cf42bf8ed626d65e47c01c0d161ce9831f9dd256",
+      "slides": [
+        "26a",
+        "26d"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-conventional-orange",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/thorcam_zoom_1.png",
+        "sha256": "9fc9403af26bf881374718f714334c72b49151c3604b59f275b30892894b6b8b"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 2.107 on the 8-bit values",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image36.png",
+      "name": "tissue2-global-orange",
+      "sha256": "ea8aabc3f139512eee539a3f9f9bbd93dc0517bbd89ddddee818bf69f9c60d5a",
+      "slides": [
+        "26b",
+        "26d"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-global-orange",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/global_zoom_1.png",
+        "sha256": "f01f82137004b8ba73717c1ccae30e821658b73b424401c0859da60815783ebc"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.099 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image39.png",
+      "name": "tissue2-final-orange",
+      "sha256": "36add7f9ad11430ec64ffea2a6e0e3b498f34839b3e2c3b6a6f7b58e86d7a2c1",
+      "slides": [
+        "26c",
+        "26d"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-final-orange",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/local_zoom_1.png",
+        "sha256": "18e8e3526568d5d18282edeca64f980690c49584c3f77dc1a02cc5245caf3d9b"
+      },
+      "processing": {
+        "display": "as in the thesis figure, then a linear gain of 1.099 on the 8-bit values, shared by the global and final insets",
+        "enlargement": "6x nearest neighbor of the source file"
+      }
+    },
+    {
+      "file": "ppt/media/image32.png",
+      "name": "tissue2-conventional-cluster",
+      "sha256": "d20250360285b48d8c09f2e95ff6165a9db042690099ecb5b1000b00ecc44557",
+      "slides": [
+        "26a",
+        "26d"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-conventional-cluster",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/thorcam_downsampled.png",
+        "sha256": "5208cd643895ea6f20e4ba89d13e63b54911c98fb90c6e20d9c2931b99999172"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "14x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          67,
+          150,
+          43,
+          48
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)"
+      }
+    },
+    {
+      "file": "ppt/media/image35.png",
+      "name": "tissue2-global-cluster",
+      "sha256": "e12a0bf41f70411ba7c4fc1da90e49cd841e7e5c45ccc6ff57237eac840b7973",
+      "slides": [
+        "26b",
+        "26d"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-global-cluster",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/global_average.png",
+        "sha256": "687bba6729bdbbf05a51f84385f5e71f7f31e5dc59fec4b324cb9423ea6fae2a"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "14x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          67,
+          150,
+          43,
+          48
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)"
+      }
+    },
+    {
+      "file": "ppt/media/image38.png",
+      "name": "tissue2-final-cluster",
+      "sha256": "e6fb7959849a33bda95b50b00ded0bfb721bbc533dda262279f7b75ea8ee7306",
+      "slides": [
+        "26c",
+        "26d"
+      ],
+      "thesisFigure": "fig:trio-chicken-dense, tissue2-final-cluster",
+      "source": {
+        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/local_average.png",
+        "sha256": "04ad4a0e71165404e06117e4c6b309fe10606ff15b0d845712a9ae9d1802745d"
+      },
+      "processing": {
+        "display": "as in the thesis figure",
+        "enlargement": "14x nearest neighbor of the native pixels",
+        "cropColumnRowWidthHeight": [
+          67,
+          150,
+          43,
+          48
+        ],
+        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)"
+      }
+    },
+    {
+      "file": "ppt/media/image7.png",
+      "name": "raw-frame",
+      "sha256": "659df182369fccbdef24244bfde21fb8e400b85e198afa45921517c1ccbc3fd8",
+      "slides": [
+        "9b"
+      ],
+      "thesisFigure": "raw frame of the fig:trio-eyedrop-dense6 capture; not a thesis figure",
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356"
+      },
+      "figureGeneration": "none: exported for the talk; the grid is that of candidate-outputs/figures-source/raw_capture_dense6",
+      "processing": {
+        "cropColumnRowWidthHeight": [
+          1263,
+          886,
+          2920,
+          2920
+        ],
+        "cropUnits": "zero-based sensor pixels",
+        "binning": "2x2 mean",
+        "displayWindow": [
+          84.0,
+          6064.0
+        ],
+        "gamma": 0.5
+      }
+    },
+    {
+      "file": "ppt/media/image8.png",
+      "name": "raw-view-center-cell",
+      "sha256": "7b897d2d383dbd4635b904b5a04ad439e4eb945d2cf3451e6706222eaf3179b5",
+      "slides": [
+        "9b"
+      ],
+      "thesisFigure": "center view (4, 4) of the fig:trio-eyedrop-dense6 capture; not a thesis figure",
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356"
+      },
+      "figureGeneration": "none: exported for the talk; the grid is that of candidate-outputs/figures-source/raw_capture_dense6",
+      "processing": {
+        "cropColumnRowWidthHeight": [
+          2523,
+          2146,
+          400,
+          400
+        ],
+        "cropUnits": "zero-based sensor pixels",
+        "enlargement": "3x nearest neighbor",
+        "displayWindow": [
+          84.0,
+          6064.0
+        ],
+        "gamma": 0.5
       }
     }
   ]

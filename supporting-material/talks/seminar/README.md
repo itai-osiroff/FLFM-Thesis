@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-22 (slide ids no longer in ascending order); 2026-12-22 (drawing helpers in `tools/`; fixed frames for curves under Morph); 2026-12-22 (opaque fills under Morph; Morph runs and the image manifest); 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
+> **Reviewed:** 2026-12-22 (light-path drawings in `tools/lightpath.py`; areas with a curved edge under Morph); 2026-12-22 (slide ids no longer in ascending order); 2026-12-22 (drawing helpers in `tools/`; fixed frames for curves under Morph); 2026-12-22 (opaque fills under Morph; Morph runs and the image manifest); 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
 
 The PowerPoint deck for the seminar talk. The design is in
 `docs/superpowers/specs/2026-12-06-seminar-talk-design.md`.
@@ -20,6 +20,7 @@ No script rebuilds it.
 | `seminar-text.md` | Text copy of the deck: each slide's number, design id, title, text, tables and speaker notes. Generated, never edited by hand. It exists so that Git diffs show what changed |
 | `image-manifest.json` | Source, processing and hash of every data image in the deck |
 | `tools/deckdraw.py` | Drawing helpers for the native-shape drawings (waves, tilts, lenses, views, equations, click builds), saved from slide 14 and used for slides 4, 13, 15 and 16. Its `install` replaces only the slides of the design ids it is given and writes a new file. A library, not a generator: running it again over a slide would discard edits made there in PowerPoint |
+| `tools/lightpath.py` | The light-path drawings of slides 6, 8, 9a and 18, on top of `deckdraw.py`. Also a library: running a drawing again over its slide would discard edits made there in PowerPoint |
 | `archive/` | The pptxgenjs generator that built the first scaffold on 2026-12-17, plus its draft notes. Frozen: do not rerun it (see `archive/README.md`) |
 
 ## Editing the deck
@@ -61,7 +62,7 @@ those.
 - **Slide order**: the footer ids are those of the design and do not always
   ascend (3 comes after 4c, and 18 after 21). Find a slide by its footer id, not
   by its position.
-- **Morph runs**: one design slide built as several PowerPoint slides, tagged `14a`, `14b`, ... in the footer. Shapes that move between them share a name starting with `!!` (for example `!!bead-3`), which tells Morph to pair them: keep those names when editing, and copy a shape to every state it appears in. Straight lines that turn are thin rotated rectangles, since Morph stretches zero-width lines. A drawn area that changes shape needs an opaque fill (a darkened theme color, not transparency): PowerPoint morphs it as a mesh of triangles, and a transparent fill shows their seams; keep such areas simple, since one with many corners can tear on the way. A curve that bends between two states needs a frame (the shape's selection box) of the same size in both, larger than the curve; otherwise Morph stretches the line into a thick band. Stills do not show these faults, so check every Morph on an exported video. The run shares the notes budget of its design slide.
+- **Morph runs**: one design slide built as several PowerPoint slides, tagged `14a`, `14b`, ... in the footer. Shapes that move between them share a name starting with `!!` (for example `!!bead-3`), which tells Morph to pair them: keep those names when editing, and copy a shape to every state it appears in. Straight lines that turn are thin rotated rectangles, since Morph stretches zero-width lines. A drawn area that changes shape needs an opaque fill (a darkened theme color, not transparency): PowerPoint morphs it as a mesh of triangles, and a transparent fill shows their seams; keep such areas simple, since one with many corners can tear on the way (on slide 6 the light under the bending mirror is therefore cut into thin four-cornered strips). A curve that bends between two states needs a frame (the shape's selection box) of the same size in both, larger than the curve; otherwise Morph stretches the line into a thick band. Stills do not show these faults, so check every Morph on an exported video. The run shares the notes budget of its design slide.
 - **Sections**: one PowerPoint section per segment of the design, plus Backup.
 - **Black background throughout** (supervisor, 2026-12-17, to match her other decks). The theme is a dark one: the master maps background to black and text to white, so new slides, text boxes and tables default to white on black. Theme colors:
   - text: white `FFFFFF`

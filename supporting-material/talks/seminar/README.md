@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
+> **Reviewed:** 2026-12-22 (Morph runs and the image manifest); 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
 
 The PowerPoint deck for the seminar talk. The design is in
 `docs/superpowers/specs/2026-12-06-seminar-talk-design.md`.
@@ -18,6 +18,7 @@ No script rebuilds it.
 | `seminar.pptx` | The deck, the master |
 | `export-text.py` | Writes `seminar-text.md` from the deck and prints the notes word counts against the design budgets |
 | `seminar-text.md` | Text copy of the deck: each slide's number, design id, title, text, tables and speaker notes. Generated, never edited by hand. It exists so that Git diffs show what changed |
+| `image-manifest.json` | Source, processing and hash of every data image in the deck |
 | `archive/` | The pptxgenjs generator that built the first scaffold on 2026-12-17, plus its draft notes. Frozen: do not rerun it (see `archive/README.md`) |
 
 ## Editing the deck
@@ -56,6 +57,7 @@ those.
 
 - **Slide ids from the design** sit in each content slide's footer, for example `14  ·  Aberrations as shifts`. Removed numbers stay absent, so the defense dossier's references hold. The export reads the id from the footer. Slides without a footer get their id from the layout: the title slide is 1, the closing slide is 31, and the backup divider is B0.
 - **Placeholder shapes** are named `<id>-<kind>-<n>` in PowerPoint's Selection Pane, for example `14-drawing-1`. When you replace a placeholder, give the new shapes names in the same style so the text diff stays readable.
+- **Morph runs**: one design slide built as several PowerPoint slides, tagged `14a`, `14b`, ... in the footer. Shapes that move between them share a name starting with `!!` (for example `!!bead-3`), which tells Morph to pair them: keep those names when editing, and copy a shape to every state it appears in. Straight lines that turn are thin rotated rectangles, since Morph stretches zero-width lines. The run shares the notes budget of its design slide.
 - **Sections**: one PowerPoint section per segment of the design, plus Backup.
 - **Black background throughout** (supervisor, 2026-12-17, to match her other decks). The theme is a dark one: the master maps background to black and text to white, so new slides, text boxes and tables default to white on black. Theme colors:
   - text: white `FFFFFF`

@@ -18,6 +18,9 @@ Standard library only: it reads the .pptx as the ZIP of XML files it is.
 Design ids come from the footer tag ("14  ·  Aberrations as shifts"). Slides
 without a tag are named by their layout: the first TITLE slide is 1, any later
 TITLE slide is 31 (the closing slide), a DIVIDER slide is B0.
+
+A Morph run is several slides of one design slide, tagged 14a, 14b, ... They
+share the budget of slide 14 and count as one slide in the timing.
 """
 
 import posixpath
@@ -32,6 +35,8 @@ NS = {
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
     "rel": "http://schemas.openxmlformats.org/package/2006/relationships",
     "p14": "http://schemas.microsoft.com/office/powerpoint/2010/main",
+    "m": "http://schemas.openxmlformats.org/officeDocument/2006/math",
+    "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
 }
 R_ID = "{%s}id" % NS["r"]
 
@@ -67,11 +72,20 @@ def rels(z, part):
     return out
 
 
+def base_id(design_id):
+    """14a -> 14 for a Morph run; 7a has a budget of its own and stays 7a."""
+    if design_id not in BUDGET and design_id[:-1] in BUDGET and design_id[-1:].isalpha():
+        return design_id[:-1]
+    return design_id
+
+
 def para_text(p):
     parts = []
     for el in p.iter():
-        if el.tag == "{%s}t" % NS["a"] and el.text:
+        if el.tag in ("{%s}t" % NS["a"], "{%s}t" % NS["m"]) and el.text:
             parts.append(el.text)
+        elif el.tag == "{%s}sup" % NS["m"]:
+            parts.append("^")
         elif el.tag == "{%s}br" % NS["a"]:
             parts.append("\n")
     return "".join(parts)
@@ -87,6 +101,8 @@ def shapes(tree):
         tag = el.tag.split("}")[1]
         if tag == "grpSp":
             yield from shapes(el)
+        elif tag == "AlternateContent":   # native equations; the fallback repeats them
+            yield from shapes(el.find("mc:Choice", NS))
         elif tag in ("sp", "graphicFrame"):
             yield el
 
@@ -217,14 +233,18 @@ def main(src="seminar.pptx", dst="seminar-text.md"):
             out.append(md)
             out.append("")
         words = count_words(notes)
-        b = BUDGET.get(design_id)
-        budget_txt = f" ({words} / {b[0]} words)" if b else f" ({words} words)"
+        run_id = base_id(design_id)
+        b = BUDGET.get(run_id)
+        budget_txt = f" ({words} words, part of {run_id})" if run_id != design_id else \
+            f" ({words} / {b[0]} words)" if b else f" ({words} words)"
         out.append(f"**Speaker notes**{budget_txt}")
         out.append("")
         out += [("> " + l) if l else ">" for l in notes.splitlines()] if notes else ["> (none)"]
         out.append("")
-        if b:
-            report.append((n, design_id, words, b[0], b[1], len(b) > 2))
+        if b and report and report[-1][1] == run_id != design_id:
+            report[-1] = (*report[-1][:2], report[-1][2] + words, *report[-1][3:])
+        elif b:
+            report.append((n, run_id, words, b[0], b[1], len(b) > 2))
 
     # budget table
     lines = ["slide  id    words / budget   anim(s)"]

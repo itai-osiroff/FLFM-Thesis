@@ -2,7 +2,7 @@
 
 > **Status:** active — approved by the author 2026-12-06; the revision of 2026-12-17 awaits the author's review
 >
-> **Reviewed:** 2026-12-17 (deck build: the scaffold was generated in `supporting-material/talks/seminar/`, and `seminar.pptx` became the master the same day; the generator is frozen in `archive/`, the speaker notes live only in the deck, and `export-text.py` writes a text copy for diffs; "Deck format and build" updated); 2026-12-17 (revision for the supervisor's outline feedback at the 2026-12-16 meeting: about 30 minutes live, chosen by the author; a problem statement with real conventional and validation-camera images; a shorter light-field segment on the idealized system with no relays and no resolution ratios; the algorithm in 2–3 slides with animations optional; one results slide per sample, with its line profile where the thesis has one; one "Discussion" slide that does not repeat the talk; one "what's next" slide; parallax still open, TODO 6.4); 2026-12-15 (author edits: abbreviations once defined, formulas that carry the main points, PowerPoint 2019 or newer confirmed); 2026-12-15 (revision for a colleague's four notes: speaker notes read straight through, a simpler pitch for listeners with no background, animations with their time counted, and a PowerPoint deck the supervisor can edit; build approach "generate with animations" chosen by the author; synced with the thesis through `5ecffbe`); 2026-12-15 (parallax folded into slides 11 and 15, no slide of its own; author approved); 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`); 2026-12-06
+> **Reviewed:** 2026-12-22 (synced with the thesis through `36c225c`: the validation images are thesis figures in Appendix D and the instrument schematic is Figure C.1, so slide 2, B7 and B10 no longer wait on an approval; slide 14 built as a pilot, reviewed by the author the same day and cut to six states, 14a–14f; "shift" replaces "slide" in the wording); 2026-12-17 (deck build: the scaffold was generated in `supporting-material/talks/seminar/`, and `seminar.pptx` became the master the same day; the generator is frozen in `archive/`, the speaker notes live only in the deck, and `export-text.py` writes a text copy for diffs; "Deck format and build" updated); 2026-12-17 (revision for the supervisor's outline feedback at the 2026-12-16 meeting: about 30 minutes live, chosen by the author; a problem statement with real conventional and validation-camera images; a shorter light-field segment on the idealized system with no relays and no resolution ratios; the algorithm in 2–3 slides with animations optional; one results slide per sample, with its line profile where the thesis has one; one "Discussion" slide that does not repeat the talk; one "what's next" slide; parallax still open, TODO 6.4); 2026-12-15 (author edits: abbreviations once defined, formulas that carry the main points, PowerPoint 2019 or newer confirmed); 2026-12-15 (revision for a colleague's four notes: speaker notes read straight through, a simpler pitch for listeners with no background, animations with their time counted, and a PowerPoint deck the supervisor can edit; build approach "generate with animations" chosen by the author; synced with the thesis through `5ecffbe`); 2026-12-15 (parallax folded into slides 11 and 15, no slide of its own; author approved); 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`); 2026-12-06
 
 ## Intent
 
@@ -77,15 +77,16 @@ Anti-goals (a failure even if the slides look good):
 - Visuals: only thesis figures or derivatives of them (split into builds,
   redrawn as native shapes, simplified, relabeled, enlarged, animated, or reused
   twice). No new imagery: no shift maps. Text, simple tables and native charts of
-  the thesis's own data (the line profiles) are allowed. **One exception, at the
-  supervisor's request (2026-12-16):** the validation-camera image of the first
-  gel field, from `candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/selected/`
-  (`97253dc`), on slide 2. It is not yet a thesis figure, and Appendix C.1 still
-  says the validation images are not used in the thesis. If the supervisor
-  approves the validation appendix (TODO 4.3), it becomes a thesis figure and
-  that sentence changes; if not, slide 2 must not contradict the thesis, so
-  the speaker says what the validation camera is (slide 18) and the defense
-  dossier records the difference.
+  the thesis's own data (the line profiles) are allowed.
+- The validation-camera image of the first gel field, on slide 2 at the
+  supervisor's request (2026-12-16), is a thesis figure since 2026-12-17:
+  `fig:validation-eyedrop-dense6` in Appendix D, from
+  `candidate-outputs/figures-source/validation_17_6_dense6_eyedrop/selected/`.
+  Appendix D shows the validation image of all four scenes. Say what it says:
+  the camera sees the beads from the other side, through the slide but not
+  through the gel or tissue, so its image shows the bead layout with little
+  aberration; it is a reference, registered to the reconstruction, and the
+  method does not use it. Slide 18 introduces the camera.
 - The raw frame (`fig:raw-capture`, at the end of Section 3.6) shows the capture
   of the first *tissue* scene (`fig:trio-chicken-sparse`), not the gel scene of
   the hook. It appears on slide 9 (the real views after the schematic), on slide
@@ -109,6 +110,9 @@ Anti-goals (a failure even if the slides look good):
 - Vocabulary: the "global-stage average" ($G$, on slides "after global
   alignment") and the "final locally rectified image" ($I_{\mathrm{rect}}$, on
   slides "final"). The method is not deconvolution or learned reconstruction.
+- Say "shift", not "slide", for a view or an image that moves (author,
+  2026-12-22): "slide" is confusing in a slide deck. Rows below that still say
+  "slide" follow this when they are built.
 - Title: the thesis title without "2D" (`c316b3f`): the method is not presented
   as inherently 2D (supervisor, 2026-12-16). The scenes shown are flat, and the
   talk says so as the scope of the demonstration.
@@ -235,8 +239,8 @@ folder's `README.md` gives the editing and round-trip workflow.
   deck, at about the same live time.
 - **Animations**, added to the static deck in this order, each kept only once
   it plays correctly:
-  1. Slide 14, the core: copies of a bead slide and sum into an arc, then slide
-     back and stack into a dot.
+  1. Slide 14, the core: copies of a bead shift and sum into a streak, then shift
+     back and stack into a dot (built 2026-12-22).
   2. Slide 20: the views lift off the frame and slide into register.
   3. Slide 4: the wavefront dents as it crosses the sample.
   4. The rest, as time allows.
@@ -364,7 +368,7 @@ The idealized system only: no relays, no resolution ratios (supervisor,
 | # | Slide message | Visual and animation | Words | Anim (s) |
 |---|---|---|---|---|
 | 13 | Follow one emitter's dented wave to the lenses. Over each small lens, the dent is close to a straight tilt. | `fig:aberration-segments` (a), redrawn. Wipe: the straight green fit is drawn lens by lens over the dented wave. | 130 | 10 |
-| 14 | Tilting a wave slides the image it forms, so each view slides by its own amount. A normal camera adds these slid copies, and they blur into the arc of slide 2; the light field keeps them apart, so we slide them back and average them into a dot. Then on real data: the same window in the center and top views, where the bead clusters appear higher. | The core animation (first in the animation order). Morph 1: a tilted segment slides its view. Morph 2: seven copies of a bead slide together and sum into an arc. Morph 3: the same copies, kept apart, slide back and stack into a dot. Build 4: the shift theorem (Formulas), the phase term highlighted. Build 5: `fig:raw-capture` (b, c) flicker in place against a fixed crosshair. | 230 | 50 |
+| 14 | Tilting a wave shifts the image it forms, so each view shifts by its own amount. A normal camera adds these shifted copies, and they blur into a streak, like those near the bottom of slide 2; the light field keeps them apart, so we shift them back and average them into a dot. Then on real data: the same window in the center and top views, where the bead clusters appear higher. | The core animation, built 2026-12-22 as a run of six states (the author kept the streak and the theorem's place, and asked for a shorter run). 14a: one lens, a flat piece of the wave, the bead centered. 14b: the piece tilts and the bead shifts by $a$; one click brings in the shift theorem (Formulas) and its two captions. 14c: seven lenses, seven tilts, seven shifts. 14d: the copies fly out and sum into a streak (normal camera). 14e: each view shifts back and the aligned copies stack into a dot (light field), beside the streak. 14f: `fig:raw-capture` (b, c) side by side, then flickering in place against a fixed crosshair. The drawing is one column of the $7\times7$ views, so its shifts are vertical and the sum is a streak; an arc would need the full grid. Each shift equals the mean slope of the drawn wave over its lens. | 230 | 50 |
 | 15 | Defocus is the simplest dent: its tilt grows steadily from the center of the aperture, so each view slides in proportion to its position. This is the out-of-focus shift of slide 9, and one number, the depth, sets all of it, so refocusing undoes it. A general dent slides each view by its own amount, which must be measured. | Morph: a bowl-shaped wave, its tilts growing outward, and the views sliding in proportion; then phase $\propto r^2 \Rightarrow$ slope $\propto r$ (Formulas). Whether depth gets a slide of its own is open (TODO 6.4). | 110 | 20 |
 | 16 | Different emitters, different slides: the correction must change across the image. | `fig:aberration-segments` (b). Build: the second emitter appears with its own fit and arrows. | 90 | 5 |
 
@@ -435,10 +439,10 @@ hold. Changes:
 - B4. The global cross-correlation, the local score and the settings (Chapter 4, Appendix A).
 - B5. `fig:trio-eyedrop-dense7`, the second gel field, full size.
 - B6. Assumptions of the method: corresponding structure visible in enough views, shifts within the search bounds, a suitable central reference.
-- B7. The full optical path with both cameras and the relays (Appendix C).
+- B7. The full optical path with the relays and all three cameras, the validation camera included (`fig:app-system`, Figure C.1).
 - B8. Earlier work on splitting the pupil (Ji et al. 2010; Scrimgeour and Curtis 2012) and digital correction in a scanning light-field microscope (Wu et al. 2021), against the single exposure of the FLFM.
 - B9. Where this could lead (author, 2026-12-06), as vision, not result: recovering neuronal activity in vivo and in real time, building on fast single-exposure light fields; more ambitiously, non-invasive high-resolution imaging. Structured illumination gives up the single exposure, which pulls against "real time"; the speaker says so first.
-- B10. The validation-camera image of the first tissue slice (`validation_2_7_sparse_chicken`), if the question "how do you know the beads are real?" comes up and the supervisor approves showing it.
+- B10. The validation-camera image of the first tissue slice (`fig:validation-chicken-sparse`, Appendix D), for the question "how do you know the beads are real?": where the final image shows the two cores of the line profile, the validation image shows two beads.
 - Further backup slides for the defense questions, as listed in `supporting-material/defense/talk-notes.md`.
 
 ## Timing

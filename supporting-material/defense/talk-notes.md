@@ -2,59 +2,84 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
+> **Reviewed:** 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
 
 Simplifications in the talk that may draw fire, and backup-slide candidates, by question ID.
+
+Slide numbers are the design ids in the footers of `supporting-material/talks/seminar/seminar.pptx` (for example 14b), not PowerPoint's slide positions; the rows follow the order of the talk, in which 3 comes after 4 and 18 after 21. Checked against `seminar-text.md` at commit `a467753`. Slides 3, 5, 7, 20, 21, 27 and 29 are still drafts there, so recheck their rows when they are built.
 
 | Slide | Simplification | Question |
 | --- | --- | --- |
 | 1 (Title) | The title promises speed and fidelity, while the talk shows neither a runtime nor a fidelity measure | Q-004 |
-| 2 (These 2 µm beads should look like dots) | An unaberrated 2 µm bead is not a dot at NA 0.75; the conventional baseline is downsampled and registered, and the central view alone is not shown | Q-003 |
-| 4 (The sample bends the light, differently in each place) | Fig. 4.1 draws the distortion carried unchanged to the pupil, with no scale for how far a patch extends | Q-010 |
-| 7 (What we want: no PSF, no corrector) | "No PSF" is stated while the local stage returns 49 shifts at every pixel | Q-042 |
-| 8 (A light-field microscope records where light lands) | The FLFM is called simpler to build, not necessary for the method | Q-041 |
-| 11 (Each view is a small microscope) | The loss is stated as N times coarser resolution, with no optical transfer function comparison against the full pupil | Q-018 |
-| 13 (Follow one emitter to the lenslets) | The mean slope of a segment is used, while the correlation estimator follows the brightest part of the view's PSF | Q-033 |
-| 14 (A tilt is a shift) | The shift theorem is shown with no numbers (waves of tilt per resolution element) | Q-008 |
-| 14 (A tilt is a shift) | Aligning the views makes them agree; the true bead positions are not claimed | Q-019 |
-| 15 (Defocus is the special case) | A segment is treated as a tilt with no condition for when its remainder can be ignored | Q-009 |
-| 17 (The idea is known; what the single exposure adds) | The contribution is separated from scene-based Shack-Hartmann sensing and solar adaptive optics in one line | Q-007 |
-| 18 (Our microscope: 7×7 views) | A lateral resolution of 2.58 µm is quoted, while Appendix B.1 bounds the sampled view at about 4 µm | Q-025 |
-| 19 (A conventional camera on the same path) | The setup is shown with no coverslip and the dry objective's own aberration left out | Q-012 |
-| 19 (A conventional camera on the same path) | The validation camera is not mentioned on this slide, though Section 5.1 names it and Appendix D shows its images beside every Chapter 5 figure (since 2026-12-17) | Q-002 |
-| 20 (Global, then local) | The 49 global shifts are shown as one number per view, with no check that they form one wavefront | Q-022 |
-| 20 (Global, then local) | All 49 views are averaged at equal weight, dark and clipped ones included | Q-027 |
-| 21-22 (One shift per view is not enough) | The local warp is shown as registering both regions, with no null test that it cannot invent spots | Q-001 |
-| 23 (Under gel, global alignment does most of the work) | The arcs are attributed to the drop, with no capture of the same beads without gel | Q-012 |
-| 23 (Under gel, global alignment does most of the work) | Reconstruction parameters are set per scene by eye | Q-005 |
-| 24 (Local refinement deepens the gap) | One chosen, self-normalized line profile stands for the quantitative evidence | Q-014 |
-| 25 (In tissue, local refinement matters more) | The halo around each bead is not separated from scattering | Q-011 |
-| 26 (Four scenes, one pattern) | The gel-against-tissue difference rests on one drop and two slices with different settings | Q-006 |
-| 27 (How much of the aberration the field shares) | "Pixel by pixel" is said while each pixel's shift is chosen from evidence pooled over a Gaussian window σ_ℓ ≈ 23–40 µm | Q-028 |
-| 28 (Back to the table) | The requirements table leaves out resolution, the price being N times coarser | Q-013 |
-| 28 (Back to the table) | "Flat scenes only" is stated with no sign for the user that a scene was not flat | Q-020 |
+| 1 (Title) | The title says "fluorescent scenes" with no limit, while every scene shown is flat, sparse beads | Q-036 |
+| 2 (The sample blurs the beads) | An unaberrated 2 µm bead is not a dot at NA 0.75, though the notes say it "should be a small dot"; the central view alone is not shown | Q-003 |
+| 2 (The sample blurs the beads) | The validation image opens the talk as the clean truth ("match them one by one"), though it has its own objective, filter and focus | Q-002 |
+| 2 (The sample blurs the beads) | "The difference is what the gel did to the light" leaves out the instrument's own aberrations and the other optical path of the validation camera | Q-012 |
+| 4c (The sample dents the wave, differently in each place) | Two emitters get different dents, with no scale for how far apart they must be | Q-010 |
+| 5 (Deconvolution needs a PSF for every region) | Space-variant deconvolution is dismissed because it needs a PSF for every region, with no method named | Q-038 |
+| 7 (What we want) and 27 (table) | "No PSF" is a requirement, while the local stage returns 49 shifts at every pixel | Q-042 |
+| 7 (What we want) and 27 (table) | "No extra hardware" is a requirement, while the FLFM itself has a lenslet array, relays and its own camera | Q-007 |
+| 8c (A light field keeps the parts of the aperture apart) | If asked, the notes say the FLFM is used because it is simpler to build, not because the method needs it | Q-041 |
+| 9a (The FLFM: one view per piece of the aperture) | "We take the small lenses of the wavefront sensor" invites "so this is Shack–Hartmann sensing"; the core talk has no slide on earlier work (it is backup B8) | Q-007 |
+| 9a (The FLFM: one view per piece of the aperture) | A view is called "a little blurrier" than the full image; optically it is $N=7$ times coarser, and no slide before the backups says so | Q-018 |
+| 13b (Over one small lens, the dent is nearly a tilt) | A piece is treated as a tilt with no condition for when its remainder can be ignored | Q-009 |
+| 13b (Over one small lens, the dent is nearly a tilt) | The straight line drawn is a best fit, while the correlation estimator follows the brightest part of the view's PSF | Q-033 |
+| 13b (Over one small lens, the dent is nearly a tilt) | "The smaller the piece, the better" gives no reason to stop at seven | Q-058 |
+| 14b (Tilt the wave, and its image shifts) | The shift theorem is shown with no numbers (waves of tilt per resolution element) | Q-008 |
+| 14f (Averaging the aligned views gives a dot) | Aligning the views makes them agree; the true bead positions are claimed only in an "if asked" note | Q-019 |
+| 15b (Defocus shifts each view in proportion to its position) | The phase is said to grow with the square of the distance, which is paraxial; the objective has NA 0.75 | Q-055 |
+| 15b (Defocus shifts each view in proportion to its position) | "The sample's dents follow no such rule", though part of any aberration is defocus and does follow it | Q-021 |
+| 16 (Different emitters, different shifts) | Two emitters meet the same lenses, with no word on how an array at the pupil can see a change across the field | Q-043 |
+| 20 (First, one shift per view) | The 49 global shifts are shown as one number per view, with no check that they form one wavefront | Q-022 |
+| 20 (First, one shift per view) | All 49 views are averaged at equal weight, dark and clipped ones included | Q-027 |
+| 21 (One shift per view is not enough) | The local warp is shown as registering both regions, with no null test that it cannot invent spots | Q-001 |
+| 21 (One shift per view is not enough) | "Every pixel of every view shifts on its own", while each pixel's shift is chosen from evidence pooled over a Gaussian window σ_ℓ ≈ 23–40 µm | Q-028 |
+| 18a (Our microscope: 7×7 views) | No resolution is quoted; if asked, the answer is about 4 µm as sampled, not the 2.58 µm of Section 3.6 | Q-025 |
+| 18a (Our microscope: 7×7 views) | The relays are left out of the drawing, so nothing says how the array was placed at the pupil image | Q-035 |
+| 18c (Three cameras see the same beads) | "Nothing is in the way and the wave stays round": the validation camera looks through the slide with a dry objective, and its own aberration is not characterized | Q-002 |
+| 23a-23c (Gel drop) | The arcs are attributed to the drop, with no capture of the same beads without gel | Q-012 |
+| 23a-23c (Gel drop) | Reconstruction parameters are set per scene, and the talk does not say so | Q-005 |
+| 23d (One blurred patch becomes three beads) | The validation camera "says yes" to three beads, but it was registered to the reconstruction, in this figure with an extra scale fitted to the final image | Q-064 |
+| 23d (One blurred patch becomes three beads) | The title says three beads; the prepared wording is "the validation image shows three beads there" | Q-001 |
+| 23e (Local refinement deepens the gap) | One chosen, self-normalized line profile stands for the quantitative evidence | Q-014 |
+| 25a (First tissue slice) | The blur is put down to uneven tissue, with no word on scattering, and 25b shows a halo that stays | Q-011 |
+| 25c (Local refinement matters more) | The gel-against-tissue difference rests on one drop and two slices with different settings | Q-006 |
+| 25d (One blurred patch becomes two beads) | The patch is said to split into two cores after the local stage, while 25b already shows two and the dip in $G$ is 0.74 | Q-001 |
+| 25d (One blurred patch becomes two beads) | The conventional curve has a small second bump, so "one hump" depends on the criterion for resolved | Q-024 |
+| 26d (The two stages divide the work) | The thesis figure's cyan inset is left out: the validation image shows two beads there that the final image merges | Q-063 |
+| 26d (The two stages divide the work) | "What the whole field shares, global alignment removes" is read off the images; the displacement fields are not shown | Q-006 |
+| 27 (Discussion) | Two emitters are said to share a distant layer and not a near one; in a thin-layer model the shared patch does not grow with distance | Q-010 |
+| 27 (Discussion) | The price is given as "each view is blurrier", without the factor or the full-aperture alternative | Q-013 |
+| 27 (Discussion) | "Scenes that were flat here" is stated with no sign for the user that a scene was not flat | Q-020 |
+| 29 (What's next) | Structured illumination is priced at "about nine captures"; sectioning needs three, and it already exists in an FLFM | Q-066 |
+| 29 (What's next) | A corrected focal stack is announced, while the alignment cannot tell depth from aberration | Q-020 |
 
 | Question | Backup slide would show |
 | --- | --- |
-| Q-001 | The orange inset of `fig:trio-eyedrop-dense6` and the cyan inset of `fig:trio-chicken-sparse` cropped at full size, the conventional image, G and I_rect side by side: crops of Figures 5.1 and 5.3 (B5 shows other figures, `fig:trio-eyedrop-dense7` and `fig:trio-chicken-dense`, so it does not cover these insets). A null test would need T-004. |
-| Q-002 | The full optical path with both cameras (existing B7), marking where the validation camera sits, then one Appendix D figure (D.1: the three orange-inset beads). |
+| Q-001 | Core slides 23d and 25d already show both insets at every stage beside the validation camera; B10 adds the whole field of the first tissue slice. A null test would need T-004. |
+| Q-002 | The full optical path with all three cameras (existing B7, Figure C.1), marking the slide between the beads and the validation objective. |
 | Q-003 | The central view and the unaligned mean next to the conventional image, G and I_rect. This needs new runs, T-001. |
 | Q-004 | No thesis figure supports speed. A runtime and frame-rate line would need T-002. |
 | Q-005 | The settings table of Appendix A (existing B4), one row per scene, beside the four final images. A sensitivity sweep would need T-004. |
-| Q-006 | The four trio thumbnails of slide 26 with their settings in one table; displacement-field statistics would need T-007. |
+| Q-006 | The four trio thumbnails with their settings in one table (the four-scene summary slide was dropped); displacement-field statistics would need T-007. |
+| Q-007 | Earlier work on splitting the pupil (existing B8), with a line added on what a Shack–Hartmann sensor records against what a view records. |
 | Q-008 | `fig:aberration-segments` (a) annotated with the waves of tilt per resolution element from the full answer (a derivative of the figure). |
 | Q-010 | `fig:aberration-segments` (a, b) with the footprint on the aberrating layer drawn at two heights above the emitters (a derivative of the figure). |
 | Q-011 | The line profile and the cyan inset of `fig:trio-chicken-sparse`, cropped to one bead to show the halo after the global stage; core and halo fractions would need T-006. |
 | Q-012 | The full optical path (existing B7) with the tube lens, relays and the no-coverslip drop marked; the no-sample control would need T-008. |
-| Q-014 | The line profiles of Fig. 5.1 and Fig. 5.3 side by side (the only two figures with profiles; derivatives of the figures); per-bead statistics would need T-006. |
+| Q-014 | The line profiles of Fig. 5.1 and Fig. 5.3 side by side (the only two figures with profiles; core slides 23e and 25d show them one at a time); per-bead statistics would need T-006. |
 | Q-016 | A capture where the local stage did not help: T-012 produces it. |
-| Q-020 | `fig:axial-parallax` (the slide 12 figure), showing that depth shifts the views by an amount proportional to the view's position. |
+| Q-018 | The aperture split and its factors of N (existing B1), with the frequency support of one view inside that of the full pupil added. |
+| Q-020 | `fig:axial-parallax` (existing B1; also small on slide 29), showing that depth shifts the views by an amount proportional to the view's position. |
 | Q-021 | `fig:reconstruction-sequence` (Appendix A) beside a map of the 7×7 global shifts of one scene, a new plot from run data (T-013), not a derivative of the figure; the mode fit would also need T-013. |
 | Q-022 | The same map of 49 global shifts, a new plot from run data (T-013), to see whether they form one smooth field; the curl check would also need T-013. |
 | Q-025 | The design table (existing B3) with the as-built numbers, and the field-and-sampling slide (existing B2), which shows alpha but would need the 4 µm bound added; a measured resolution would need T-006. |
-| Q-027 | `fig:raw-capture` (a), showing the dark corner views and dimmer edge views (a derivative of the figure). |
+| Q-027 | `fig:raw-capture` (a), showing the dark corner views and dimmer edge views (a derivative of the figure; core slide 9b shows a raw frame of the gel). |
 | Q-028 | The local score and settings (existing B4) with the Gaussian window drawn to scale on the inset of `fig:trio-eyedrop-dense6`. |
 | Q-034 | The design table (existing B3) with the view pitch of 400 pixels against the 411 computed from the design; the check would need T-008. |
-| Q-036 | `fig:trio-chicken-dense` full size (existing B5), the densest scene shown. |
+| Q-036 | `fig:trio-chicken-dense` full size, the scene with the bright cluster. The deck has no such backup (B5 is now the second gel field only). |
+| Q-063 | Figure D.4 (`fig:validation-chicken-dense`) with its cyan inset enlarged. The deck has no such backup. |
+| Q-064 | Figure D.1 (`fig:validation-eyedrop-dense6`) with the registration written beside it: one scale, one rotation, one shift for the whole field. |
+| Q-066 | A three-row table, new: Zhai et al. 2022, Hinsdale et al. 2015 and this proposal, with captures per section, what is sectioned, and whether a sample aberration is corrected. |
 
-The other 28 tier-A and tier-B questions need no backup slide.
+The other 26 tier-A and tier-B questions need no backup slide.

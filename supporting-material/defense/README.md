@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-18 (Appendix D update record); 2026-12-14
+> **Reviewed:** 2026-12-22 (title, Section 5.3, Section 6.3 and talk update record); 2026-12-18 (Appendix D update record); 2026-12-14
 
 ## Purpose
 
@@ -40,7 +40,7 @@ Seat keys, used in file names, IDs and the `Seats` field: `optics`, `microscopy`
 
    To run a round, start a Claude session from the repository root and say what you want:
    - Questioning round: "Mock round N, questioning, tier A, skip entries solid in their last two rounds". Claude reads `questions.md` without showing the answers, asks each question, presses with its Follow-ups, then appends one `prep-log.md` row per question.
-   - Interrupted talk: "Mock round N, interrupted-talk, from slide X". Claude interrupts using `talk-notes.md` and logs each interruption the same way.
+   - Interrupted talk: "Mock round N, interrupted-talk, from slide X" (X is the design id in the slide footer, for example 14b). Claude interrupts using `talk-notes.md` and logs each interruption the same way.
    - After a round: update the Readiness fields, then run the checker (below).
    - The finish line's "solid in two rounds in a row" is read from the last two `prep-log.md` rows for each Q-ID.
 6. Finish line: every tier-A question solid in two rounds in a row, one full interrupted talk that reaches the end, and every concept explained cleanly at the board.
@@ -213,3 +213,4 @@ Optional, when the committee's names become known: give each seat the relevant p
 ## Update record
 
 - 2026-12-18, Appendix D (validation-camera comparison, added 2026-12-17; working tree, not yet committed at the time of the update). Q-001 and Q-002 rewritten around the validation images (Q-002 retitled), Q-019 and Q-024 updated, Q-059 pointed to Appendix D. New entries: Q-064 (tier A, registration and circularity), Q-063 (tier B, the unresolved pair of Figure D.4), Q-065 (tier C, defocused validation beads), T-018 (refit Figure D.1's scale against $G$), E-002 (Section 5.3 calls the Figure D.4 pair "isolated beads"). T-003 closed as done. Spacings quoted in Q-001, Q-024 and Q-063 were measured on the exported inset images (two brightest local maxima). Checker: 65 questions (tier A 19, B 31, C 15), 14 concepts, 18 author tasks, 2 confirmed thesis errors, 155 raw panel questions; no answer field pending.
+- 2026-12-22, thesis and seminar changes of 2026-12-16 to 2026-12-22 (overleaf at commit `a467753`). Title without "2D": Q-004, Q-020 and Q-036. Rewritten Section 5.3: quotes and dependent sentences in Q-001, Q-006, Q-011, Q-024, Q-046 and Q-063. Structured-illumination citations of Section 6.3: new entry Q-066 (tier B), written from the local PDFs of Zhai et al. 2022, Abrahamsson et al. 2017 and Hinsdale et al. 2015. Built deck: `talk-notes.md` re-keyed to the design ids of `seminar.pptx`, talk references in Q-003, Q-007, Q-018 and Q-025 and in E-001 updated. C-007 whiteboard corrected (Figure 4.1 shows two emitters). No panel seat has read the built deck; the panel saw the 2026-12-06 outline. Checker: 66 questions (tier A 19, B 32, C 15), 14 concepts, 18 author tasks, 2 confirmed thesis errors, 155 raw panel questions; no answer field pending.

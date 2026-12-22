@@ -2,9 +2,9 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-21 (Q-003: two baselines, two gains; in-band SNR; 3D follow-up, linked from Q-020); 2026-12-18 (Appendix D: Q-001, Q-002, Q-019, Q-024, Q-059 updated; Q-063 to Q-065 added); 2026-12-14
+> **Reviewed:** 2026-12-22 (title without "2D"; Section 5.3 wording; talk references; Q-066 added); 2026-12-21 (Q-003: two baselines, two gains; in-band SNR; 3D follow-up, linked from Q-020); 2026-12-18 (Appendix D: Q-001, Q-002, Q-019, Q-024, Q-059 updated; Q-063 to Q-065 added); 2026-12-14
 
-Ranked question entries; the format is in `README.md`. Merged from the 155 raw panel questions (`panel/`, fate of each in `panel/merge-record.md`) and verified against the thesis at commit `8959915`. Tiers rank likelihood times damage: A likely and costly if answered badly, B plausible or likely but easy, C unlikely or mostly a knowledge test. All answer fields are drafted; none is `pending`.
+Ranked question entries; the format is in `README.md`. Merged from the 155 raw panel questions (`panel/`, fate of each in `panel/merge-record.md`) and verified against the thesis at commit `8959915`; entries touched by later thesis changes were rechecked at `a467753` (see the update record in `README.md`). Tiers rank likelihood times damage: A likely and costly if answered badly, B plausible or likely but easy, C unlikely or mostly a knowledge test. All answer fields are drafted; none is `pending`.
 
 ## Tier A
 
@@ -60,7 +60,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Status:** needs-author-evidence
 - **Tasks:** T-003, T-004, T-005
 - **Concepts:** C-013, C-014
-- **Text note:** Appendix A.2 states the risk ("can change the local shape and spacing of features"); Chapter 5 reads the inset spots as beads, and Appendix D now backs that reading for the orange inset of Figure 5.1 and the cyan inset of Figure 5.3. Section 5.3's "splits into two distinct cores" is the author's call: along the profile $G$ already gives two peaks with a dip to about 0.74. Information only.
+- **Text note:** Appendix A.2 states the risk ("can change the local shape and spacing of features"); Chapter 5 reads the inset spots as beads, and Appendix D now backs that reading for the orange inset of Figure 5.1 and the cyan inset of Figure 5.3. Section 5.3's "splits the elongated patch of the first cyan inset into two cores" is the author's call: along the profile $G$ already gives two peaks with a dip to about 0.74. Information only.
 - **Readiness:** not yet
 
 ### Q-002: Why is the validation camera only a reference, in an appendix?
@@ -126,7 +126,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - prior-art (R-prior-art-18): For a single light-field capture the natural baselines are the plain average of unaligned views and refocusing with one depth parameter; why is neither shown?
   - audience (R-audience-02): An unaberrated 2 µm bead at NA 0.75 is a disc several resolution elements wide; it looks like a dot only at the resolution of a view. What is the right baseline? Show the central view next to $I_{rect}$.
   - seed (R-seed-03): A microscope stopped down to $NA_{view}\approx0.1$ has the same resolution and little aberration blur; is the gain over it only the $N^2$ light?
-- **Trigger:** Section 5.1 (05_results.tex): "We compare each reconstruction with this conventional image, registered to it."; Figure 5.1 caption (fig:trio-eyedrop-dense6, PDF p. 32): "the conventional image, downsampled and registered to the reconstruction"; talk outline, slide 2: "These 2 µm beads should look like dots."
+- **Trigger:** Section 5.1 (05_results.tex): "We compare each reconstruction with this conventional image, registered to it."; Figure 5.1 caption (fig:trio-eyedrop-dense6, PDF p. 32): "the conventional image, downsampled and registered to the reconstruction"; talk slide 2, notes: "in a good image it should be a small dot".
 - **Why it bites:** It questions what the method adds at all. Each view already has $NA_{view}\approx0.1$ and so little aberration blur; if the central view alone looks like $I_{\mathrm{rect}}$, the gain is light, not correction, and the comparison with a full-NA image downsampled to 2 µm pixels flatters the method.
 - **Short answer:** In sharpness, no: the best $I_{\mathrm{rect}}$ can reach is the sharpness of one view, the same as a microscope stopped down to $NA_{view}$; the thesis says the resolution is that of a view. The two baselines show two different gains. Against the stopped-down microscope or the central view the gain is light, not sharpness: the views inside the $7\times7$ grid cover about 42 times the pupil area of the central view, so a stopped-down microscope would need that much longer exposure for the same signal. Against the conventional image the gain is sharpness, not light: it collects the same photons, but those from the outer segments land in the wrong place. Only the aligned average has both, and the alignment is what turns the outer segments' light into signal instead of blur. I did not show the central view or the unaligned mean next to $G$ and $I_{\mathrm{rect}}$, and I should have; those are the fair baselines for the light.
 - **Full answer:** Resolution. Each view is a conventional microscope of aperture $NA_{view}$ (Section 3.3), and averaging recovers no spatial frequencies beyond a view's (Section 6.2; C-005). So $I_{\mathrm{rect}}$ cannot be sharper than one unaberrated view, and a microscope stopped down to $NA_{view}\approx0.1$ has the same limit. The thesis does not claim otherwise.
@@ -176,12 +176,12 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - microscopy (R-microscopy-20): What frame rate does the light-field camera reach at full frame, how long does one reconstruction take, and in what sense is the method high-speed?
   - vision (R-vision-25): The local stage searches 289 candidates for each of 49 views with Gaussian filters up to σ = 20 px; what is the reconstruction time per frame, and how does it scale with q > 1?
   - prior-art (R-prior-art-25): Tissue exposures are 24 ms while Section 2.3 cites 1,000 volumes per second [34]; is high-speed the acquisition, the reconstruction, or neither?
-  - audience (R-audience-01): Which experiment supports each word; is the run time compatible with the "real time" of slide 30?
+  - audience (R-audience-01): Which experiment supports each word; is the run time compatible with the "real time" of slide 30 (now backup B9)?
   - seed (R-seed-02): No runtime and no fidelity measure is reported.
-- **Trigger:** Title page (misc/thesis-fields.tex; PDF p. 1): "Light Field Microscopy for High-Speed High-Fidelity Recovery of Aberrated 2D Fluorescent Scenes".
+- **Trigger:** Title page (misc/thesis-fields.tex; PDF p. 1): "Light Field Microscopy for High-Speed High-Fidelity Recovery of Aberrated Fluorescent Scenes" ("2D" was removed on 2026-12-16; the limit to flat bead scenes is Q-036, 3D is Q-020).
 - **Why it bites:** The title makes two claims and the thesis measures neither: no frame rate, no reconstruction time, no moving sample, no fidelity measure. An examiner can ask the author to point to the result behind each word, and there is none in the usual sense.
 - **Short answer:** "High-speed" in the title means a single capture: one exposure, with no scanning, no trial images and no measurement per region, unlike the AO and pupil-segmentation methods of Chapter 2. Our light-field exposures were 680 µs under gel and 24 ms in tissue. I did not image a moving sample or report a reconstruction time, so I claim nothing about processing speed. "High-fidelity" is supported only by the four scenes: compact spots where the conventional image is blurred, and two line profiles. There is no fidelity measure against a known scene; I concede the title states the goal more strongly than the evidence.
-- **Full answer:** Speed. The thesis sets itself against methods that need several exposures: sensorless AO took 23 images to correct 11 modes (Débarre et al., Section 2.2), Ji et al. and Scrimgeour and Curtis image one pupil segment at a time, and Wu et al. scan (Section 2.3). Here one exposure holds every view, and the correction runs afterwards (Chapter 1, last paragraph). The exposures are in Table C.2: 680 µs for the gel scenes, 24 ms for the tissue scenes. That is the sense of "high-speed" (talk design, `docs/superpowers/specs/2026-12-06-seminar-talk-design.md`, line 88). The camera's frame rate and the reconstruction time are not in the thesis; I can state them if measured (T-002). The 1,000 volumes per second in Section 2.3 are Wang et al.'s, with their own system, not ours.
+- **Full answer:** Speed. The thesis sets itself against methods that need several exposures: sensorless AO took 23 images to correct 11 modes (Débarre et al., Section 2.2), Ji et al. and Scrimgeour and Curtis image one pupil segment at a time, and Wu et al. scan (Section 2.3). Here one exposure holds every view, and the correction runs afterwards (Chapter 1, last paragraph). The exposures are in Table C.2: 680 µs for the gel scenes, 24 ms for the tissue scenes. That is the sense of "high-speed" (talk design, `docs/superpowers/specs/2026-12-06-seminar-talk-design.md`, Constraints). The camera's frame rate and the reconstruction time are not in the thesis; I can state them if measured (T-002). The 1,000 volumes per second in Section 2.3 are Wang et al.'s, with their own system, not ours.
 
   Fidelity. The evidence is visual: in all four scenes the reconstruction turned the field-varying blur into compact spots (abstract), and two line profiles give numbers for one bead pair each (dips 0.72, 0.60, 0.45 under gel; no dip, 0.74, 0.58 in tissue). Results are judged visually by decision (`planning/open-questions.md`). There is no ground truth comparison and no per-bead statistic (Q-014). What the method avoids by construction is the artifact of a wrong PSF, since none is used (Section 6.2); that is a design property, not a measured fidelity.
 
@@ -195,10 +195,10 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - overleaf/front/abstract.tex ("In all four scenes …").
   - overleaf/main/06_discussion_and_conclusions.tex: Section 6.2 (no PSF; resolution of a view).
   - planning/open-questions.md: row on evaluation metrics (results judged visually, 2026-11-25).
-  - docs/superpowers/specs/2026-12-06-seminar-talk-design.md, line 88 ("High-speed" refers to the single capture; no claim about processing time).
+  - docs/superpowers/specs/2026-12-06-seminar-talk-design.md, Constraints ("High-speed" refers to the single capture; no claim about processing time).
 - **Concede or defend:** Concede that neither word is backed by a measurement: no frame rate, no runtime, no moving sample, no fidelity metric. Defend the single-exposure acquisition, which is what the method needs and what the competing methods do not have.
 - **Traps:**
-  - Do not quote a frame rate, a reconstruction time or "real time"; none was measured. The talk's closing slide on real-time neuronal imaging is a vision, not a result.
+  - Do not quote a frame rate, a reconstruction time or "real time"; none was measured. Backup slide B9 on real-time neuronal imaging is a vision, not a result.
   - Do not adopt Wang et al.'s 1,000 volumes per second as ours.
   - Do not define "high-fidelity" as "no artifacts" without saying that this was not measured.
 - **Follow-ups:**
@@ -259,8 +259,8 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Variants:**
   - prior-art (R-prior-art-19): Under the gel one shift per view removed most of the blur, so that aberration was close to isoplanatic and the field-varying claim rests on two tissue fields judged by eye; what shows that the local stage corrects a field-varying aberration and not residual misregistration? And if one shift per view collapses both the wide arcs at the top of Figure 5.1 and the short streaks at the bottom, why did the conventional blur differ so much across the field?
   - audience (R-audience-22): Under the gel a single AO correction would have done much the same; can you show the local displacement fields themselves, in gel against tissue? With one drop and two slices reconstructed with different $\sigma_\ell$ and $\beta$, how do you rule out the settings?
-- **Trigger:** Abstract (front/abstract.tex): "In tissue, where the tissue's structure, and with it the aberration, changes from one bead to the next, local refinement produced the clearest changes."; Section 6.1 (06_discussion_and_conclusions.tex): "Under the gel, this stage alone brought most of the improvement" and "Thus, both stages improved both sample types, in proportions that follow how much of the aberration the field shares."
-- **Why it bites:** The abstract and Section 6.1 present the gel-versus-tissue balance as a property of the samples. With two fields per sample type and different parameters, exposures and dilutions per scene, the inference is weak, and the direct measurement, the displacement fields, exists but is not shown.
+- **Trigger:** Section 5.3 (05_results.tex): "In tissue, more of the improvement comes from local refinement than under the gel."; Abstract (front/abstract.tex): "In tissue, where the tissue's structure, and with it the aberration, changes from one bead to the next, local refinement produced the clearest changes."; Section 6.1 (06_discussion_and_conclusions.tex): "Under the gel, this stage alone brought most of the improvement" and "Thus, both stages improved both sample types, in proportions that follow how much of the aberration the field shares."
+- **Why it bites:** Section 5.3 now states the comparison outright, with no measure of "improvement", and the abstract and Section 6.1 present the gel-versus-tissue balance as a property of the samples. With two fields per sample type and different parameters, exposures and dilutions per scene, the inference is weak, and the direct measurement, the displacement fields, exists but is not shown.
 - **Short answer:** It is an interpretation of four scenes, not a measured property, and I should present it that way. The pattern I report is that under gel $G$ already removes most of the blur, while in tissue the clearest changes come from the local stage; Section 6.1 explains it by how finely the structure varies. The scenes also differ in $\sigma_\ell$, $\beta$, thresholds, exposure and dilution, so I cannot separate the sample from those confounders with this data. The displacement fields would test it directly; their statistics are already recorded per run and I can tabulate them.
 - **Full answer:** What is observed. Under gel, global alignment collapses most coma-like structures into compact spots (Section 5.2); in tissue, local refinement gives the clearest changes (Section 5.3; Section 6.1). The abstract states the explanation: a smooth, homogeneous drop gives an aberration that changes gradually, tissue one that changes "from one bead to the next".
 
@@ -272,7 +272,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Evidence:**
   - overleaf/front/abstract.tex (gel: "changes gradually"; tissue: "changes from one bead to the next").
   - overleaf/main/06_discussion_and_conclusions.tex: Section 6.1, paragraphs 1–2.
-  - overleaf/main/05_results.tex: Sections 5.2, 5.3.
+  - overleaf/main/05_results.tex: Section 5.2; Section 5.3 ("more of the improvement comes from local refinement than under the gel").
   - overleaf/main/a_reconstruction_method.tex: Table A.1.
   - overleaf/main/d_system_details.tex: Table C.2 (exposures and dates); Appendix C.4 (samples and dilutions).
   - overleaf/main/04_image_reconstruction.tex: Figure 4.2 caption (global shift (16, 32) px; mean local displacements $(-4.6,-4.5)$ and $(1.6,2.7)$ px).
@@ -281,6 +281,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - supporting-material/defense/concepts.md: C-007, C-008.
 - **Concede or defend:** Concede that four scenes with different settings cannot establish a sample property, and that the abstract states it more firmly than the evidence allows. Defend the physical explanation (Section 6.1, the lateral scale of the index structure, citing Ji 2017) as the hypothesis the observations fit, and the existence of a cheap direct test.
 - **Traps:**
+  - Do not put a share or percentage on "more of the improvement" (Section 5.3); it is judged by eye.
   - Do not say the gel aberration is field-invariant; Figure 4.2 shows residuals of several pixels in opposite directions under gel, whether from the gel or the instrument.
   - Do not argue from the distance of the aberrating structure; see Q-010.
   - Do not claim the parameters were the same across samples.
@@ -333,6 +334,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - Do not describe papers you have not read (Poyneer, Clare and Lane, Wu, Ko and Davis); say they are on your reading list.
   - Do not defend the Chapter 1 sentence as a statement about all Shack–Hartmann sensors.
 - **Follow-ups:**
+  - You say "no added hardware" (Section 6.2), and the talk's table says "no extra hardware". Is the FLFM itself not extra hardware? Relative to a conventional microscope, yes: a lenslet array, relays and a camera of its own (Appendix C.1). The claim is narrower: correcting the aberration adds no corrector, wavefront sensor or guide star to the light-field microscope.
   - Is averaging instead of driving a corrector enough for a thesis? It is the point: it removes the corrector and the per-region measurement, at the price of the view's resolution (Section 6.2).
   - Why not reconstruct the wavefront from the shifts? It is possible (about 96 slope numbers per field point, C-009) and would be needed for deconvolution (Q-013); the thesis deliberately stops at the shifts.
 - **Status:** needs-author-evidence
@@ -497,10 +499,10 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - evaluation (R-evaluation-19): How do you separate what the method corrects from the halo it cannot, and know the cores are beads and not aligned speckle? Did you measure the peak-to-halo ratio in $G$ and $I_{rect}$?
   - prior-art (R-prior-art-21): How does "aberrations as shifts" relate to the optical memory effect, in particular the shift-shift memory effect of forward-scattering tissue (Judkewitz et al., 2015), and which part of the light does the method correct?
   - audience (R-audience-21): What fraction of each bead's light is in the core and in the halo, before and after, and how would the method behave at 300 or 500 µm?
-- **Trigger:** Section 5.3 (05_results.tex): "Global alignment restores a compact core in most beads, still surrounded by a wide, faint halo." and "the tissue is heterogeneous throughout its thickness"; Figure 3.4(b, c) (fig:raw-capture, PDF p. 25).
+- **Trigger:** Section 5.3 (05_results.tex): "$G$ restores a compact core in most beads, but within a wide, faint halo" and "The tissue itself is heterogeneous in structure, so even a slice of uniform thickness aberrates the light of neighboring beads differently"; Figure 3.4(b, c) (fig:raw-capture, PDF p. 25).
 - **Why it bites:** Chicken breast scatters as well as aberrates, the tissue results show a halo the method does not remove, and the local stage could in principle align random grains into cores. If the tissue result is partly aligned speckle, the strongest evidence for the local stage weakens.
 - **Short answer:** The thesis does not separate scattering from aberration, and I concede that chicken breast tests aberration correction in the presence of scattering, not apart from it. A shift per view can only move light, so diffuse scattered light that reaches every segment stays as a halo, which is what we see around the cores after global alignment. Could the local stage align grains into cores? In principle yes; thresholding and the wide window make it less likely, but I ran no test. I have no measured scattering coefficient for the slices, so I would not say how many mean free paths they are.
-- **Full answer:** What the thesis reports. After global alignment most tissue beads have a compact core "still surrounded by a wide, faint halo" (Section 5.3). The slices are about 100 to 200 µm by eye, not measured, and both the excitation and the detected fluorescence cross them (Appendix C.4).
+- **Full answer:** What the thesis reports. In the first tissue sample, global alignment gives most beads a compact core "but within a wide, faint halo"; in the second it leaves the beads above the bright cluster diffuse (Section 5.3). Section 5.3 attributes the bead-to-bead change to aberration by a heterogeneous structure and does not mention scattering. The slices are about 100 to 200 µm by eye, not measured, and both the excitation and the detected fluorescence cross them (Appendix C.4).
 
   What the model can and cannot do. The method corrects displacements of views (Section 4.1), and a two-dimensional warp cannot represent multiple scattering or lost signal (method note §13). Light scattered in many directions reaches every segment and adds a diffuse background to every view, which no shift concentrates (C-002, reasoning). AO likewise corrects aberration, not scattering (Hampson et al., p. 28). The halo is therefore expected to survive, and it may even grow after local refinement: for the capture of Figure 5.3 (`2_7_26`, sparse chicken, 24 ms) the chicken curation note records that the local output raised the bright support by about 41.8% over the global one, which "may mean stronger halo/background rather than compactness", and recommends presenting that scene as separation rather than compactness. That is a rough check on embedded presentation panels, in a candidate note, and the deck's run may differ from the thesis run (`research-context/experiment-summaries/chicken-result-aggregation.md`). The peak-to-halo ratio in $G$ and $I_{\mathrm{rect}}$ was not measured (T-006).
 
@@ -508,7 +510,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 
   Prior art. The shift-shift memory effect of forward-scattering tissue (Judkewitz et al. 2015) is the natural link, but I have not read it, so I won't characterize it (T-011). At 300 or 500 µm I expect more scattered light and fewer bead images that the views can match; not tested.
 - **Evidence:**
-  - overleaf/main/05_results.tex: Section 5.3 ("still surrounded by a wide, faint halo"; "heterogeneous throughout its thickness").
+  - overleaf/main/05_results.tex: Section 5.3 ("but within a wide, faint halo"; "leaves the beads above it diffuse"; "The tissue itself is heterogeneous in structure").
   - overleaf/main/d_system_details.tex: Appendix C.4 (slice thickness by eye; light paths through the slice), Table C.2 (24 ms).
   - overleaf/main/a_reconstruction_method.tex: Appendix A.2 (thresholds, argmax, no smoothing), Table A.1 ($\sigma_\ell$ 15 and 20).
   - research-context/method-notes/rectification-pipeline/end-to-end-pipeline-explanation.md: §13 ("A two-dimensional warp cannot represent … multiple scattering, or lost signal").
@@ -805,7 +807,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Variants:**
   - optics (R-optics-17): Explain aliasing for an incoherent image sampled at $\alpha\approx1.3$; the 49 views sit at different sub-pixel offsets, so could sub-pixel shift-and-add have recovered the optical 2.58 µm instead of the pixel-limited 4 µm?
   - microscopy (R-microscopy-10): Why undersample, and what is the measured resolution of $I_{rect}$? What blur does whole-pixel quantization add after averaging 49 views?
-- **Trigger:** Section 3.6 (03_light_field_microscope.tex): "so each view resolves 2.58~$\mu$m laterally"; Appendix B.1, Undersampling (b_derivations.tex): "If $\alpha<2$ the pixel, not the optics, limits the lateral resolution, which becomes about $2p$ instead of $\Delta x_{LF}$"; talk outline, slide 18: "a lateral resolution of 2.58 µm, comparable to the 2 µm beads".
+- **Trigger:** Section 3.6 (03_light_field_microscope.tex): "so each view resolves 2.58~$\mu$m laterally"; Appendix B.1, Undersampling (b_derivations.tex): "If $\alpha<2$ the pixel, not the optics, limits the lateral resolution, which becomes about $2p$ instead of $\Delta x_{LF}$". The talk no longer quotes a resolution (since 2026-12-22); the notes of slide 18a point here if asked.
 - **Why it bites:** The thesis quotes two resolutions for the same view, and the body quotes the better one. An optics examiner will read Appendix B.1 and ask which one the images reach; the answer is that neither was measured, and the body's sentence overstates it.
 - **Short answer:** The optics of a view give 2.58 µm; our pixels limit what we record to about $2p$, about 4 µm, twice the bead diameter. Section 3.6 quotes 2.58 µm as if the view achieved it, and that overstates it; the sampled resolution is about 4 µm, as Appendix B.1 says. I did not measure either on the beads. The undersampling was not the design target: the design aimed at $\alpha\approx1.9$ for a 550 µm field, and the stock 55 mm lenslets fill only two thirds of each view's cell, so sampling fell to about 1.3, still inside the 1 to 2 range the design accepts (Appendix C.2). Sub-pixel alignment could in principle recover some of the gap; it is implemented but not used.
 - **Full answer:** The two numbers. Optics: $\Delta x_{LF}=\lambda/(2NA_{view})$, 2.58 µm with 7.5 lenslets across the pupil (Section 3.6; Appendix B.2 table). Sampling: one pixel covers $p\approx1.99~\mu$m, so $\alpha=\Delta x_{LF}/p\approx1.29$; below Nyquist ($\alpha\ge2$) "the pixel, not the optics, limits the lateral resolution, which becomes about $2p$", about 4 µm, $2/\alpha\approx1.55$ times coarser (Appendix B.1). On 2026-11-25 I decided to keep the optical value in the body and the pixel limit in the appendix (`planning/writing-log.md`), but Section 3.6 then reads as if 2.58 µm were achieved; that is error E-001 in this dossier.
@@ -889,7 +891,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - evaluation (R-evaluation-17): Explain why averaging aligned views cannot extend the support beyond $2NA_{view}/\lambda$ and what averaging $N^2$ views does buy; could sub-pixel registration of 49 undersampled views recover the pixel-limited resolution, as in multi-frame super-resolution?
   - prior-art (R-prior-art-22): Why does the piston between segments, which a segmented telescope must phase, not matter to you? At what aberration strength does the aberrated full-NA image stop beating your NA 0.1 image, and where do your scenes sit?
   - audience (R-audience-06): Which contributions to the full-pupil OTF does the FLFM never record, and what does $I_{rect}$ gain over a microscope whose aperture is closed to NA 0.1 and exposed 49 times longer?
-- **Trigger:** Section 6.2 (06_discussion_and_conclusions.tex): "since averaging recovers no lost spatial frequencies"; talk outline, slide 11: "Each view is a small microscope: $N$ times coarser laterally".
+- **Trigger:** Section 6.2 (06_discussion_and_conclusions.tex): "since averaging recovers no lost spatial frequencies"; talk slide 9a, notes: "each view is a little blurrier than the full image" (the factor $N$ is only on backup B1).
 - **Why it bites:** Section 6.2 says that averaging "recovers no lost spatial frequencies" without showing where they go. An optics examiner will want the frequency-plane picture, the role of piston, and whether the loss is forced by segmenting the pupil or chosen by averaging; a vague answer suggests the author does not know why the method stops at $NA_{view}$.
 - **Short answer:** The full-pupil OTF reaches $2NA/\lambda$; one segment's reaches $2NA_{view}/\lambda$, 7.5 times less, and the average of aligned views, a sum of segment OTFs, has the same support. The band between comes from interference between segments, which needs their relative phase. The FLFM records each segment separately, so that band is lost, and piston, which leaves every view unchanged, cannot be seen. The loss comes from separate recording, not from averaging; averaging buys light (Q-003).
 - **Full answer:** The board (C-005).
@@ -994,7 +996,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - optics (R-optics-23): Which aberration mode is fundamentally indistinguishable from a change in emitter depth? Would a fiducial layer at known depth, a second emission wavelength or a sample model break the ambiguity, and at what cost to the single-capture claim?
   - evaluation (R-evaluation-24): What in the thesis supports the abstract's 3D sentence? For two emitters at different depths inside one Gaussian window, which shift does the local stage choose?
   - audience (R-audience-25): The method assumes every emitter lies within $\Delta z_{LF}$, about 3.2 µm, of one plane, while a cell monolayer is 5 to 10 µm thick; would anything in the displacement fields warn a user that the scene was not flat?
-- **Trigger:** Abstract (front/abstract.tex): "Since depth also shifts the views, the same alignment could extend the method to 3D scenes."; Section 6.2: "the alignment cannot tell these shifts from those of the aberration"; Section 6.3: "it could correct the aberration within such a stack from the views alone".
+- **Trigger:** Abstract (front/abstract.tex): "Since depth also shifts the views, the same alignment could extend the method to 3D scenes."; the title (misc/thesis-fields.tex), which since 2026-12-16 no longer says "2D"; Section 6.2: "the alignment cannot tell these shifts from those of the aberration"; Section 6.3: "it could correct the aberration within such a stack from the views alone".
 - **Why it bites:** The abstract ends on a 3D extension that the thesis supports with no experiment, while Section 6.2 states the ambiguity that undermines it. A thick sample is the normal case in biology, so the examiner asks what the method does there today.
 - **Short answer:** Without a model or a prior, I cannot: depth parallax and the defocus part of an aberration draw the same map of view shifts (C-008), as Section 6.2 says. For a flat scene that is harmless. In a thick sample I expect the local stage to pull each window's dominant emitter into register, flattening the sample silently, and to favour the brighter emitter where two depths share a window; I have no experiment. The abstract's 3D sentence is a proposal from Section 6.3, not a result.
 - **Full answer:** The ambiguity. An emitter $\Delta z$ from focus is shifted by $\Delta z\tan\theta$ in each view (Section 3.3); paraxially this is proportional to the view's position, which is the defocus map $2W_{20}(\xi_k,\eta_k)$ (C-008). At one field point the alignment sees only the sum. Breaking it needs information the views alone lack: a fiducial at known depth, a second wavelength, or a sample model. The thesis assumes a flat scene, all emitters within about $\Delta z_{LF}$ of one plane, so that depth shifts them by less than one resolution element (Section 4.1), and tests none of these.
@@ -1015,10 +1017,12 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - supporting-material/defense/concepts.md: C-006, C-008.
 - **Concede or defend:** Concede that the 3D sentence has no supporting experiment, that the method assumes a flat scene, and that it cannot tell depth from defocus without extra information. Defend the 2D scope of the results and the ambiguity as the known one between refocusing and defocus, which a fiducial or a prior can break.
 - **Traps:**
+  - Do not call the method inherently 2D, and do not call it a 3D method: it was demonstrated on flat scenes, and 3D is proposed.
   - Do not say the method works in 3D or would fail visibly on a thick sample; neither was tested.
   - Do not confuse the flatness bound $\Delta z_{LF}$, about 3.2 µm (axial resolution), with a view's axial range, about 22.4 µm.
   - Do not offer a fix as if it were done; none of the remedies was tried.
 - **Follow-ups:**
+  - Your title does not say 2D. Do you claim 3D? No. The title names the problem; the abstract, Chapter 1 and Chapter 6 give the demonstrated scope as 2D scenes. The shift model is not specific to a plane, so 3D is the natural extension, but the alignment as it stands cannot separate depth from aberration, and no 3D scene was tested (scope of the title: Q-036).
   - How would you test it? Beads at two known depths; none recorded.
   - Does a fiducial break the single-capture claim? No, if it is in the same capture; it adds a sample requirement.
   - Why not a stopped-down microscope instead? It has one perspective and no parallax, so it cannot separate depths; see Q-003 (two baselines, and 3D as what the single capture adds beyond light).
@@ -1167,7 +1171,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Question:** The only numbers in Chapter 5 are dip ratios along one hand-placed segment per figure, each profile normalized to its own maximum. What criterion do you use for resolved, how much do the ratios change if the segment moves by one pixel or the conventional image is registered one pixel differently, and what is the smallest bead separation you show resolved in $I_{rect}$, given that the profiled pairs are about 10 and 18 µm apart?
 - **Variants:**
   - optics (R-optics-18): For two equal points at the Rayleigh separation the dip is about 0.73 for a circular pupil and higher for a square one, so a dip to 0.72 already counts as resolved; why normalize each profile to its own maximum rather than compare absolute peaks in $G$ and $I_{rect}$, which share one display window?
-- **Trigger:** Section 5.2 (05_results.tex): "between them, the intensity falls only to about 0.72 of the maximum, hardly below the fainter bead itself"; Figure 5.1 caption (PDF p. 32): "each profile normalized to its own maximum"; Section 5.3: "$G$ gives two peaks about 9 pixels apart".
+- **Trigger:** Section 5.2 (05_results.tex): "between them, the intensity falls only to about 0.72 of the maximum, hardly below the fainter bead itself"; Figure 5.1 caption (PDF p. 32): "each profile normalized to its own maximum"; Section 5.3: "$G$ shows two peaks about 9 pixels apart".
 - **Why it bites:** The dip ratios are the only numbers in Chapter 5. If "resolved" has no stated criterion, the segments were placed by hand, the pairs are far above the resolution limit and the normalization hides the absolute peaks, the examiner can say the numbers illustrate rather than measure.
 - **Short answer:** No formal criterion: resolved means a visible dip between two peaks. The 0.72 is against the brighter bead; the fainter peaks at about 0.78, so the conventional dip is only 7% below it, which is why Section 5.2 says the two beads "form one wide hump". Against the fainter peak, $G$ dips to about 0.66 and $I_{\mathrm{rect}}$ to 0.52 (derived). The pairs, about 10 and 18 µm apart, are far above the 4 µm limit, and the segment was not varied. The profiles illustrate; they do not measure resolution.
 - **Full answer:** The values (plotted data). Eyedrop pair: conventional fainter peak about 0.78, dip 0.72, brighter 1.0; $G$ fainter 0.92, dip 0.60; $I_{\mathrm{rect}}$ fainter 0.86, dip 0.45. Dip over fainter peak: about 0.93, 0.66 and 0.52 (derived). Chicken pair: $G$ peaks 1.00 and 0.99 with a dip of 0.74; $I_{\mathrm{rect}}$ 1.00 and 0.95 with 0.58 (Section 5.3; plotted data).
@@ -1618,14 +1622,16 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Tier:** B
 - **Kind:** scope
 - **Seats:** microscopy, vision, evaluation
-- **Question:** Your scenes are bright point emitters on a dark background, the easiest case for block matching, while the title and abstract speak of 2D fluorescent scenes. For a line-like or extended structure, local correlation suffers from the aperture problem, and in uniform regions it has no information. What would the local stage return along an edge or inside a uniform region, and why should we expect the method to work beyond beads?
+- **Question:** Your scenes are bright point emitters on a dark background, the easiest case for block matching, while the title promises "aberrated fluorescent scenes" with no limit and the abstract "2D fluorescent scenes". For a line-like or extended structure, local correlation suffers from the aperture problem, and in uniform regions it has no information. What would the local stage return along an edge or inside a uniform region, and why should we expect the method to work beyond beads?
 - **Variants:**
   - microscopy (R-microscopy-19): The method resolves about 4 µm and was shown only on dried 2 µm beads lying under, not inside, the aberrating material; which concrete biological measurement would it enable today, at what labeling density, and what would you image first?
   - evaluation (R-evaluation-20): What evidence do you have for extended or dense structure, and inside one Gaussian window of $\sigma_\ell=11.5$ px, how much contrast does the score need to pick the right shift?
-- **Trigger:** Section 6.3 (06_discussion_and_conclusions.tex): "Our bead scenes are sparse, with bright, point-like emitters on a dark background, so each bead is easy to find in every view."; Chapter 1: "such as subcellular processes".
-- **Why it bites:** The title and abstract speak of 2D fluorescent scenes, and every result is a sparse bead field. Block matching is known to fail along edges and in flat regions, so the examiner asks whether the method generalizes at all and what biological use it has now.
-- **Short answer:** My evidence is beads only, and Section 6.3 says so: sparse, bright emitters on a dark background are the easy case. Along an edge the score is flat in the edge direction, so noise or the tie rule sets that component; in a uniform region both, which does no harm inside but can move its boundaries. I have no evidence for extended structure; Section 6.3's stripe illumination is a proposal, with no test recorded.
-- **Full answer:** What the thesis shows. Four scenes, all 2 µm beads dried on a slide, under gel or under chicken tissue (Appendix C.4). Section 6.3 states the limit: "Our bead scenes are sparse, with bright, point-like emitters on a dark background, so each bead is easy to find in every view", while biological samples are dimmer, denser and extended and "give the alignment less contrast". Chapter 1's "subcellular processes" motivates the field; it is not a claim of the thesis. The abstract names the beads after its claim.
+- **Trigger:** Title page (misc/thesis-fields.tex): "Recovery of Aberrated Fluorescent Scenes"; Section 6.3 (06_discussion_and_conclusions.tex): "Our bead scenes are sparse, with bright, point-like emitters on a dark background, so each bead is easy to find in every view."; Chapter 1: "such as subcellular processes".
+- **Why it bites:** The title names fluorescent scenes in general, the abstract 2D ones, and every result is a sparse, flat bead field. Block matching is known to fail along edges and in flat regions, so the examiner asks whether the method generalizes at all and what biological use it has now.
+- **Short answer:** The title names the problem; what I demonstrated is flat bead scenes. My evidence is beads only, and Section 6.3 says so: sparse, bright emitters on a dark background are the easy case. Along an edge the score is flat in the edge direction, so noise or the tie rule sets that component; in a uniform region both, which does no harm inside but can move its boundaries. I have no evidence for extended structure; Section 6.3's stripe illumination is a proposal, with no test recorded.
+- **Full answer:** What the title covers. It names the aim, correcting aberrated fluorescent scenes, and since 2026-12-16 no longer says "2D", because nothing in the shift model is specific to a plane and 3D is the natural extension (`planning/writing-log.md`, 2026-12-16). The demonstrated scope is stated in the text: the abstract and Chapter 1 say 2D, and Chapter 6 opens with "2D fluorescent scenes" and closes on "2D bead scenes". So the title is wider than the evidence, and the text says by how much. The 3D side is Q-020.
+
+  What the thesis shows. Four scenes, all 2 µm beads dried on a slide, under gel or under chicken tissue (Appendix C.4). Section 6.3 states the limit: "Our bead scenes are sparse, with bright, point-like emitters on a dark background, so each bead is easy to find in every view", while biological samples are dimmer, denser and extended and "give the alignment less contrast". Chapter 1's "subcellular processes" motivates the field; it is not a claim of the thesis. The abstract names the beads after its claim.
 
   What the local stage returns (C-013; method note §5.5, §13).
   - Along an edge or a line: shifting along it barely changes the score, so the component along the line is set by noise or, on exact ties, by the first candidate in row-major order, which biases ambiguous matches toward negative shifts. The component across the line is well determined.
@@ -1638,7 +1644,9 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Evidence:**
   - overleaf/main/06_discussion_and_conclusions.tex: Section 6.3 (sparse bead scenes; biological samples give the alignment less contrast; stripe illumination).
   - overleaf/main/01_introduction.tex ("such as subcellular processes").
-  - overleaf/front/abstract.tex (2D fluorescent scenes; beads under gel and tissue).
+  - overleaf/misc/thesis-fields.tex (title); overleaf/front/abstract.tex (2D fluorescent scenes; beads under gel and tissue).
+  - overleaf/main/06_discussion_and_conclusions.tex: opening ("We corrected aberrations in 2D fluorescent scenes"), last paragraph ("2D bead scenes").
+  - planning/writing-log.md: row 2026-12-16 (title without "2D"; "2D" kept in the abstract and Chapter 1).
   - overleaf/main/d_system_details.tex: Appendix C.4 (beads dried on the slide).
   - overleaf/main/a_reconstruction_method.tex: Appendix A.2 (tie rules), Table A.1 ($\sigma_\ell$).
   - overleaf/main/05_results.tex: Sections 5.2, 5.3 (the densest cases are bead clusters).
@@ -1646,6 +1654,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - supporting-material/defense/concepts.md: C-011, C-013, C-014.
 - **Concede or defend:** Concede that all evidence is sparse beads, that edges and uniform regions leave the local shift undetermined in one or both directions, and that no biological use is demonstrated. Defend that Section 6.3 states the limit itself, and that neither the shift model nor the global stage depends on the scene being beads, only on there being structure to match.
 - **Traps:**
+  - Do not read the title as a claim that dense, extended or 3D scenes were corrected; give the demonstrated scope in the same sentence.
   - Do not claim the method works on cells or tissue structure; no such scene is in the thesis.
   - Do not say the Gaussian window solves the aperture problem; it pools evidence but cannot create texture along a line.
   - Do not quote a contrast threshold; none is recorded.
@@ -1655,7 +1664,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Status:** answerable
 - **Tasks:** none
 - **Concepts:** C-013
-- **Text note:** The abstract states the correction for "2D fluorescent scenes" without a limit; it names the beads later in the abstract, and Section 6.3 states the sparse-bead limit, but the claim sentence itself carries none. Information only.
+- **Text note:** With "2D" gone from the title, the abstract's "2D fluorescent scenes" is the first place a reader meets the scope. The abstract states the correction for "2D fluorescent scenes" without a limit; it names the beads later in the abstract, and Section 6.3 states the sparse-bead limit, but the claim sentence itself carries none. Information only.
 - **Readiness:** not yet
 
 ### Q-037: What did you compare the local stage against?
@@ -2022,7 +2031,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 
   With a water-dipping objective (reasoning; no such test is recorded). The surface terms would shrink in both samples, by amounts set by the gel's and the tissue's indices, which are not recorded. What remains in the tissue is its internal heterogeneity (Section 5.3), so the tissue scenes are the more likely to keep a clear improvement; the gel scenes might keep little if the drop is as homogeneous as the abstract says. That is a prediction, not a result.
 - **Evidence:**
-  - overleaf/main/05_results.tex: Section 5.2 (dome-shaped drop; surfaces of different tilt and thickness; blur changing along the drop's edge), Section 5.3 (tissue heterogeneous throughout its thickness).
+  - overleaf/main/05_results.tex: Section 5.2 (dome-shaped drop; surfaces of different tilt and thickness; blur changing along the drop's edge), Section 5.3 ("The tissue itself is heterogeneous in structure, so even a slice of uniform thickness aberrates the light of neighboring beads differently").
   - overleaf/main/06_discussion_and_conclusions.tex: Section 6.1 ("mainly through its smooth surface above the beads").
   - overleaf/front/abstract.tex ("the smooth surface of a homogeneous drop").
   - overleaf/main/02_literature_review.tex: Section 2.2 (patches of a few micrometres in highly curved samples such as zebrafish larvae).
@@ -2037,7 +2046,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - Do not state which scenes would improve as a fact; no test is recorded.
   - Do not quote refractive indices for the gel or the tissue; none is recorded.
 - **Follow-ups:**
-  - Is the tissue result partly a surface effect too? Possibly: the slice's top faces air. The thesis attributes the tissue aberration to its heterogeneity (Section 5.3); no test separating the two is recorded.
+  - Is the tissue result partly a surface effect too? Possibly: the slice's top faces air. Section 5.3 attributes the tissue aberration to its structure, saying that "even a slice of uniform thickness" would aberrate neighboring beads differently. That is an argument from the tissue's heterogeneity, not a measurement: the thickness was judged by eye (Appendix C.4), the slices were not shown to be uniform, and no test separates the surface from the interior.
   - Why no coverslip? Appendix C.1 records the fact, not a reason.
 - **Status:** needs-author-evidence
 - **Tasks:** T-005
@@ -2134,9 +2143,9 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Tier:** B
 - **Kind:** weakness
 - **Seats:** seed
-- **Question:** In Figure D.4 the validation camera shows two beads in the cyan inset, where $I_{\mathrm{rect}}$ shows one compact center, and Section 5.3 calls them isolated beads. Did the reconstruction fail there, and what is the smallest separation it resolves?
+- **Question:** In Figure D.4 the validation camera shows two beads in the cyan inset, where $I_{\mathrm{rect}}$ shows one compact center, and Section 5.3 counts that inset among the beads that gain compact centers. Did the reconstruction fail there, and what is the smallest separation it resolves?
 - **Variants:** none
-- **Trigger:** Figure D.4 caption (e_validation_comparison.tex): "The cyan inset shows two beads close together, which $I_{\mathrm{rect}}$ does not separate: it shows them as one compact center."; Section 5.3 (05_results.tex): "leaves the isolated beads above it diffuse. $I_{\mathrm{rect}}$ gives these beads compact centers (orange insets, and the cyan inset of the second sample)".
+- **Trigger:** Figure D.4 caption (e_validation_comparison.tex): "The cyan inset shows two beads close together, which $I_{\mathrm{rect}}$ does not separate: it shows them as one compact center."; Section 5.3 (05_results.tex): "leaves the beads above it diffuse. $I_{\mathrm{rect}}$ gives these beads compact centers (orange insets, and the cyan inset of the second sample)".
 - **Why it bites:** It is the one place where the reference disagrees with the reconstruction, and Chapter 5 presents that inset as a success. The examiner can ask whether "compact center" hides a merged pair, and how many other spots are pairs.
 - **Short answer:** It is the resolution limit, not a misalignment. The two beads are about 3.25 px of the reconstruction grid apart in the validation image, about 6.5 µm. A view resolves about 4 µm with our pixels, the average is no sharper than one view, and in tissue the views keep a residual halo, so two unequal beads 6.5 µm apart merge. The reconstruction gathers them into one compact center on the pair, not into a diffuse blob. The validation camera separates them because it uses the full aperture. I report the disagreement in the Figure D.4 caption, and Section 5.3 no longer calls them isolated beads (E-002).
 - **Full answer:** The measurement (derived 2026-12-18). In the exported cyan inset of Figure D.4, upsampled four times by nearest neighbour, the two brightest local maxima of the validation image are 13 upsampled pixels apart: 3.25 px of the reconstruction grid, about 6.5 µm at $p\approx1.99$ µm (the provenance records note that the object-space pixel size is not confirmed). The fainter is about 0.63 of the brighter (display-mapped values, linear window). In $I_{\mathrm{rect}}$ the main peak lies within a pixel of the brighter validation bead, with a shoulder toward the fainter one; by eye it is one spot.
@@ -2146,7 +2155,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   What it says about the method. The local stage aligns views; it does not raise resolution above a view's. Figure D.4 shows roughly where merging starts in tissue. Nothing points to misplacement: the merged spot sits on the pair.
 - **Evidence:**
   - overleaf/main/e_validation_comparison.tex: Figure D.4 caption.
-  - overleaf/main/05_results.tex: Section 5.3 ("the isolated beads above it"; "compact centers (orange insets, and the cyan inset of the second sample)").
+  - overleaf/main/05_results.tex: Section 5.3 ("the beads above it"; "compact centers (orange insets, and the cyan inset of the second sample)").
   - overleaf/main/06_discussion_and_conclusions.tex: Section 6.2 ("Its resolution is that of a view").
   - overleaf/main/b_derivations.tex: Appendix B.1 (about $2p\approx4$ µm).
   - candidate-outputs/figures-source/validation_13_7_dense_chicken/selected/assets/validation_zoom_2.png and local_zoom_2.png (the measurement; zoom ROI and 4x upsampling in candidate-outputs/figures-source/13_7_dense_chicken/trio-recipe.json).
@@ -2164,7 +2173,54 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
 - **Status:** answerable
 - **Tasks:** none
 - **Concepts:** C-011
-- **Text note:** Section 5.3 says $G$ "leaves the isolated beads above it diffuse" and that $I_{\mathrm{rect}}$ "gives these beads compact centers (orange insets, and the cyan inset of the second sample)", but Figure D.4 shows that the cyan inset holds two close beads. Recorded as E-002; fixed 2026-12-18 ("isolated" removed).
+- **Text note:** Until 2026-12-18 Section 5.3 said $G$ "leaves the isolated beads above it diffuse" and that $I_{\mathrm{rect}}$ "gives these beads compact centers (orange insets, and the cyan inset of the second sample)", but Figure D.4 shows that the cyan inset holds two close beads. Recorded as E-002; fixed 2026-12-18 ("isolated" removed).
+- **Readiness:** not yet
+
+### Q-066: Structured illumination already exists in an FLFM: what is left, and what does it cost?
+
+- **Tier:** B
+- **Kind:** prior-art
+- **Seats:** seed
+- **Question:** Section 6.3 proposes structured illumination to section a focal stack, and cites Zhai et al. 2022, who already built it into an FLFM and call it "speed-loss-free". What is left for you to do? You put the price at nine captures; where does nine come from if sectioning needs three? And if one capture records all the planes at once, what will make each plane of the stack free of light from the others?
+- **Variants:** none
+- **Trigger:** Section 6.3 (06_discussion_and_conclusions.tex): "First, it sections optically", citing Zhai et al. 2022, "and so would keep each plane of a focal stack free of light from other depths", citing Hinsdale et al. 2015; "The price is more captures: three phase-shifted images per orientation, usually repeated for three orientations, nine in all, instead of one."
+- **Why it bites:** The section offers as future work something its own first citation has done, and the two citations section in different ways: one removes background from outside the whole volume, the other sections one plane at a time and pays for each. The nine captures come from a third technique. An examiner who knows structured illumination will pull these apart.
+- **Short answer:** Structured illumination in an FLFM is not new, and I cite it as existing. What I propose is combining it with our correction: Zhai et al. reconstruct with a measured PSF and do not correct a sample aberration that varies across the field. Sectioning needs three images at three grid phases; nine is the usual count for doubling the lateral resolution, so three is the fairer price here. Their "speed-loss-free" reuses each image in neighbouring triplets, so the frame rate is kept, but each section still uses three captures. And sectioning every plane of a stack is harder than my sentence suggests: either the grid is refocused for each plane, or the simultaneous planes need a dedicated reconstruction. That is open work.
+- **Full answer:** What Zhai et al. did. A digital micromirror device in the illumination path projects a fringe pattern at three phases, one orientation. The three frames are combined view by view into a sectioned image, and the volume is then reconstructed by Richardson–Lucy deconvolution with a PSF calibrated on beads. They report removing the out-of-focus background in larval zebrafish and mouse cortex in vivo at up to 40 Hz. They measured the PSF because of "the inevitable aberration in the system", and say that off-axis aberrations elsewhere in the field remain. No correction of a sample-induced, field-varying aberration is described.
+
+  Why "speed-loss-free" does not contradict the price. With the phase stepped continuously, any three consecutive frames form a valid triplet, so $3n$ frames give $3n-2$ sectioned images instead of $n$. The rate of sectioned images approaches the camera's. Each one still combines three exposures, so the scene must hold still over three frames (derived). For one snapshot the price stays three captures.
+
+  Three or nine. Sectioning by a projected grid uses three images at phases 0, 2π/3 and 4π/3 (Neil et al., p. 1905). Nine, three phases at three orientations, is Gustafsson's acquisition for doubling the lateral resolution (p. 84). Section 6.3 writes "usually repeated for three orientations", which describes that method; sectioning does not require it.
+
+  Whole volume or each plane. Zhai et al. set the fringe period from the depth of field of their FLFM, about 90 µm, so the pattern marks the whole imaged volume and what is removed is the background outside it (my reading of their design). Within the volume, planes are separated by the light field and the deconvolution, not by the grid. Hinsdale et al. do section each plane, by refocusing the grid and the detection together with a tunable lens and taking three images per plane, for a stack of 30. For our about seven planes per capture that would be about 21 captures (derived), and the light field's single-capture depth is given up.
+
+  Sectioning simultaneous planes. The closest case I know is Abrahamsson et al. 2017, who record nine focal planes at once under a three-beam pattern, 15 images for the volume. They had to reconstruct each plane separately, which gives "some rejection of out-of-focus light"; they expect that reconstructions with "true optical sectioning capability" can be found, and do not give one (their Section 6). An FLFM focal stack is computed from views rather than recorded plane by plane, so it would need a reconstruction of its own (reasoning).
+
+  Under aberration. The sample also blurs the projected pattern. Débarre et al. show that the modes which change how the grid is imaged reduce the sectioned signal most, and corrected them with a deformable mirror, one correction per frame. Our alignment acts on the detected views only and cannot restore the pattern in the sample (C-002, reasoning). Section 6.3 says this "calls for further research".
+- **Evidence:**
+  - overleaf/main/06_discussion_and_conclusions.tex: Section 6.3, structured-illumination paragraphs.
+  - literature/Zhi Kong 2022 background inhibited and speed loss free volumetric imaging in vivo structured illumination FLFM.pdf (local, Git-ignored; Zhai et al. 2022, doi 10.3389/fnins.2022.1004228): "Optical design" and Figure 1 (micromirror device, fringe period from the depth of field), "System calibration" (measured PSF, off-axis aberrations), "Optical sectioning algorithm" (three phases), "Interleaved reconstruction" ($3n-2$), "Discussions and conclusions" (40 Hz).
+  - literature/Abrahamsson 2017 Multifocus structured illumination microscopy for fast volumetric super-resolution imaging.pdf (local; not cited in the thesis): Fig. 1 (nine planes, 15 images), Section 6 (plane-by-plane reconstruction).
+  - literature/hinsdale 2015 Volumetric structured illumination microscopy enabled by a tunable-focus lens.pdf (local): three phase images per plane, 30-image stack.
+  - literature/notes/neil-1997-structured-light-sectioning.md (p. 1905: three images).
+  - literature/notes/gustafsson-2000-lateral-sim.md (p. 84: nine images, lateral resolution).
+  - literature/notes/debarre-2008-adaptive-optics-sim.md (grid modes; one correction per frame).
+  - overleaf/main/03_light_field_microscope.tex: Section 3.3 (about $N$ depth planes per capture).
+  - supporting-material/defense/concepts.md: C-002.
+- **Concede or defend:** Concede that structured illumination in an FLFM exists, that nine is the count for lateral super-resolution and sectioning needs three, and that per-plane sectioning of a stack from simultaneous views is unsolved here. Defend the direction: what I found in these papers does not combine sectioning with a PSF-free correction of a field-varying aberration, and Section 6.3 presents it as future work.
+- **Traps:**
+  - Do not say nobody has put structured illumination in an FLFM; Section 6.3 cites the paper that did.
+  - Do not say that nobody has combined it with aberration correction; only these papers were read.
+  - Do not repeat "nine captures" as the price of sectioning.
+  - Do not say our alignment would repair the aberrated grid; it acts on the detection side only.
+- **Follow-ups:**
+  - Could it be done with fewer than three? Zhai et al. describe their own earlier version with two images, one structured and one uniform ("HiLo"), at half the speed of a plain FLFM.
+  - Does structured illumination give up your single capture? Yes, for a snapshot. The second use in Section 6.3, breaking a dense scene into bright features to ease the alignment, needs only a pattern in the capture; whether one pattern is enough was not tested.
+  - Would you gain resolution as well? That is a different use, with the nine images; it is not proposed in Section 6.3.
+- **Status:** answerable
+- **Tasks:** none
+- **Concepts:** C-002
+- **Text note:** Section 6.3's price sentence joins the three phases of sectioning (Neil et al.) to the nine images of lateral resolution doubling (Gustafsson). "The price is more captures: three phase-shifted images instead of one, for each plane the grid is focused on" would match the use proposed there. The same count appears on talk slide 29 ("about nine captures instead of one"). The author keeps both as they are (2026-12-22), so be ready to give the three-image count when asked. Information only.
 - **Readiness:** not yet
 
 ## Tier C

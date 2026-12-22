@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-18 (C-011 lists Q-063); 2026-12-14
+> **Reviewed:** 2026-12-22 (C-002 lists Q-066; C-007 whiteboard: Figure 4.1 has two emitters); 2026-12-18 (C-011 lists Q-063); 2026-12-14
 
 Concept entries; the format is in `README.md`. Each entry is meant for the whiteboard: what to draw first, the derivation tied to the thesis numbering, the usual misreadings, and two or three questions to test yourself. Equation names are the thesis `\label` names (for example `eq:axial-lf`, Eq. 3.5); the equations of Chapter 4 and Appendix A have no labels and are cited by number (Eq. 4.1 to 4.3, Eq. A.1 to A.6). Numbers come from the thesis at commit `8959915` or are derived here from its numbers; derived values are marked "derived". The entries are ordered optics first (C-001 to C-009), then the design (C-010, C-011), then the reconstruction (C-012 to C-014).
 
@@ -48,7 +48,7 @@ Concept entries; the format is in `README.md`. Each entry is meant for the white
   - Write one view of three emitters that each meet a different aberration. Why is it not a translated copy of the scene?
   - Why does a speckled excitation change bead brightness but not bead shape in a wide-field image?
   - Which terms of the full-pupil PSF does the FLFM never record?
-- **Questions:** Q-011, Q-042, Q-059
+- **Questions:** Q-011, Q-042, Q-059, Q-066
 - **Readiness:** not yet
 
 ### C-003: A tilt over one pupil segment shifts the whole view
@@ -147,7 +147,7 @@ Concept entries; the format is in `README.md`. Each entry is meant for the white
 ### C-007: Field-varying aberration through a pupil array, and the isoplanatic patch
 
 - **One sentence:** Every field point fills the whole pupil but carries its own pupil phase, so a view is not shifted rigidly but warped: each emitter moves by the mean slope of its own wavefront over the segment, and the patch over which this shift stays the same is set by the aberrating structure.
-- **Whiteboard:** Start from Figure 4.1 (one emitter, index variations in the sample, the distorted wavefront reaching the lenslets), then simplify to one thin layer at height $h$: two emitters, the layer above them, the objective. From each emitter draw the narrow cone that reaches one segment (half-angle about $NA_{view}$) and mark where it crosses the layer: the footprint, of width $w\approx2hNA_{view}$. Write the shift as the phase difference across the two ends of the footprint. Then draw the second emitter's footprint, displaced by $\Delta x$. Finish with the astronomical picture for contrast.
+- **Whiteboard:** Start from Figure 4.1 (two emitters in the same sample, in panels (a) and (b): each wavefront crosses different index variations and reaches the lenslets with its own distortion and its own piecewise-linear fit), then simplify to one thin layer at height $h$: both emitters in one drawing, the layer above them, the objective. From each emitter draw the narrow cone that reaches one segment (half-angle about $NA_{view}$) and mark where it crosses the layer: the footprint, of width $w\approx2hNA_{view}$. Write the shift as the phase difference across the two ends of the footprint. Then draw the second emitter's footprint, displaced by $\Delta x$. Finish with the astronomical picture for contrast.
 - **Derivation:**
   - Each field point $\mathbf x$ has its own pupil phase $W(u;\mathbf x)$. By C-003, view $k$ shows the emitter at $\mathbf x$ moved by $\mathbf s_k(\mathbf x)=f_{obj}\langle\partial W/\partial u\rangle_k(\mathbf x)$. The view is the incoherent sum of all emitters (C-002), each with its own shift, so it is warped by the field $\mathbf s_k(\mathbf x)$: the view index says which segment, the position in the view says which field point. That is why the local displacement $d^\ell_{ij}(y,x)$ of Eq. 4.2 has both (Section 4.1, last paragraph).
   - One thin layer at height $h$ with phase $\varphi(\xi)$ in radians, rays, paraxial: the ray through pupil coordinate $u$ crosses the layer at $\xi=x+hu/f_{obj}$. The mean pupil slope over a segment of width $d$ is $[\varphi(x+b)-\varphi(x+a)]/d$, where $a,b$ are the ends of the footprint, $w=b-a=hd/f_{obj}=2hNA_{view}$. With C-003, $s_k(x)=\frac{\Delta x_{LF}}{2\pi}\,[\varphi(x+b_k)-\varphi(x+a_k)]$: the view shift, in units of $\Delta x_{LF}$, is the phase difference in waves between the two ends of the footprint (derived). The height enters only through where the ends lie.

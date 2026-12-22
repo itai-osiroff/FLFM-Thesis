@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-18 (E-002 added); 2026-12-14
+> **Reviewed:** 2026-12-22 (E-001: talk no longer repeats it); 2026-12-18 (E-002 added); 2026-12-14
 
 Confirmed errors, for the author to act on or not; the format is in `README.md`.
 
@@ -10,10 +10,10 @@ The merge of the 155 raw panel questions (2026-12-13, thesis at commit `8959915`
 
 ### E-001: A view is said to resolve 2.58 µm, but its pixels limit it to about 4 µm
 
-- **Location:** Chapter 3, Section 3.6 (Designing our instrument), third paragraph (overleaf/main/03_light_field_microscope.tex:154); talk outline slide 18 repeats it (docs/superpowers/specs/2026-12-06-seminar-talk-design.md, talk table row 18).
+- **Location:** Chapter 3, Section 3.6 (Designing our instrument), third paragraph (overleaf/main/03_light_field_microscope.tex:154). The talk repeated it on slide 18 until 2026-12-22, when the view resolution was left out of the talk.
 - **Error:** The main text says each view "resolves 2.58~$\mu$m laterally", comparable to the 2 µm beads. But each view is sampled at $\alpha\approx1.29$ (stated one paragraph earlier as $\alpha\approx1.3$), and Appendix B.1 shows that below $\alpha=2$ the pixel, not the optics, limits a view to about $2p\approx4~\mu$m. The 2.58 µm is the optical $\Delta x_{LF}$, not the resolution the sampled view reaches, and the comparison with the 2 µm beads inherits the problem: 4 µm is about twice the bead diameter. Three panel seats raised it independently (R-optics-17, R-microscopy-10, R-audience-12; Q-025). There is a counter-reading: Appendix B.1 itself calls 2.58 µm "the optical $\Delta x_{LF}$ quoted in" Section 3.6, so "resolves" may be meant optically. The main text does not say so, however, and a reader takes "resolves" to mean the resolution the view reaches.
 - **Evidence:** Section 3.6 (03_light_field_microscope.tex:152): "gives each view about 550~$\mu$m, sampled at $\alpha\approx1.3$". Section 3.6 (:154): "so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}". Appendix B.1 (b_derivations.tex:16): "Resolving $\Delta x_{LF}$ needs at least two pixels across it, so Nyquist sampling is $\alpha\ge2$". Appendix B.1 (:36): "$p\approx1.99~\mu$m and, with $\Delta x_{LF}=2.58~\mu$m (\cref{sec:app-resolution}), $\alpha\approx1.29$". Appendix B.1, Undersampling (:38): "If $\alpha<2$ the pixel, not the optics, limits the lateral resolution, which becomes about $2p$ instead of $\Delta x_{LF}$" and "For our instrument, $2p\approx4~\mu$m against the optical $\Delta x_{LF}=2.58~\mu$m quoted in \cref{sec:design-parameters}".
-- **Suggested correction:** In Section 3.6, replace "so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}" with "so each view has an optical resolution of 2.58~$\mu$m (\cref{tab:app-ideal-fill}); sampled at $\alpha\approx1.3$, its pixels limit it to about 4~$\mu$m (Appendix~\ref{sec:app-sampling}), about twice the 2~$\mu$m beads in \cref{ch:results}". Alternatively, keep "comparable" only if the author means the optical figure and says so. Correct talk slide 18 the same way. Section 6.2 says the resolution "is that of a view, $N$ times coarser than the diffraction limit"; check that this sentence is meant optically.
+- **Suggested correction:** In Section 3.6, replace "so each view resolves 2.58~$\mu$m laterally (\cref{tab:app-ideal-fill}), comparable to the 2~$\mu$m beads in \cref{ch:results}" with "so each view has an optical resolution of 2.58~$\mu$m (\cref{tab:app-ideal-fill}); sampled at $\alpha\approx1.3$, its pixels limit it to about 4~$\mu$m (Appendix~\ref{sec:app-sampling}), about twice the 2~$\mu$m beads in \cref{ch:results}". Alternatively, keep "comparable" only if the author means the optical figure and says so. The talk needs no change (slide 18 no longer quotes a resolution). Section 6.2 says the resolution "is that of a view, $N$ times coarser than the diffraction limit"; check that this sentence is meant optically.
 - **Reported:** 2026-12-13
 
 ### E-002: Section 5.3 calls a pair of beads "isolated beads"

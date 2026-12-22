@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-22 (Morph runs and the image manifest); 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
+> **Reviewed:** 2026-12-22 (opaque fills under Morph; Morph runs and the image manifest); 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
 
 The PowerPoint deck for the seminar talk. The design is in
 `docs/superpowers/specs/2026-12-06-seminar-talk-design.md`.
@@ -57,7 +57,7 @@ those.
 
 - **Slide ids from the design** sit in each content slide's footer, for example `14  ·  Aberrations as shifts`. Removed numbers stay absent, so the defense dossier's references hold. The export reads the id from the footer. Slides without a footer get their id from the layout: the title slide is 1, the closing slide is 31, and the backup divider is B0.
 - **Placeholder shapes** are named `<id>-<kind>-<n>` in PowerPoint's Selection Pane, for example `14-drawing-1`. When you replace a placeholder, give the new shapes names in the same style so the text diff stays readable.
-- **Morph runs**: one design slide built as several PowerPoint slides, tagged `14a`, `14b`, ... in the footer. Shapes that move between them share a name starting with `!!` (for example `!!bead-3`), which tells Morph to pair them: keep those names when editing, and copy a shape to every state it appears in. Straight lines that turn are thin rotated rectangles, since Morph stretches zero-width lines. The run shares the notes budget of its design slide.
+- **Morph runs**: one design slide built as several PowerPoint slides, tagged `14a`, `14b`, ... in the footer. Shapes that move between them share a name starting with `!!` (for example `!!bead-3`), which tells Morph to pair them: keep those names when editing, and copy a shape to every state it appears in. Straight lines that turn are thin rotated rectangles, since Morph stretches zero-width lines. A drawn area that changes shape needs an opaque fill (a darkened theme color, not transparency): PowerPoint morphs it as a mesh of triangles, and a transparent fill shows their seams. The run shares the notes budget of its design slide.
 - **Sections**: one PowerPoint section per segment of the design, plus Backup.
 - **Black background throughout** (supervisor, 2026-12-17, to match her other decks). The theme is a dark one: the master maps background to black and text to white, so new slides, text boxes and tables default to white on black. Theme colors:
   - text: white `FFFFFF`

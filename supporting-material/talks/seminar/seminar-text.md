@@ -324,6 +324,10 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > wave
 
+**label-tilts**
+
+> local tilts
+
 **label-lenses**
 
 > lenses
@@ -351,6 +355,10 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > wave
 
+**label-tilts**
+
+> local tilts
+
 **label-lenses**
 
 > lenses
@@ -377,6 +385,10 @@ the deck is the master, and this file only makes its changes visible in Git diff
 **label-wave**
 
 > wave
+
+**label-tilts**
+
+> local tilts
 
 **label-lenses**
 

@@ -629,30 +629,6 @@
       }
     },
     {
-      "file": "ppt/media/image34.png",
-      "name": "tissue2-global",
-      "sha256": "d78191c5503a96b3d0111b6ef23862b070ed8a3444f9763708e7357a084b6bfe",
-      "slides": [
-        "26b"
-      ],
-      "thesisFigure": "fig:trio-chicken-dense, tissue2-global",
-      "source": {
-        "path": "candidate-outputs/figures-source/13_7_dense_chicken/selected/assets/global_average.png",
-        "sha256": "687bba6729bdbbf05a51f84385f5e71f7f31e5dc59fec4b324cb9423ea6fae2a"
-      },
-      "processing": {
-        "display": "as in the thesis figure",
-        "enlargement": "8x nearest neighbor of the native pixels",
-        "cropColumnRowWidthHeight": [
-          0,
-          0,
-          123,
-          218
-        ],
-        "cropUnits": "zero-based reconstruction pixels of the field (the source file is 4x these)"
-      }
-    },
-    {
       "file": "ppt/media/image37.png",
       "name": "tissue2-final",
       "sha256": "7934cef2a88237cde0b567fcacaddf227004592e6d4579588ca145322c2bd27f",
@@ -699,7 +675,6 @@
       "name": "tissue2-global-orange",
       "sha256": "ea8aabc3f139512eee539a3f9f9bbd93dc0517bbd89ddddee818bf69f9c60d5a",
       "slides": [
-        "26b",
         "26d"
       ],
       "thesisFigure": "fig:trio-chicken-dense, tissue2-global-orange",
@@ -760,7 +735,6 @@
       "name": "tissue2-global-cluster",
       "sha256": "e12a0bf41f70411ba7c4fc1da90e49cd841e7e5c45ccc6ff57237eac840b7973",
       "slides": [
-        "26b",
         "26d"
       ],
       "thesisFigure": "fig:trio-chicken-dense, tissue2-global-cluster",

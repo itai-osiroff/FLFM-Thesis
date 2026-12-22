@@ -41,19 +41,97 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Same beads, from the other side, no gel in the way
 
-**Speaker notes** (132 / 140 words)
+**Speaker notes** (134 / 140 words)
 
 > [DRAFT notes, for the author to rewrite.]
-> These are fluorescent beads, two microns across, under a drop of clear gel. Each bead is practically a point, so in a good image each one should be a small dot. This is what a normal camera sees through the gel.
+>
+> These are fluorescent beads under a drop of clear gel: lit in one color, they glow in another. Each is practically a point, two microns across, so in a good image it should be a small dot. This is what a normal camera sees through the gel.
+>
 > [Click 1: arcs.]
+>
 > Look closely here: every bead is smeared into a wide arc.
+>
 > [Click 2: streaks.]
+>
 > Further down, in the same image, the beads are short streaks instead. So the blur is not one blur. It changes from place to place.
+>
 > [Click 3: validation camera.]
-> And here are the same beads from the other side, with no gel in the way. Compact dots. Match them one by one: this arc is this bead. So the beads are fine. The difference is what the gel did to the light on its way out. Undoing that is the subject of this talk.
+>
+> And here are the same beads from the other side, with no gel in the way. Compact dots. Match them one by one: this arc is this bead. So the beads are fine. The difference is what the gel did to the light. Undoing that is the subject of this talk.
+>
 > [The second camera is the validation camera, introduced on slide 18. The two images have separate display windows, so compare shapes, not brightness. The zooms are brightened equally.]
 
-### Slide 3 · id 3 · Imaging a 3D sample plane by plane is slow
+### Slide 3 · id 4a · Light leaves an emitter as a smooth, round wave
+
+- Layout: CONTENT
+- Footer: 4a · The problem
+
+**4-label-sample**
+
+> sample
+
+**4-caption**
+
+> One emitter:
+> a smooth, round wave
+
+**Speaker notes** (32 words, part of 4)
+
+> [DRAFT notes, for the author to rewrite.]
+> Why does this happen? Look at one emitter, one glowing point inside the sample. Its light leaves as a wave, smooth and round, like the rings around a stone dropped in water.
+
+### Slide 4 · id 4b · The sample dents the wave: an aberration
+
+- Layout: CONTENT
+- Footer: 4b · The problem
+
+**4-label-sample**
+
+> sample
+
+**4-caption**
+
+> Emitter 1:
+> some parts fall behind,
+> others get ahead: dents
+
+**4-label-ideal**
+
+> Dashed: the wave without the sample
+
+**Speaker notes** (54 words, part of 4)
+
+> But the sample is not uniform. In some places light travels a bit slower, in others a bit faster. So parts of the wave fall behind, others get ahead, and it comes out dented. The dashed line is the wave without the sample. We call these dents an aberration, and they blur the image.
+
+### Slide 5 · id 4c · The sample dents the wave, differently in each place
+
+- Layout: CONTENT
+- Footer: 4c · The problem
+
+**4-label-sample**
+
+> sample
+
+**4-caption**
+
+> Emitter 2:
+> another path,
+> different dents
+
+**4-caption-1**
+
+> Emitter 1:
+> its own dents
+
+**4-label-ideal**
+
+> Dashed: the wave without the sample
+
+**Speaker notes** (50 words, part of 4)
+
+> Now take a second emitter, somewhere else in the same sample. Its light takes another path, so it gets other dents. That is why the blur in the first image changed from place to place: arcs near the top, streaks near the bottom. No single correction fits the whole image.
+
+### Slide 6 · id 3 · Imaging a 3D sample plane by plane is slow
 
 - Layout: CONTENT
 - Footer: 3 · The problem
@@ -61,7 +139,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 **3-text-1**
 
 > TEXT
-> Two short lines: fluorescence (excite at one color, image the glow at another); biology is 3D, and plane-by-plane imaging is slow and exposes the sample to more light
+> One short line: biology is 3D, and plane-by-plane imaging is slow and exposes the sample to more light
 
 **3-drawing-2**
 
@@ -69,30 +147,14 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > A simple stack of planes, native shapes
 > Animation: Planes build one at a time (fade), to show the scanning
 
-**Speaker notes** (32 / 100 words)
+**Speaker notes** (41 / 100 words)
 
 > [DRAFT: the slide message from the design; write the notes here.]
-> Fluorescence lights up tagged structures: excite at one color, image the glow at another. Biology is 3D, and imaging it plane by plane is slow and exposes the sample to more light.
-
-### Slide 4 · id 4 · The sample dents the wave, differently in each place
-
-- Layout: CONTENT
-- Footer: 4 · The problem
-
-**4-drawing-1**
-
-> DRAWING  (native shapes)
-> fig:aberration-segments without lenslets or fit, redrawn (overleaf/figures/ch04/aberration-segments.tex)
-> Animation: Morph: the wavefront grows from the emitter and dents as it crosses the sample. Build 2: a second emitter with its own dents (animation priority 3)
-
-**Speaker notes** (42 / 140 words)
-
-> [DRAFT: the slide message from the design; write the notes here.]
-> The sample bends the light, and differently in each place. Light leaves an emitter as a smooth spherical wave; inside the sample the wave gets dented. A second emitter, elsewhere, gets different dents, which is why the blur on slide 2 changes.
+> Undoing the dents is one demand. Speed is another. Biology is 3D, and imaging it plane by plane is slow and exposes the sample to more light. So we also want as few captures as possible. How is this done today?
 
 ## Section: 2. How it is corrected today
 
-### Slide 5 · id 5 · Deconvolution needs a PSF for every region
+### Slide 7 · id 5 · Deconvolution needs a PSF for every region
 
 - Layout: CONTENT
 - Footer: 5 · How it is corrected today
@@ -114,7 +176,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT: the slide message from the design; write the notes here.]
 > Deconvolution: the image of a single point, its point spread function (PSF), describes the blur; if you know the PSF exactly, software can undo the blur. But you must know it, and when it changes across the image you need a PSF for every region.
 
-### Slide 6 · id 6 · Adaptive optics: extra hardware, one region at a time
+### Slide 8 · id 6 · Adaptive optics: extra hardware, one region at a time
 
 - Layout: CONTENT
 - Footer: 6 · How it is corrected today
@@ -130,7 +192,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT: the slide message from the design; write the notes here.]
 > Adaptive optics (AO) measures the dented wave and flattens it with a mirror that changes shape. It works well, but it needs extra hardware, and one correction holds only in one region, so a large field needs many.
 
-### Slide 7 · id 7 · What we want
+### Slide 9 · id 7 · What we want
 
 - Layout: CONTENT
 - Footer: 7 · How it is corrected today
@@ -149,12 +211,13 @@ the deck is the master, and this file only makes its changes visible in Git diff
 | Adaptive optics |   |   |   |   |
 | What we want |   |   |   |   |
 
-**Speaker notes** (18 / 80 words)
+**Speaker notes** (27 / 80 words)
 
 > [DRAFT: the slide message from the design; write the notes here.]
-> What we want: one capture, no PSF, no extra hardware, and a correction that changes across the image.
+>
+> What we want: one capture, no PSF, no extra hardware, and a correction that changes across the image. Can we get all of this from one capture?
 
-### Slide 8 · id 7a · Still to come
+### Slide 10 · id 7a · Still to come
 
 - Layout: CONTENT
 - Footer: 7a · How it is corrected today · optional
@@ -171,7 +234,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: 3. Light fields
 
-### Slide 9 · id 8 · A light field keeps the parts of the aperture apart
+### Slide 11 · id 8 · A light field keeps the parts of the aperture apart
 
 - Layout: CONTENT
 - Footer: 8 · Light fields
@@ -179,7 +242,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 **8-drawing-1**
 
 > DRAWING  (native shapes)
-> Normal camera: the pupil in colored parts, all merging into one blur
+> Normal camera: the pupil in colored parts, all landing together (only where the light goes: the blur itself waits for 14d)
 > Animation: Morph: the colors merge
 
 **8-drawing-2**
@@ -188,12 +251,12 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > Light-field microscope (LFM): the same colored parts land apart
 > Animation: Morph: the colors land apart
 
-**Speaker notes** (51 / 110 words)
+**Speaker notes** (53 / 110 words)
 
 > [DRAFT: the slide message from the design; write the notes here.]
-> A normal camera adds up the light from the whole aperture, so the dents of all its parts mix into one blur. A light-field microscope (LFM) keeps the parts apart. We use the Fourier light-field microscope (FLFM, next slide), which is simpler to build; the single exposure also makes it fast.
+> A normal camera adds up the light from the whole aperture, so the dents of all its parts mix. A light-field microscope (LFM) keeps the parts apart, so each can be corrected. We use the Fourier light-field microscope (FLFM, next slide), which is simpler to build; the single exposure also makes it fast.
 
-### Slide 10 · id 9a · The FLFM: one view per piece of the aperture
+### Slide 12 · id 9a · The FLFM: one view per piece of the aperture
 
 - Layout: CONTENT
 - Footer: 9a · Light fields
@@ -209,7 +272,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT notes, for the author to rewrite. The drawing is still a placeholder.]
 > This is the Fourier light-field microscope, the FLFM. We take the same drawing we used for the wavefront sensor, but now every small lens forms an image of the whole scene. Each lens gets its own piece of the aperture, so it looks from its own angle, like two eyes. A point that is out of focus then sits at a different place in each view. The price is that each view is a little blurrier than the full image.
 
-### Slide 11 · id 9b · Our raw frame: many small images of the same beads
+### Slide 13 · id 9b · Our raw frame: many small images of the same beads
 
 - Layout: CONTENT
 - Footer: 9b · Light fields
@@ -227,34 +290,69 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > One of the views: the whole scene
 
-**Speaker notes** (64 words, part of 9)
+**Speaker notes** (69 words, part of 9)
 
 > And this is what our camera really records, in one exposure. It is the gel drop from the beginning of the talk.
 > [Click: the grid.]
 > Each square is one lens, so one view: seven by seven.
 > [Click: the center view.]
-> Look inside one of them. It is a complete image of the scene, with all the beads. The view next to it shows the same beads, from a slightly different angle.
+> Look inside one of them. It is a complete image of the scene. The view next to it shows the same beads from another angle. So what does the dented wave do to these small images?
 > [If asked: the corners are dark because the aperture is round and the grid is square, so the outermost views get less light. They are also slightly cut, because the Fourier lens and the filters on it are a little too small for the full field at the edge of the grid (Appendix C, Vignetting). It does not affect the method. This is the capture of the first gel field, slides 2 and 23.]
 
 ## Section: 4. Aberrations as shifts
 
-### Slide 12 · id 13 · Over one small lens, the dent is nearly a tilt
+### Slide 14 · id 13a · The dented wave arrives at the small lenses
 
 - Layout: CONTENT
-- Footer: 13 · Aberrations as shifts
+- Footer: 13a · Aberrations as shifts
 
-**13-drawing-1**
+**label-wave**
 
-> DRAWING  (native shapes)
-> fig:aberration-segments (a), redrawn (overleaf/figures/ch04/aberration-segments.tex)
-> Animation: Wipe: the straight green fit is drawn lens by lens over the dented wave
+> wave
 
-**Speaker notes** (20 / 130 words)
+**label-lenses**
 
-> [DRAFT: the slide message from the design; write the notes here.]
-> Follow one emitter's dented wave to the lenses. Over each small lens, the dent is close to a straight tilt.
+> lenses
 
-### Slide 13 · id 14a · One small lens: a flat piece of the wave lands in the center
+**13-caption**
+
+> Each lens gets
+> one piece of the wave
+
+**Speaker notes** (26 words, part of 13)
+
+> [DRAFT notes, for the author to rewrite.]
+> Let's follow the dented wave of one emitter to the lenses. Each small lens gets only its own piece of the wave, between two dotted lines.
+
+### Slide 15 · id 13b · Over one small lens, the dent is nearly a tilt
+
+- Layout: CONTENT
+- Footer: 13b · Aberrations as shifts
+
+**13-label-piece**
+
+> one piece of the wave
+
+**13-label-tilt**
+
+> a straight tilt
+
+**label-wave**
+
+> wave
+
+**label-lenses**
+
+> lenses
+
+**Speaker notes** (45 words, part of 13)
+
+> Take one of these pieces and look at it closely. It is a little curved.
+> [Click: the straight line.]
+> But a straight, tilted line follows it closely, and the smaller the piece, the better. So each lens sees, nearly, one tilt. What does a tilt do to its image?
+> [The dents are drawn much larger than in reality.]
+
+### Slide 16 · id 14a · One small lens: a flat piece of the wave lands in the center
 
 - Layout: CONTENT
 - Footer: 14a · Aberrations as shifts
@@ -271,12 +369,12 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > its view
 
-**Speaker notes** (25 words, part of 14)
+**Speaker notes** (28 words, part of 14)
 
 > [DRAFT notes, for the author to rewrite.]
-> Take one small lens, and a flat piece of the wave. The lens focuses it to a point, right in the center of its view.
+> Take one small lens, and first a flat piece of the wave, no dent. The lens focuses it to a point, right in the center of its view.
 
-### Slide 14 · id 14b · Tilt the wave, and its image shifts
+### Slide 17 · id 14b · Tilt the wave, and its image shifts
 
 - Layout: CONTENT
 - Footer: 14b · Aberrations as shifts
@@ -315,7 +413,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > This is the Fourier shift theorem: a shift by a is a linear phase in the Fourier plane. Our lenses sit in that plane, so the tilt of the wave sets the shift of the view.
 > [Click: the theorem, then its captions. The tilt is the linear phase in u, its slope is a.]
 
-### Slide 15 · id 14c · An aberration tilts each piece, so each view shifts by its own amount
+### Slide 18 · id 14c · An aberration tilts each piece, so each view shifts by its own amount
 
 - Layout: CONTENT
 - Footer: 14c · Aberrations as shifts
@@ -341,12 +439,12 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > One bead, seven views,
 > seven positions
 
-**Speaker notes** (31 words, part of 14)
+**Speaker notes** (37 words, part of 14)
 
-> Now the whole wave. The sample has dented it, and over each lens the dent is nearly a tilt. Each tilt is different, so each view shifts by its own amount.
+> Now the whole wave, with its seven tilts. A piece can also be a bit ahead or behind, but that does not move its image. Each tilt is different, so each view shifts by its own amount.
 > [Drawn as one column of the 7×7 views, so the shifts here are only up and down.]
 
-### Slide 16 · id 14d · A normal camera adds the shifted copies into a blur
+### Slide 19 · id 14d · A normal camera adds the shifted copies into a blur
 
 - Layout: CONTENT
 - Footer: 14d · Aberrations as shifts
@@ -377,7 +475,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > A normal camera adds all the pieces in one image, so the shifted copies land next to each other and we get a streak. This is the blur from the start of the talk.
 
-### Slide 17 · id 14e · Kept apart, the views can be shifted back and averaged: a dot
+### Slide 20 · id 14e · Kept apart, the views can be shifted back and averaged: a dot
 
 - Layout: CONTENT
 - Footer: 14e · Aberrations as shifts
@@ -410,12 +508,12 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > aligns the views,
 > then averages: a dot
 
-**Speaker notes** (52 words, part of 14)
+**Speaker notes** (53 words, part of 14)
 
-> The light field recorded each view separately. So we can measure each shift, shift each view back until they agree, and average. The copies that made a streak now make a dot. This is the whole idea of the talk: the aberration is a set of shifts, and shifts we can undo.
+> The light field recorded each view separately. So we can shift each view back until they agree, and average. The copies that made a streak now make a dot. This is the whole idea of the talk: the aberration is a set of shifts, and shifts we can undo, once we know them.
 > [If asked: the dot is as wide as the bead in one view, not as sharp as the full aperture could give. Alignment makes the views agree with the center view; we do not claim the true bead position.]
 
-### Slide 18 · id 14f · In our microscope: the same beads, shifted between two views
+### Slide 21 · id 14f · In our microscope: the same beads, shifted between two views
 
 - Layout: CONTENT
 - Footer: 14f · Aberrations as shifts
@@ -432,52 +530,214 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > 100 µm
 
-**Speaker notes** (35 words, part of 14)
+**14-label-sample**
 
-> Here is the same thing in a real capture, through tissue. The same window, in the center view and in the top view. Watch the crosshair: in the top view the bead clusters sit higher.
+> Another sample: beads under tissue
+
+**Speaker notes** (32 words, part of 14)
+
+> Here it is in a real capture, another sample, under tissue: the same window, in the center and top views. Watch the crosshair: in the top view the bead clusters sit higher.
 > [Click: the left panel flickers between the two views, twice.]
 
-### Slide 19 · id 15 · Defocus slides each view in proportion to its position
+### Slide 22 · id 15a · In focus: a flat wave, and every view agrees
 
 - Layout: CONTENT
-- Footer: 15 · Aberrations as shifts
+- Footer: 15a · Aberrations as shifts
 
-**15-drawing-1**
+**label-wave**
 
-> DRAWING  (native shapes)
-> A bowl-shaped wave, its tilts growing outward, and the views sliding in proportion
-> Animation: Morph: the views slide in proportion to their position. Depth slide of its own still open (TODO 6.4)
+> wave
+
+**label-tilts**
+
+> local tilts
+
+**label-lenses**
+
+> lenses
+
+**label-views**
+
+> views
+
+**15-label-focal**
+
+> focal plane
+
+**label-objective**
+
+> objective
+
+**!!label-emitter**
+
+> emitter
+
+**Speaker notes** (30 words, part of 15)
+
+> [DRAFT notes, for the author to rewrite.]
+> So how do we find the shifts? Can we simply calculate them? In one case, yes: defocus. Here the emitter is in focus. The wave is flat, and nothing shifts.
+
+### Slide 23 · id 15b · Defocus shifts each view in proportion to its position
+
+- Layout: CONTENT
+- Footer: 15b · Aberrations as shifts
+
+**label-wave**
+
+> wave
+
+**label-tilts**
+
+> local tilts
+
+**label-lenses**
+
+> lenses
+
+**label-views**
+
+> views
+
+**15-label-focal**
+
+> focal plane
+
+**label-objective**
+
+> objective
+
+**!!label-emitter**
+
+> emitter
+
+**15-depth-label**
+
+> depth
+
+**15-equation-1**
+
+> phase ∝ 𝑟^2
 
 **15-equation-2**
 
-> EQUATION  (native)
-> phase ∝ r²   ⇒   slope ∝ r   (native PowerPoint equation)
-> Animation: Fade in after the Morph
+> ⇒ slope ∝ 𝑟
 
-**Speaker notes** (59 / 110 words)
+**15-eq-caption**
 
-> [DRAFT: the slide message from the design; write the notes here.]
-> Defocus is the simplest dent: its tilt grows steadily from the center of the aperture, so each view slides in proportion to its position. This is the out-of-focus shift of slide 9, and one number, the depth, sets all of it, so refocusing undoes it. A general dent slides each view by its own amount, which must be measured.
+> One number, the depth,
+> sets every shift
+>  
+> r: distance from the center
 
-### Slide 20 · id 16 · Different emitters, different shifts
+**Speaker notes** (76 words, part of 15)
+
+> Now move it out of focus, away from the objective. The wave bows like a bowl: flat in the center, more and more tilted toward the edge. So the center view stays, and the others shift, in proportion to their position.
+> [Click: the formula.]
+> The phase grows with the square of the distance, so its slope grows linearly. One number, the depth, sets all the shifts. The sample's dents follow no such rule, so we must measure their shifts.
+> [If asked: this is why refocusing undoes defocus, and it is the out-of-focus shift of slide 9a.]
+
+### Slide 24 · id 16 · Different emitters, different shifts
 
 - Layout: CONTENT
 - Footer: 16 · Aberrations as shifts
 
-**16-drawing-1**
+**label-wave**
+
+> wave
+
+**label-tilts**
+
+> local tilts
+
+**label-lenses**
+
+> lenses
+
+**label-views**
+
+> views
+
+**16-label-1**
+
+> Emitter 1
+
+**16-e2-label-wave**
+
+> wave
+
+**16-e2-label-tilts**
+
+> local tilts
+
+**16-e2-label-lenses**
+
+> lenses
+
+**16-e2-label-views**
+
+> views
+
+**16-label-2**
+
+> Emitter 2, elsewhere in the sample
+
+**Speaker notes** (70 / 90 words)
+
+> [DRAFT notes, for the author to rewrite.]
+> And is one measurement enough for the whole image? On the left is the emitter we followed so far.
+> [Click: emitter 2.]
+> And this is the second emitter from the beginning, elsewhere in the sample. It has other dents, so other tilts. Compare the views row by row: in the same view, the two beads shift by different amounts, and sometimes in opposite directions. So no: the correction must change across the image.
+> [If asked: the second emitter is off to the side, which also adds one common shift to all its views. It is left out here: the crosshair marks where each bead would land without the sample.]
+
+## Section: 5. Reconstruction
+
+### Slide 25 · id 20 · First, one shift per view
+
+- Layout: CONTENT
+- Footer: 20 · Reconstruction
+
+**20-drawing-1**
 
 > DRAWING  (native shapes)
-> fig:aberration-segments (b), redrawn
-> Animation: Build: the second emitter appears with its own fit and arrows
+> the raw frame of slide 9b (gel 1) cut into its 49 views (animation priority 2)
+> Animation: Morph: the grid lifts the views off the frame into a stack; the views shift into register; their average fades in. The local stage is on slide 21
 
-**Speaker notes** (11 / 90 words)
+**20-drawing-2**
+
+> DRAWING  (native shapes)
+> Simplified fig:reconstruction-sequence (overleaf/figures/ch04/reconstruction-sequence.tex), global half; slide 21 completes it
+> Animation: Last build
+
+**20-equation-3**
+
+> EQUATION  (native)
+> d^g_ij = argmax_s Σ V_cc(y,x) V_ij(y − s_y, x − s_x)   (native PowerPoint equation)
+> Animation: Fade in with the shifts
+
+**Speaker notes** (70 / 150 words)
 
 > [DRAFT: the slide message from the design; write the notes here.]
-> Different emitters, different slides: the correction must change across the image.
+> So we measure the shifts from the views themselves, in two steps. First, one shift per view: cut the frame into its 49 views, shift each view as a whole to match the center view, and average them (after global alignment). The average is a better image to compare with in the next step. Global alignment generalizes refocusing: each view gets its own shift, not one set by the depth.
 
-## Section: 5. Our instrument
+### Slide 26 · id 21 · One shift per view is not enough
 
-### Slide 21 · id 18 · Our microscope: 7×7 views over about 550 µm
+- Layout: CONTENT
+- Footer: 21 · Reconstruction
+
+**21-drawing-1**
+
+> DRAWING  (native shapes)
+> fig:single-view-alignment panels, redrawn as a sequence (overleaf/figures/ch04/single-view-alignment.pdf)
+> Animation: Motion: global alignment moves both regions by the same amount. Build: what is left points in opposite directions. Morph: the local stage brings each region into place. Last build: the final average, I_rect = (1/N²) Σ_ij V^ℓ_ij (native equation), and the completed fig:reconstruction-sequence
+
+**Speaker notes** (53 / 180 words)
+
+> [DRAFT: the slide message from the design; write the notes here.]
+> One shift per view is not enough: within one view, two regions need opposite corrections. So in the second step, every pixel of every view shifts on its own, to match the average of the first step. Average again, and this is the final image: only shifts and an average, with no PSF.
+
+## Section: 6. Our instrument
+
+### Slide 27 · id 18 · Our microscope: 7×7 views over about 550 µm
 
 - Layout: CONTENT
 - Footer: 18 · Our instrument
@@ -488,60 +748,14 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > fig:flfm-full-path simplified to the idealized path with no relays, redrawn (overleaf/figures/ch03/flfm-full-path.tex); numbers: N = 7, 2.58 µm per view, about 550 µm of field
 > Animation: Build: the path draws left to right. Morph: the flip mirror turns, light goes to the normal camera. Build: the validation camera appears below the slide
 
-**Speaker notes** (72 / 140 words)
+**Speaker notes** (83 / 140 words)
 
 > [DRAFT: the slide message from the design; write the notes here.]
-> Our microscope: 7×7 views, each resolving 2.58 µm, about the size of our 2 µm beads, over about 550 µm of the sample. Seven views balance a finer reading of the dents against blurrier views. Two more cameras see the same beads: a flip mirror sends the light to a normal camera, and a camera below the slide, the validation camera of slide 2, sees them without the sample in the way.
-
-## Section: 6. Reconstruction
-
-### Slide 22 · id 20 · Global, then local
-
-- Layout: CONTENT
-- Footer: 20 · Reconstruction
-
-**20-drawing-1**
-
-> DRAWING  (native shapes)
-> the raw frame of slide 9b (gel 1) cut into its 49 views (animation priority 2)
-> Animation: Morph: the grid lifts the views off the frame into a stack; the views slide into register; their average fades in; small per-pixel arrows appear for the local stage
-
-**20-drawing-2**
-
-> DRAWING  (native shapes)
-> Simplified fig:reconstruction-sequence (overleaf/figures/ch04/reconstruction-sequence.tex)
-> Animation: Last build
-
-**20-equation-3**
-
-> EQUATION  (native)
-> d^g_ij = argmax_s Σ V_cc(y,x) V_ij(y − s_y, x − s_x)        I_rect = (1/N²) Σ_ij V^ℓ_ij   (native PowerPoint equations)
-> Animation: Each appears with its stage
-
-**Speaker notes** (50 / 190 words)
-
-> [DRAFT: the slide message from the design; write the notes here.]
-> Global, then local. Cut the frame into its 49 views; slide each view as a whole to match the center view and average them (after global alignment); then let every pixel of every view slide on its own to match that average, and average again (final). Global alignment generalizes refocusing.
-
-### Slide 23 · id 21 · One shift per view is not enough
-
-- Layout: CONTENT
-- Footer: 21 · Reconstruction
-
-**21-drawing-1**
-
-> DRAWING  (native shapes)
-> fig:single-view-alignment panels, redrawn as a sequence (overleaf/figures/ch04/single-view-alignment.pdf)
-> Animation: Motion: global alignment moves both regions by the same amount. Build: what is left points in opposite directions. Morph: the local stage brings each region into place
-
-**Speaker notes** (15 / 140 words)
-
-> [DRAFT: the slide message from the design; write the notes here.]
-> One slide per view is not enough: within one view, two regions need opposite corrections.
+> That is the method. To test it, we built this microscope. It has 7×7 views, each resolving 2.58 µm, about the size of our 2 µm beads, over about 550 µm of the sample. Seven views balance a finer reading of the dents against blurrier views. Two more cameras see the same beads: a flip mirror sends the light to a normal camera, and a camera below the slide, the validation camera of slide 2, sees them without the sample in the way.
 
 ## Section: 7. Results
 
-### Slide 24 · id 23a · Gel drop: back to the arcs and streaks
+### Slide 28 · id 23a · Gel drop: back to the arcs and streaks
 
 - Layout: CONTENT
 - Footer: 23a · Results
@@ -567,7 +781,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT notes, for the author to rewrite.]
 > Now the results. This is the gel drop from the start of the talk. The drop is a dome, so light from different beads crosses different parts of it, and the blur changes gradually across the image. Keep your eye on the arcs.
 
-### Slide 25 · id 23b · Gel drop: global alignment does most of the work
+### Slide 29 · id 23b · Gel drop: global alignment does most of the work
 
 - Layout: CONTENT
 - Footer: 23b · Results
@@ -593,7 +807,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > This is after global alignment: one shift for each view, then the average. The arcs and the streaks collapse into spots, at the top and at the bottom alike. Most of the work is already done.
 > [Click back and forth with the previous slide once: the images are in the same place.]
 
-### Slide 26 · id 23c · Gel drop: local refinement clears up what is left
+### Slide 30 · id 23c · Gel drop: local refinement clears up what is left
 
 - Layout: CONTENT
 - Footer: 23c · Results
@@ -618,7 +832,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Now local refinement lets every pixel shift on its own. At this scale little changes, so look at the orange box.
 
-### Slide 27 · id 23d · One blurred patch becomes three beads
+### Slide 31 · id 23d · One blurred patch becomes three beads
 
 - Layout: CONTENT
 - Footer: 23d · Results
@@ -666,7 +880,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > The camera on the other side, with no gel in its way, says yes.
 > [The orange conventional inset is brightened, as in the thesis figure. The method does not use the validation image; it was registered to the reconstruction for this comparison.]
 
-### Slide 28 · id 23e · Local refinement deepens the gap between two beads
+### Slide 32 · id 23e · Local refinement deepens the gap between two beads
 
 - Layout: CONTENT
 - Footer: 23e · Results
@@ -722,7 +936,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > In the normal image, the two beads form one wide hump, dipping only to 0.72. After global alignment, 0.60. In the final image, 0.45. So even where global alignment already separates beads, local refinement deepens the gap.
 > [Click: validation camera, the same four beads.]
 
-### Slide 29 · id 25a · First tissue slice: the blur changes from bead to bead
+### Slide 33 · id 25a · First tissue slice: the blur changes from bead to bead
 
 - Layout: CONTENT
 - Footer: 25a · Results
@@ -748,7 +962,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT notes, for the author to rewrite.]
 > Now a harder sample: a thin slice of chicken breast, lying right on the beads. The tissue is uneven throughout, so neighboring beads can be blurred in different ways. We saw two views of this capture earlier, with the beads shifted between them. Keep your eye on the cyan box.
 
-### Slide 30 · id 25b · First tissue slice: global alignment restores a core
+### Slide 34 · id 25b · First tissue slice: global alignment restores a core
 
 - Layout: CONTENT
 - Footer: 25b · Results
@@ -773,7 +987,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Global alignment gives most beads a compact core again, inside a wide, faint halo. In the cyan box, two faint cores begin to show. But one shift per view is not enough here: the orange bead is still diffuse.
 
-### Slide 31 · id 25c · First tissue slice: local refinement matters more
+### Slide 35 · id 25c · First tissue slice: local refinement matters more
 
 - Layout: CONTENT
 - Footer: 25c · Results
@@ -798,7 +1012,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Local refinement matters more in tissue. The orange bead gets a compact center, and the patch in the cyan box splits into two cores.
 
-### Slide 32 · id 25d · One blurred patch becomes two beads
+### Slide 36 · id 25d · One blurred patch becomes two beads
 
 - Layout: CONTENT
 - Footer: 25d · Results
@@ -860,7 +1074,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > And the camera on the other side shows two beads.
 > [If asked: the gray curve does have a small second bump, the shoulder. The validation image is a reference only; the method does not use it.]
 
-### Slide 33 · id 26a · Second tissue slice: single beads and a bright cluster
+### Slide 37 · id 26a · Second tissue slice: single beads and a bright cluster
 
 - Layout: CONTENT
 - Footer: 26a · Results
@@ -886,32 +1100,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT notes, for the author to rewrite.]
 > A second slice, from a separate sample. Two things to follow: the bright cluster at the bottom, and a single bead above it.
 
-### Slide 34 · id 26b · Second tissue slice: global alignment clears up the cluster
-
-- Layout: CONTENT
-- Footer: 26b · Results
-
-**26-label-stage**
-
-> After global alignment
-
-**26-caption-cluster**
-
-> three clear beads
-
-**26-caption-orange**
-
-> still diffuse
-
-**26-note-display**
-
-> Orange insets brightened for display
-
-**Speaker notes** (18 words, part of 26)
-
-> Global alignment already clears up the cluster: we can now count three beads. The single bead stays diffuse.
-
-### Slide 35 · id 26c · Second tissue slice: local refinement gives a clear center
+### Slide 38 · id 26c · Second tissue slice: clear beads in the final image
 
 - Layout: CONTENT
 - Footer: 26c · Results
@@ -932,11 +1121,11 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Orange insets brightened for display
 
-**Speaker notes** (8 words, part of 26)
+**Speaker notes** (26 words, part of 26)
 
-> Local refinement gives it a clear, compact center.
+> And this is the final image. In the cluster we can count three beads, and the single bead has a compact center. Which stage did what?
 
-### Slide 36 · id 26d · The two stages divide the work
+### Slide 39 · id 26d · The two stages divide the work
 
 - Layout: CONTENT
 - Footer: 26d · Results
@@ -969,14 +1158,14 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Orange insets brightened for display
 
-**Speaker notes** (41 words, part of 26)
+**Speaker notes** (58 words, part of 26)
 
-> So the two stages divide the work. What the whole field shares, global alignment removes. What changes from bead to bead is left for local refinement. Which one matters more depends on the sample, and that is where the discussion starts.
+> Global alignment already clears up the cluster, but the single bead stays diffuse until the local stage. So the two stages divide the work. What the whole field shares, global alignment removes. What changes from bead to bead is left for local refinement. Which one matters more depends on the sample, and that is where the discussion starts.
 > [The white box is a new crop of the thesis figure. The figure's cyan inset is not enlarged here: the validation image shows two close beads there, which the final image merges into one (Figure D.4, defense Q-063).]
 
 ## Section: 8. Discussion and what's next
 
-### Slide 37 · id 27 · Discussion
+### Slide 40 · id 27 · Discussion
 
 - Layout: CONTENT
 - Footer: 27 · Discussion and what's next
@@ -1006,7 +1195,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT: the slide message from the design; write the notes here.]
 > Discussion. How much of the dent the field shares sets the balance between the stages: light from two nearby emitters crosses nearly the same part of a distant layer but different parts of a near one. The gel dents mostly at its smooth surface, far above the beads; the tissue lies right on them. Against the requirements: one capture, no PSF, no extra hardware, a correction that changes across the image. The price is resolution, since each view is blurrier than the full image; and the method corrects shifts, on scenes that were flat here.
 
-### Slide 38 · id 29 · What's next
+### Slide 41 · id 29 · What's next
 
 - Layout: CONTENT
 - Footer: 29 · Discussion and what's next
@@ -1027,7 +1216,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT: the slide message from the design; write the notes here.]
 > What's next: 3D scenes, first an all-in-focus image, then a true 3D reconstruction from a corrected focal stack; and structured illumination, to cut thin sections and to make realistic samples easier to align, at about nine captures instead of one.
 
-### Slide 39 · id 31 · Questions
+### Slide 42 · id 31 · Questions
 
 - Layout: TITLE
 
@@ -1043,7 +1232,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: Backup
 
-### Slide 40 · id B0 · Backup
+### Slide 43 · id B0 · Backup
 
 - Layout: DIVIDER
 
@@ -1051,7 +1240,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup divider. Not presented.]
 
-### Slide 41 · id B1 · Splitting the aperture, and depth from parallax
+### Slide 44 · id B1 · Splitting the aperture, and depth from parallax
 
 - Layout: BACKUP
 - Footer: B1 · Backup
@@ -1065,7 +1254,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 42 · id B2 · Field of view and sampling
+### Slide 45 · id B2 · Field of view and sampling
 
 - Layout: BACKUP
 - Footer: B2 · Backup
@@ -1079,7 +1268,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 43 · id B3 · Design table
+### Slide 46 · id B3 · Design table
 
 - Layout: BACKUP
 - Footer: B3 · Backup
@@ -1093,7 +1282,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 44 · id B4 · Global cross-correlation, local score, settings
+### Slide 47 · id B4 · Global cross-correlation, local score, settings
 
 - Layout: BACKUP
 - Footer: B4 · Backup
@@ -1107,7 +1296,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 45 · id B5 · The second gel field
+### Slide 48 · id B5 · The second gel field
 
 - Layout: BACKUP
 - Footer: B5 · Backup
@@ -1121,7 +1310,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 46 · id B6 · Assumptions of the method
+### Slide 49 · id B6 · Assumptions of the method
 
 - Layout: BACKUP
 - Footer: B6 · Backup
@@ -1135,7 +1324,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 47 · id B7 · The full optical path
+### Slide 50 · id B7 · The full optical path
 
 - Layout: BACKUP
 - Footer: B7 · Backup
@@ -1149,7 +1338,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 48 · id B8 · Earlier work on splitting the pupil
+### Slide 51 · id B8 · Earlier work on splitting the pupil
 
 - Layout: BACKUP
 - Footer: B8 · Backup
@@ -1163,7 +1352,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 49 · id B9 · Where this could lead
+### Slide 52 · id B9 · Where this could lead
 
 - Layout: BACKUP
 - Footer: B9 · Backup
@@ -1177,7 +1366,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 50 · id B10 · Validation camera, first tissue slice
+### Slide 53 · id B10 · Validation camera, first tissue slice
 
 - Layout: BACKUP
 - Footer: B10 · Backup
@@ -1196,27 +1385,27 @@ the deck is the master, and this file only makes its changes visible in Git diff
 ```text
 slide  id    words / budget   anim(s)
     1  1        16 / 40          0
-    2  2       132 / 140        15
-    3  3        32 / 100        15
-    4  4        42 / 140        20
-    5  5        45 / 130        10
-    6  6        38 / 150        25
-    7  7        18 / 80         10
-    8  7a        5 / 30          0   (optional)
-    9  8        51 / 110        10
-   10  9       144 / 140        25
-   12  13       20 / 130        10
-   13  14      232 / 230        50
-   19  15       59 / 110        20
-   20  16       11 / 90          5
-   21  18       72 / 140        15
-   22  20       50 / 190        50
-   23  21       15 / 140        25
-   24  23      197 / 190        35
-   29  25      160 / 170        35
-   33  26       90 / 100        15
-   37  27       95 / 210        25
-   38  29       40 / 140        10
-   39  31        3 / 20          0
-core          1562 / 2890    live about 20.1 min at 140 wpm, plus animations and 5 s per slide
+    2  2       134 / 140        15
+    3  4       136 / 140        20
+    6  3        41 / 100        15
+    7  5        45 / 130        10
+    8  6        38 / 150        25
+    9  7        27 / 80         10
+   10  7a        5 / 30          0   (optional)
+   11  8        53 / 110        10
+   12  9       149 / 140        25
+   14  13       71 / 130        10
+   16  14      239 / 230        50
+   22  15      106 / 110        20
+   24  16       70 / 90          5
+   25  20       70 / 150        30
+   26  21       53 / 180        45
+   27  18       83 / 140        15
+   28  23      197 / 190        35
+   33  25      160 / 170        35
+   37  26      107 / 100        15
+   40  27       95 / 210        25
+   41  29       40 / 140        10
+   42  31        3 / 20          0
+core          1933 / 2890    live about 22.7 min at 140 wpm, plus animations and 5 s per slide
 ```

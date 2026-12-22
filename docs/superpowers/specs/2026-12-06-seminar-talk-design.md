@@ -2,7 +2,7 @@
 
 > **Status:** active — approved by the author 2026-12-06; the revision of 2026-12-17 awaits the author's review
 >
-> **Reviewed:** 2026-12-22 (author: views cropped where vignetting shows; 14f and the field of 25a to 25c cropped in PowerPoint, the same at every view or stage); 2026-12-22 (author: slide 9b shows the raw frame of the first gel scene, where the vignetting is less visible; slide 20 will use it too, slide 14f keeps the tissue views); 2026-12-22 (the raw frame of slide 9 built as 9b; author: no "sharpen" in the slide wording, "clear" instead); 2026-12-22 (slides 25 and 26 built, and the line-profile display of 23e redrawn at the author's request); 2026-12-22 (slides 2 and 23 built with their real data; two changes approved by the author the same day: the results slides use a two-part layout in place of the sliding trio, and slides 23 and 25 end on the validation inset); 2026-12-22 (synced with the thesis through `36c225c`: the validation images are thesis figures in Appendix D and the instrument schematic is Figure C.1, so slide 2, B7 and B10 no longer wait on an approval; slide 14 built as a pilot, reviewed by the author the same day and cut to six states, 14a–14f; "shift" replaces "slide" in the wording); 2026-12-17 (deck build: the scaffold was generated in `supporting-material/talks/seminar/`, and `seminar.pptx` became the master the same day; the generator is frozen in `archive/`, the speaker notes live only in the deck, and `export-text.py` writes a text copy for diffs; "Deck format and build" updated); 2026-12-17 (revision for the supervisor's outline feedback at the 2026-12-16 meeting: about 30 minutes live, chosen by the author; a problem statement with real conventional and validation-camera images; a shorter light-field segment on the idealized system with no relays and no resolution ratios; the algorithm in 2–3 slides with animations optional; one results slide per sample, with its line profile where the thesis has one; one "Discussion" slide that does not repeat the talk; one "what's next" slide; parallax still open, TODO 6.4); 2026-12-15 (author edits: abbreviations once defined, formulas that carry the main points, PowerPoint 2019 or newer confirmed); 2026-12-15 (revision for a colleague's four notes: speaker notes read straight through, a simpler pitch for listeners with no background, animations with their time counted, and a PowerPoint deck the supervisor can edit; build approach "generate with animations" chosen by the author; synced with the thesis through `5ecffbe`); 2026-12-15 (parallax folded into slides 11 and 15, no slide of its own; author approved); 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`); 2026-12-06
+> **Reviewed:** 2026-12-22 (flow revision, approved by the author: slide 3 after 4, slide 18 after 21, 13c and 26b dropped, slides 20 and 21 split by stage, linking lines, colors; installed in `seminar.pptx`); 2026-12-22 (slides 4, 13, 15 and 16 built; author: depth stays on slide 15, with no slide of its own, which closes TODO 6.4; slide 16 leaves out emitter 2's common offset and stops at "different shifts"); 2026-12-22 (author: views cropped where vignetting shows; 14f and the field of 25a to 25c cropped in PowerPoint, the same at every view or stage); 2026-12-22 (author: slide 9b shows the raw frame of the first gel scene, where the vignetting is less visible; slide 20 will use it too, slide 14f keeps the tissue views); 2026-12-22 (the raw frame of slide 9 built as 9b; author: no "sharpen" in the slide wording, "clear" instead); 2026-12-22 (slides 25 and 26 built, and the line-profile display of 23e redrawn at the author's request); 2026-12-22 (slides 2 and 23 built with their real data; two changes approved by the author the same day: the results slides use a two-part layout in place of the sliding trio, and slides 23 and 25 end on the validation inset); 2026-12-22 (synced with the thesis through `36c225c`: the validation images are thesis figures in Appendix D and the instrument schematic is Figure C.1, so slide 2, B7 and B10 no longer wait on an approval; slide 14 built as a pilot, reviewed by the author the same day and cut to six states, 14a–14f; "shift" replaces "slide" in the wording); 2026-12-17 (deck build: the scaffold was generated in `supporting-material/talks/seminar/`, and `seminar.pptx` became the master the same day; the generator is frozen in `archive/`, the speaker notes live only in the deck, and `export-text.py` writes a text copy for diffs; "Deck format and build" updated); 2026-12-17 (revision for the supervisor's outline feedback at the 2026-12-16 meeting: about 30 minutes live, chosen by the author; a problem statement with real conventional and validation-camera images; a shorter light-field segment on the idealized system with no relays and no resolution ratios; the algorithm in 2–3 slides with animations optional; one results slide per sample, with its line profile where the thesis has one; one "Discussion" slide that does not repeat the talk; one "what's next" slide; parallax still open, TODO 6.4); 2026-12-15 (author edits: abbreviations once defined, formulas that carry the main points, PowerPoint 2019 or newer confirmed); 2026-12-15 (revision for a colleague's four notes: speaker notes read straight through, a simpler pitch for listeners with no background, animations with their time counted, and a PowerPoint deck the supervisor can edit; build approach "generate with animations" chosen by the author; synced with the thesis through `5ecffbe`); 2026-12-15 (parallax folded into slides 11 and 15, no slide of its own; author approved); 2026-12-09 (synced with the thesis commits after `5ed682e`, through `0fa3197`); 2026-12-06
 
 ## Intent
 
@@ -165,6 +165,33 @@ Anti-goals (a failure even if the slides look good):
 - Beamer (the 2026-12-06 decision) is ruled out: the supervisor must edit the
   deck in PowerPoint.
 
+### Flow: each segment answers the question before it (2026-12-22)
+
+Approved by the author. The slide order is that of "The talk"; the slide ids
+keep their old numbers, so they no longer always ascend. Installed in
+`seminar.pptx` the same day. The supervisor has not yet seen the moves of slides
+3 and 18.
+
+| Slides | Question | Line that leads on |
+|---|---|---|
+| 2, 4 | What is wrong, and why? | No single correction fits the whole image. |
+| 3 | What else do we need? | It has to be fast. How is this done today? |
+| 5, 6, 7 | What do today's methods cost? | Can we get all of this from one capture? |
+| 8, 9 | What does a light field record? | What does the dented wave do to these small images? |
+| 13 | What does each lens get? | Nearly one tilt. What does a tilt do to its image? |
+| 14 | What does a tilt do to a view? | It shifts it, and shifts can be undone, once we know them. |
+| 15 | Can we calculate the shifts? | Only for defocus; the sample's must be measured. |
+| 16 | Is one measurement enough for the whole image? | No, the correction must change across the image. |
+| 20, 21 | How do we measure the shifts? | First one shift per view, then one per pixel. |
+| 18 | What did we build to test it? | Three cameras see the same beads. |
+| 23, 25, 26 | Does it work? | The two stages divide the work, and the balance depends on the sample. |
+
+Each idea is explained once: slide 8 shows only where the light goes, and slide
+14 shows the blur and the dot; the local stage belongs to slide 21 alone. In the
+wave drawings orange means emitter 2, so the normal camera of 14d and 14e is
+light gray, like "Conventional" in the results, and the frames of 14f are
+neutral.
+
 ## Design decisions (assistant's calls, for the author to check)
 
 1. **Plain-language bridges, then the formula.** Two ideas carry the optics,
@@ -212,8 +239,8 @@ Anti-goals (a failure even if the slides look good):
    Q-063). The full trios go to backup.
 6. **Section markers, and an optional agenda slide.** Each segment is a
    PowerPoint section, and a small segment name sits in the slide footer. An
-   agenda slide (7a) lists the segments still to come; it is built but marked
-   optional, and the author decides at rehearsal whether to keep it.
+   agenda slide (7a) lists the segments still to come; it is built but hidden
+   (2026-12-22), since it separates the question of slide 7 from its answer, and the author decides at rehearsal whether to keep it.
 7. **PowerPoint, generated, static first** (supersedes Beamer). See "Deck
    format and build" below.
 8. **Simplifications are recorded.** Each simplification on a slide keeps its
@@ -252,7 +279,7 @@ folder's `README.md` gives the editing and round-trip workflow.
   it plays correctly:
   1. Slide 14, the core: copies of a bead shift and sum into a streak, then shift
      back and stack into a dot (built 2026-12-22).
-  2. Slide 20: the views lift off the frame and slide into register.
+  2. Slide 20: the views lift off the frame and shift into register.
   3. Slide 4: the wavefront dents as it crosses the sample.
   4. The rest, as time allows.
 
@@ -327,8 +354,8 @@ notation, and none needs a derivation on the slide.
 | Slide | Formula | The point it carries | Source |
 |---|---|---|---|
 | 14 | $f(x-a)\ \longleftrightarrow\ e^{-i2\pi ua}\,F(u)$ | A tilt (linear phase) in the pupil is a shift of the image: the core of "aberrations as shifts" | Fourier shift theorem; Section 4.1 in words |
-| 15 | phase $\propto r^2\ \Rightarrow$ slope $\propto r$ | Defocus slides each view in proportion to its position, so one number (the depth) sets all the shifts | Section 4.1 in words |
-| 20 | $d^g_{ij}=\arg\max_s\sum V_{cc}(y,x)\,V_{ij}(y-s_y,x-s_x)$, and $I_{\mathrm{rect}}=\dfrac{1}{N^2}\sum_{i,j}V^\ell_{ij}$ | The global stage is a cross-correlation, and the result is a plain average of aligned views: no PSF, no inversion | Chapter 4, Section 4.2 |
+| 15 | phase $\propto r^2\ \Rightarrow$ slope $\propto r$ | Defocus shifts each view in proportion to its position, so one number (the depth) sets all the shifts | Section 4.1 in words |
+| 20, 21 | $d^g_{ij}=\arg\max_s\sum V_{cc}(y,x)\,V_{ij}(y-s_y,x-s_x)$, and $I_{\mathrm{rect}}=\dfrac{1}{N^2}\sum_{i,j}V^\ell_{ij}$ | The global stage is a cross-correlation (slide 20), and the result (slide 21) is a plain average of aligned views: no PSF, no inversion | Chapter 4, Section 4.2 |
 
 Not on the main slides: the resolution and axial-range formulas of
 `eq:conventional` and `eq:factors-of-n` (backup B1, moved from slide 10 on
@@ -352,8 +379,8 @@ animation time plus 5 seconds.
 |---|---|---|---|---|
 | 1 | Title. | Title layout | 40 | 0 |
 | 2 | These are 2 µm beads, seen through a drop of gel. On the left, a normal camera looking through the gel: near the top they are wide arcs, near the bottom short streaks, so the blur changes across the image. On the right, the same beads seen from below, without the gel in the way: compact spots. The difference is what the sample does to the light. | **Built 2026-12-22.** Conventional panel of `fig:trio-eyedrop-dense6` and the validation panel of `fig:validation-eyedrop-dense6`, each with two zooms (decision 2). Click 1: the arcs; click 2: the streaks; click 3: the validation camera, with the same two zooms. The arcs are taken just above the middle, since those at the very top are too faint; all four zooms are brightened equally (gamma 0.6). | 140 | 15 |
-| 3 | Fluorescence lights up tagged structures: excite at one color, image the glow at another. Biology is 3D, and imaging it plane by plane is slow and exposes the sample to more light. | Text with a simple stack of planes. Planes build one at a time (fade), to show the scanning. | 100 | 15 |
-| 4 | The sample bends the light, and differently in each place. Light leaves an emitter as a smooth spherical wave; inside the sample the wave gets dented. A second emitter, elsewhere, gets different dents, which is why the blur on slide 2 changes. | `fig:aberration-segments` without lenslets or fit, redrawn. Morph: the wavefront grows from the emitter and dents as it crosses the sample; build 2 adds the second emitter and its own dents. | 140 | 20 |
+| 4 | The sample bends the light, and differently in each place. Light leaves an emitter as a smooth spherical wave; inside the sample the wave gets dented. A second emitter, elsewhere, gets different dents, which is why the blur on slide 2 changes. | **Built 2026-12-22** as a run, 4a to 4c, from `fig:aberration-segments` without lenslets or fit. 4a: one emitter, smooth round rings. 4b (Morph; its title names the aberration): the wave travels out through the sample and leaves it dented, beside the dashed wave without the sample. 4c: a second emitter with its own dents, the first one dimmed. The dents are those of slides 13, 14 and 16. | 140 | 20 |
+| 3 | Undoing the dents is one demand; speed is another. Biology is 3D, and imaging it plane by plane is slow and exposes the sample to more light, so we also want few captures. (Fluorescence is explained in half a sentence on slide 2.) | One line of text with a simple stack of planes. Planes build one at a time (fade), to show the scanning. | 100 | 15 |
 
 ### 2. How it is corrected today (360 words, plus 30 for the optional agenda)
 
@@ -361,7 +388,7 @@ animation time plus 5 seconds.
 |---|---|---|---|---|
 | 5 | Deconvolution: the image of a single point, its point spread function (PSF), describes the blur; if you know the PSF exactly, software can undo the blur. But you must know it, and when it changes across the image you need a PSF for every region. | A sharp spot blurring into the PSF (the beads of slide 2), then a "?" over each region of a grid (fade builds). | 130 | 10 |
 | 6 | Adaptive optics (AO) measures the dented wave and flattens it with a mirror that changes shape. It works well, but it needs extra hardware, and one correction holds only in one region, so a large field needs many. | `fig:flfm-path` relabeled as a Shack–Hartmann sensor (decision 3). Morph: a dented wave hits a deformable mirror, the mirror bends, the wave leaves flat; build 2: the corrected region lights up, the rest of the field stays dim. | 150 | 25 |
-| 7 | What we want: one capture, no PSF, no extra hardware, and a correction that changes across the image. | Requirements table, built row by row; the "what we want" row stays empty (decision 4). | 80 | 10 |
+| 7 | What we want: one capture, no PSF, no extra hardware, and a correction that changes across the image. Ends on: can we get all of this from one capture? | Requirements table, built row by row; the "what we want" row stays empty (decision 4). | 80 | 10 |
 | 7a | Optional agenda: the segments still to come (decision 6). | Text | 30 | 0 |
 
 ### 3. Light fields (250 words)
@@ -371,30 +398,30 @@ The idealized system only: no relays, no resolution ratios (supervisor,
 
 | # | Slide message | Visual and animation | Words | Anim (s) |
 |---|---|---|---|---|
-| 8 | A normal camera adds up the light from the whole aperture, so the dents of all its parts mix into one blur. A light-field microscope (LFM) keeps the parts apart. We use the Fourier light-field microscope (FLFM, next slide), which is simpler to build; the single exposure also makes it fast. | Pupil drawn in colored parts. Morph: in the camera the colors merge into one blur; in the light field they land apart. | 110 | 10 |
+| 8 | A normal camera adds up the light from the whole aperture, so the dents of all its parts mix. A light-field microscope (LFM) keeps the parts apart. We use the Fourier light-field microscope (FLFM, next slide), which is simpler to build; the single exposure also makes it fast. | Pupil drawn in colored parts. Morph: in the camera the colors land together; in the light field they land apart. Only where the light goes: the blur waits for 14d (2026-12-22). | 110 | 10 |
 | 9 | The FLFM: one view per piece of the aperture. Small lenses split the aperture, and each sees the whole scene from its own angle, like two eyes, so a point out of focus sits at a different place in each view. Each view is also a little blurrier than the full image; that is the price. Reveal that this is the sensor drawing of slide 6, then the real raw frame of our microscope. | `fig:flfm-path`, redrawn. Morph: the lens array slides into the aperture, the rays split, the views appear one by one (9a, still a placeholder). **9b built 2026-12-22**: the raw frame of the first gel scene (`fig:trio-eyedrop-dense6`), exported from the capture; click: the 7 × 7 grid; click: the center view, enlarged. | 140 | 25 |
 
 ### 4. Aberrations as shifts (560 words)
 
 | # | Slide message | Visual and animation | Words | Anim (s) |
 |---|---|---|---|---|
-| 13 | Follow one emitter's dented wave to the lenses. Over each small lens, the dent is close to a straight tilt. | `fig:aberration-segments` (a), redrawn. Wipe: the straight green fit is drawn lens by lens over the dented wave. | 130 | 10 |
-| 14 | Tilting a wave shifts the image it forms, so each view shifts by its own amount. A normal camera adds these shifted copies, and they blur into a streak, like those near the bottom of slide 2; the light field keeps them apart, so we shift them back and average them into a dot. Then on real data: the same window in the center and top views, where the bead clusters appear higher. | The core animation, built 2026-12-22 as a run of six states (the author kept the streak and the theorem's place, and asked for a shorter run). 14a: one lens, a flat piece of the wave, the bead centered. 14b: the piece tilts and the bead shifts by $a$; one click brings in the shift theorem (Formulas) and its two captions. 14c: seven lenses, seven tilts, seven shifts; the wave travels in from the left (blue), and its local tilts stand apart from it, in front of the lenses (green, against a dashed flat-wave line), so that the fit never covers the wave. Slide 13 can build this split. 14d: the copies fly out and sum into a streak (normal camera). 14e: each view shifts back and the aligned copies stack into a dot (light field), beside the streak. 14f: `fig:raw-capture` (b, c) side by side, then flickering in place against a fixed crosshair. The drawing is one column of the $7\times7$ views, so its shifts are vertical and the sum is a streak; an arc would need the full grid. Each shift equals the mean slope of the drawn wave over its lens. | 230 | 50 |
-| 15 | Defocus is the simplest dent: its tilt grows steadily from the center of the aperture, so each view slides in proportion to its position. This is the out-of-focus shift of slide 9, and one number, the depth, sets all of it, so refocusing undoes it. A general dent slides each view by its own amount, which must be measured. | Morph: a bowl-shaped wave, its tilts growing outward, and the views sliding in proportion; then phase $\propto r^2 \Rightarrow$ slope $\propto r$ (Formulas). Whether depth gets a slide of its own is open (TODO 6.4). | 110 | 20 |
-| 16 | Different emitters, different slides: the correction must change across the image. | `fig:aberration-segments` (b). Build: the second emitter appears with its own fit and arrows. | 90 | 5 |
+| 13 | Follow one emitter's dented wave to the lenses. Over each small lens, the dent is close to a straight tilt. | **Built 2026-12-22** as a run, 13a and 13b, with the wave of slide 14 drawn 1.6 times deeper. 13a: the wave arrives at the seven lenses, cut into seven pieces. 13b (Morph): one piece leaves the wave and is enlarged; click: a straight tilt is drawn over it. The piece is a typical one, not the straightest. The former 13c (all seven tilts) was dropped on 2026-12-22: 14c shows them with their effect, and its notes say that being ahead or behind does not move the image. | 130 | 10 |
+| 14 | Tilting a wave shifts the image it forms, so each view shifts by its own amount. A normal camera adds these shifted copies, and they blur into a streak, like those near the bottom of slide 2; the light field keeps them apart, so we shift them back and average them into a dot. Then on real data: the same window in the center and top views, where the bead clusters appear higher. | The core animation, built 2026-12-22 as a run of six states (the author kept the streak and the theorem's place, and asked for a shorter run). 14a: one lens, a flat piece of the wave, the bead centered. 14b: the piece tilts and the bead shifts by $a$; one click brings in the shift theorem (Formulas) and its two captions. 14c: seven lenses, seven tilts, seven shifts; the wave travels in from the left (blue), and its local tilts stand apart from it, in front of the lenses (green, against a dashed flat-wave line), so that the fit never covers the wave. 14d: the copies fly out and sum into a streak (normal camera). 14e: each view shifts back and the aligned copies stack into a dot (light field), beside the streak. 14f: `fig:raw-capture` (b, c) side by side, then flickering in place against a fixed crosshair, labeled as another sample, beads under tissue. The drawing is one column of the $7\times7$ views, so its shifts are vertical and the sum is a streak; an arc would need the full grid. Each shift equals the mean slope of the drawn wave over its lens. | 230 | 50 |
+| 15 | Defocus is the simplest dent: its tilt grows steadily from the center of the aperture, so each view shifts in proportion to its position. This is the out-of-focus shift of slide 9, and one number, the depth, sets all of it, so refocusing undoes it. A general dent shifts each view by its own amount, which must be measured. | **Built 2026-12-22** as a run, 15a and 15b, in the column of 14c with the emitter, its focal plane and the objective on the left. 15a: in focus, a flat wave, all beads centered. 15b (Morph): the emitter moves away from the objective, the wave bows, the center bead stays and the others shift toward the middle row, in proportion to the distance of their lens from the center (the direction agrees with `fig:axial-parallax`, with each view inverted as on slide 14); click: phase $\propto r^2 \Rightarrow$ slope $\propto r$ (Formulas). Depth has no slide of its own (author, 2026-12-22; closes TODO 6.4). | 110 | 20 |
+| 16 | Different emitters, different shifts: the correction must change across the image. | **Built 2026-12-22**, one slide. The column of 14c for emitter 1; click: the same column for emitter 2, in orange, with its own wave, tilts and bead positions. Three choices: emitter 2 is off the axis, which adds one common shift to all its views, and this is left out of the drawing and said in the notes (author); no shift arrows, since the arrows of 14e mean "shift back"; and emitter 2 has a wave of its own, since that of `fig:aberration-segments` (b) gives nearly the shifts of defocus. The slide stops at "different shifts" (author): slide 21 says why one shift per view is not enough. | 90 | 5 |
 
-### 5. Our instrument (140 words)
-
-| # | Slide message | Visual and animation | Words | Anim (s) |
-|---|---|---|---|---|
-| 18 | Our microscope: $7\times7$ views, each resolving 2.58 µm, about the size of our 2 µm beads, over about 550 µm of the sample. Seven views balance a finer reading of the dents against blurrier views. Two more cameras see the same beads: a flip mirror sends the light to a normal camera, and a camera below the slide, the validation camera of slide 2, sees them without the sample in the way. | `fig:flfm-full-path`, simplified to the idealized path with no relays, and redrawn. Build: the path draws left to right; Morph: the flip mirror turns and the light goes to the normal camera; build: the validation camera appears below the slide. | 140 | 15 |
-
-### 6. Reconstruction (330 words)
+### 5. Reconstruction (330 words)
 
 | # | Slide message | Visual and animation | Words | Anim (s) |
 |---|---|---|---|---|
-| 20 | Global, then local. Cut the frame into its 49 views; slide each view as a whole to match the center view and average them (after global alignment); then let every pixel of every view slide on its own to match that average, and average again (final). Global alignment generalizes refocusing. | The raw frame of slide 9b. Morph (second in the animation order): the grid lifts the views off the frame into a stack; the views slide into register; their average fades in; small per-pixel arrows appear for the local stage. The cross-correlation and the average (Formulas) appear with their stages. Simplified `fig:reconstruction-sequence` as the last build. | 190 | 50 |
-| 21 | One slide per view is not enough: within one view, two regions need opposite corrections. | `fig:single-view-alignment` panels, redrawn as a sequence. Motion: global alignment moves both regions by the same amount; build: what is left points in opposite directions; Morph: the local stage brings each region into place. | 140 | 25 |
+| 20 | First, one shift per view. We measure the shifts from the views themselves, in two steps. Cut the frame into its 49 views, shift each view as a whole to match the center view, and average them (after global alignment). Global alignment generalizes refocusing. | The raw frame of slide 9b. Morph (second in the animation order): the grid lifts the views off the frame into a stack; the views shift into register; their average fades in. The cross-correlation (Formulas) appears with the shifts. The global half of a simplified `fig:reconstruction-sequence` as the last build. | 150 | 30 |
+| 21 | One shift per view is not enough: within one view, two regions need opposite corrections. So every pixel of every view shifts on its own to match the average of the first step, and we average again (final). | `fig:single-view-alignment` panels, redrawn as a sequence. Motion: global alignment moves both regions by the same amount; build: what is left points in opposite directions; Morph: the local stage brings each region into place; last build: the final average (Formulas) and the completed `fig:reconstruction-sequence`. | 180 | 45 |
+
+### 6. Our instrument (140 words)
+
+| # | Slide message | Visual and animation | Words | Anim (s) |
+|---|---|---|---|---|
+| 18 | That is the method; to test it, we built this microscope: $7\times7$ views, each resolving 2.58 µm, about the size of our 2 µm beads, over about 550 µm of the sample. Seven views balance a finer reading of the dents against blurrier views. Two more cameras see the same beads: a flip mirror sends the light to a normal camera, and a camera below the slide, the validation camera of slide 2, sees them without the sample in the way. | `fig:flfm-full-path`, simplified to the idealized path with no relays, and redrawn. Build: the path draws left to right; Morph: the flip mirror turns and the light goes to the normal camera; build: the validation camera appears below the slide. | 140 | 15 |
 
 ### 7. Results: one slide per sample (460 words)
 
@@ -402,7 +429,7 @@ The idealized system only: no relays, no resolution ratios (supervisor,
 |---|---|---|---|---|
 | 23 | Gel drop: global alignment does most of the work. The drop covers the beads, so the dents change gradually across the image. The image of slide 2 returns, and the arcs collapse into spots; in the orange inset one long patch becomes three spots. Along the line through two beads, local refinement deepens the gap: the dip falls from about 0.72 to 0.60 and 0.45. | **Built 2026-12-22** as a run, 23a to 23e. 23a to 23c: the whole field with its orange and cyan insets, conventional, after global alignment, final, fading in place. 23d: the orange inset at the three stages, then (click) the validation camera. 23e: the cyan inset with the profile segment; click: the native chart from `profile-eyedrop-dense6.csv` wipes in, a dot on each curve at its dip, then the three dip values fade in above the chart in the colors of the curves (no legend); click: the validation camera (absorbs slide 24). The orange insets are brightened, global and final by the same factor. | 190 | 35 |
 | 25 | First tissue slice: local refinement matters more. A slice of chicken breast on its own bead slide; the tissue is uneven throughout, so the dents change from bead to bead. This is the capture of the two views on slide 14f. Global alignment gives most beads a compact core inside a faint halo; local refinement splits an elongated patch into two cores: one broad hump becomes two peaks, and the dip deepens from about 0.74 to 0.58. | **Built 2026-12-22** as a run, 25a to 25d. 25a to 25c: the field, cropped to its lower part (rows 62 to 216 of 217, the top is nearly empty), with the cyan inset first and then the orange, at the three stages. 25d: the cyan inset with the profile segment, the native chart from `profile-chicken-sparse.csv` in the display of 23e ("one hump" in place of a value for the conventional image), then (click) the validation camera. | 170 | 35 |
-| 26 | Second tissue slice: the two stages divide the work differently. Global alignment already clears up a bright cluster, but leaves the isolated beads above it diffuse; local refinement gives them clear, compact centers. | **Built 2026-12-22** as a run, 26a to 26d. 26a to 26c: the whole field with the bright cluster (a new crop, white frame) and the orange inset, at the three stages. 26d: both crops at the three stages, one row each, so the cluster changes at the global stage and the single bead at the local one. No profile and no validation image (decision 5). | 100 | 15 |
+| 26 | Second tissue slice: the two stages divide the work differently. Global alignment already clears up a bright cluster, but leaves the isolated beads above it diffuse; local refinement gives them clear, compact centers. | **Built 2026-12-22** as a run, 26a, 26c and 26d (26b, the global stage, dropped on 2026-12-22: 26d shows it). 26a and 26c: the whole field with the bright cluster (a new crop, white frame) and the orange inset, conventional and final. 26d: both crops at the three stages, one row each, so the cluster changes at the global stage and the single bead at the local one. No profile and no validation image (decision 5). | 100 | 15 |
 
 ### 8. Discussion and what's next (370 words)
 
@@ -434,7 +461,9 @@ hold. Changes:
 - Slide 30 (where this could lead) moved to backup B9 (2026-12-17).
 - Slide 31 repurposed (2026-12-17): it was the take-home summary, it is now the
   closing slide with no summary.
-- Slide 7a is optional.
+- Slide 7a is optional, and hidden in the deck (2026-12-22).
+- The order no longer follows the numbers (2026-12-22): slide 3 comes after 4,
+  and slide 18 after 21. States 13c and 26b are dropped.
 
 ### Backup slides
 
@@ -464,8 +493,8 @@ hold. Changes:
 | 2. How it is corrected today | 360 | 2.6 | 0.75 | 0.25 | 3.6 |
 | 3. Light fields | 250 | 1.8 | 0.6 | 0.15 | 2.5 |
 | 4. Aberrations as shifts | 560 | 4.0 | 1.4 | 0.3 | 5.7 |
-| 5. Our instrument | 140 | 1.0 | 0.25 | 0.1 | 1.3 |
-| 6. Reconstruction | 330 | 2.4 | 1.25 | 0.15 | 3.8 |
+| 5. Reconstruction | 330 | 2.4 | 1.25 | 0.15 | 3.8 |
+| 6. Our instrument | 140 | 1.0 | 0.25 | 0.1 | 1.3 |
 | 7. Results | 460 | 3.3 | 1.4 | 0.25 | 5.0 |
 | 8. Discussion and what's next | 370 | 2.6 | 0.6 | 0.25 | 3.5 |
 | **Core** | **2,890** | **20.6** | **7.1** | **1.8** | **about 29.5** |
@@ -481,7 +510,8 @@ so. Compared with the 2026-12-15 design, the light-field segment is about
 reconstruction and a third results slide. To shorten: drop slide 7a, cut
 slide 3 to one sentence on slide 4, and drop the profile build of slide 25.
 To lengthen, if the rehearsal runs short: bring backup B1's depth-from-parallax
-part forward as a slide after 15 (TODO 6.4).
+part forward as a slide after 15 (not planned: the author kept depth on slide
+15, 2026-12-22).
 
 ## Left to the builder
 

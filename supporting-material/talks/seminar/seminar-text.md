@@ -997,16 +997,16 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > ≈ 550 µm
 > field of view
 
-**Speaker notes** (40 words, part of 18)
+**Speaker notes** (55 words, part of 18)
 
 > [DRAFT notes, for the author to rewrite.]
-> That is the method. To test it, we built this microscope.
+> That is the method. To test it, we built this microscope. The sample dents the wave, so the bead shifts from view to view, as before.
 > [Click: 7 × 7 views.]
 > It records seven by seven views. More views would read the dents more finely, but each view would be blurrier.
 > [Click: 550 µm.]
 > Each view covers about 550 microns of the sample.
 > [If asked about the resolution: defense Q-025.]
-> [The light is drawn for one bead only, to keep the path clear.]
+> [The light is drawn for one bead only, to keep the path clear. The dents and shifts are those of 14c, drawn much larger than in reality.]
 > [Simplified: the real path has relays, and the flip mirror sits after the Fourier lens (Figure C.1, backup B7).]
 
 ### Slide 33 · id 18b · A flip mirror sends the light to a conventional camera
@@ -1048,9 +1048,9 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > ≈ 550 µm
 > field of view
 
-**Speaker notes** (29 words, part of 18)
+**Speaker notes** (30 words, part of 18)
 
-> To compare, a flip mirror sends the same light to a conventional camera, the normal camera we have talked about. It gives the images labeled "conventional" in the results.
+> To compare, a flip mirror sends the same dented wave to a conventional camera, the normal camera we have talked about. It gives the images labeled "conventional" in the results.
 
 ### Slide 34 · id 18c · Three cameras see the same beads
 
@@ -1097,9 +1097,9 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > ≈ 550 µm
 > field of view
 
-**Speaker notes** (36 words, part of 18)
+**Speaker notes** (41 words, part of 18)
 
-> And a third camera, the validation camera, looks from the other side, where nothing is in the way. This is the clean image from the beginning of the talk. So three cameras see the same beads.
+> And a third camera, the validation camera, looks from the other side, where nothing is in the way and the wave stays round. This is the clean image from the beginning of the talk. So three cameras see the same beads.
 > [If asked: the two extra cameras are only for comparison. The method uses one capture of the light-field camera.]
 
 ## Section: 7. Results
@@ -1749,12 +1749,12 @@ slide  id    words / budget   anim(s)
    29  16       70 / 90          5
    30  20       70 / 150        30
    31  21       53 / 180        45
-   32  18      105 / 140        15
+   32  18      126 / 140        15
    35  23      197 / 190        35
    40  25      160 / 170        35
    44  26      107 / 100        15
    47  27       95 / 210        25
    48  29       40 / 140        10
    49  31        3 / 20          0
-core          2081 / 2890    live about 23.8 min at 140 wpm, plus animations and 5 s per slide
+core          2102 / 2890    live about 23.9 min at 140 wpm, plus animations and 5 s per slide
 ```

@@ -222,6 +222,10 @@ def _slide18():
     YC,H=2.98,2.24; T_,B_=YC-H/2,YC+H/2
     XB,XO,XM,XL_,XT_=2.42,4.45,6.0,7.75,9.2       # beads, objective, mirror center, small lenses, views
     OFF=[-.62,0,.42]; LIT=[(1,0)]        # beads in the sample; the light is drawn for the middle one only
+    # the wave of slides 6a and 14c: dented after the tissue, with the shifts it gives in the views
+    TT=np.linspace(0,1,121); w0=Wave(EMITTER_1); DENT=w0.f(TT*w0.y[-1]); DENT=DENT*.14/np.abs(DENT).max()
+    SH=EMITTER_1*.075                    # shift of the bead in each view, + = down
+    TRAIN=((-.36,'*45',1.75),(-.18,'*65',1.75),(0,'',2.75))
     def slide18(notes):
         out=[]
         for st,tag in enumerate('abc'):
@@ -233,18 +237,25 @@ def _slide18():
                 for i,o in LIT:
                     s.poly(f'v-cone-{i}',[(XB,YC+o),(1.35,YC-.62),(1.35,YC+.62)],fill=GRAY,fal=22,closed=True)
                     s.poly(f'v-beam-{i}',[(1.35,YC-.62),(.78,YC-o*.45),(1.35,YC+.62)],fill=GRAY,fal=22,closed=True)
+                    for j,(rad,(_,mod,lw)) in enumerate(zip((.42,.6,.78),TRAIN)):      # smooth: nothing in the way
+                        q=np.linspace(-1,1,41)*np.arctan2(.62,XB-1.35); s.poly(f'v-wave-{j}',list(zip(XB-rad*np.cos(q),YC+o+rad*np.sin(q))),lc=BLUE+mod,lw=lw)
                 vlens(s,'v-objective',1.35,YC,1.34,.09)
                 s.prst('v-camera','roundRect',.62,YC-.42,.16,.84,fill=GRAY)
+                s.spot('v-image',.79,YC,.13)
                 s.group('18-validation',a)
             for i,o in LIT: s.poly(f'cone-{i}',[(XB,YC+o),(XO,T_),(XO,B_)],fill=BLUE,fal=22,closed=True)
             s.poly('!!beam-near',[(XO,T_),(ml,T_),(mr,B_),(XO,B_)],fill=BLUE+'*16',closed=True)
-            if st==0: s.poly('beam-far',[(ml,T_),(XL_,T_),(XL_,B_),(mr,B_)],fill=BLUE+'*16',closed=True)
+            if st==0:
+                s.poly('beam-far',[(ml-.03,T_),(XL_,T_),(XL_,B_),(mr-.03,B_)],fill=BLUE+'*16',closed=True)
+                for j,(dx,mod,lw) in enumerate(TRAIN): s.poly(f'wave-{j}',list(zip(5.75+dx+DENT,T_+TT*H)),lc=BLUE+mod,lw=lw)
             else:
                 a=len(s.b)
                 s.poly('beam-down',[(ml,T_),(mr,B_),(mr,4.95),(ml,4.95)],fill=BLUE+'*16',closed=True)
-                [s.poly(f'beam-cam-out-{i}',[(ml,4.95),(mr,4.95),(XM-o*.6,6.25)],fill=BLUE+'*26',closed=True) for i,o in LIT]
+                for j,(dy,mod,lw) in enumerate(TRAIN): s.poly(f'wave-down-{j}',list(zip(ml+TT*H,4.62+dy+DENT)),lc=BLUE+mod,lw=lw)
+                [s.poly(f'beam-cam-out-{i}',[(ml,4.95),(mr,4.95),(XM-o*.6+.15,6.27),(XM-o*.6-.15,6.27)],fill=BLUE+'*26',closed=True) for i,o in LIT]
                 hlens(s,'camera-lens',XM,4.95,H+.06,.13)
                 s.prst('camera','roundRect',XM-.6,6.27,1.2,.16,fill=GRAY)
+                for k in range(N): s.spot(f'camera-image-{k}',XM+EMITTER_1[k]*.15,6.26,.13)      # the shifted copies add up to a smear
                 label(s,'label-camera',XM+.75,6.18,'conventional camera',al='l',sz=16,w=2.4,b=True)
                 s.group('18-conventional-camera',a)
             vlens(s,'objective',XO,YC,H+.08,.13)
@@ -252,11 +263,11 @@ def _slide18():
             for k in range(N):
                 y=T_+(k+.5)*p
                 if st==0:
-                    for i,o in LIT: s.poly(f'beam-out-{k}-{i}',[(XL_,y-p/2+.01),(XT_-.15,y-o*.16),(XL_,y+p/2-.01)],fill=BLUE+'*26',closed=True)
+                    for i,o in LIT: s.poly(f'beam-out-{k}-{i}',[(XL_,y-p/2+.01),(XT_-.15,y-o*.16+SH[k]),(XL_,y+p/2-.01)],fill=BLUE+'*26',closed=True)
                 vlens(s,f'!!lens-{k}',XL_,y,p-.02,.055)
                 s.prst(f'!!view-{k}','rect',XT_-.145,y-.145,.29,.29,fill='bg2',lc='accent4',lw=.75)
                 if st==0:
-                    for i,o in LIT: s.spot(f'image-{k}-{i}',XT_,y-o*.16,.08)
+                    for i,o in LIT: s.spot(f'image-{k}-{i}',XT_,y-o*.16+SH[k],.09)
             L=H*np.sqrt(2)*1.03/2; q=L/np.sqrt(2)
             s.bar('!!mirror',*(((XM-L,1.5),(XM+L,1.5)) if st==0 else ((XM-q,YC-q),(XM+q,YC+q))),.09,GRAY)
             label(s,'label-mirror',(XM+L+.1) if st==0 else XM+.05,1.35 if st==0 else T_+.45,'flip mirror, out' if st==0 else 'flip mirror',al='l')

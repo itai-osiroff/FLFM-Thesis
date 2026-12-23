@@ -916,53 +916,236 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: 5. Reconstruction
 
-### Slide 30 · id 20 · First, one shift per view
+### Slide 30 · id 20a · First, one shift per view
 
 - Layout: CONTENT
-- Footer: 20 · Reconstruction
+- Footer: 20a · Reconstruction
 
-**20-drawing-1**
+**20-t-frame**
 
-> DRAWING  (native shapes)
-> the raw frame of slide 9b (gel 1) cut into its 49 views (animation priority 2)
-> Animation: Morph: the grid lifts the views off the frame into a stack; the views shift into register; their average fades in. The local stage is on slide 21
+> 49 views of the same beads
 
-**20-drawing-2**
+**20-t-center**
 
-> DRAWING  (native shapes)
-> Simplified fig:reconstruction-sequence (overleaf/figures/ch04/reconstruction-sequence.tex), global half; slide 21 completes it
-> Animation: Last build
+> The center view
+> our reference
 
-**20-equation-3**
+**20-t-edge**
 
-> EQUATION  (native)
-> d^g_ij = argmax_s Σ V_cc(y,x) V_ij(y − s_y, x − s_x)   (native PowerPoint equation)
-> Animation: Fade in with the shifts
+> One view near the edge
+> to be matched to it
 
-**Speaker notes** (70 / 150 words)
+**Speaker notes** (43 words, part of 20)
 
-> [DRAFT: the slide message from the design; write the notes here.]
-> So we measure the shifts from the views themselves, in two steps. First, one shift per view: cut the frame into its 49 views, shift each view as a whole to match the center view, and average them (after global alignment). The average is a better image to compare with in the next step. Global alignment generalizes refocusing: each view gets its own shift, not one set by the depth.
+> [DRAFT notes, for the author to rewrite.]
+> So we measure the shifts from the views themselves, in two steps. First, one shift per view. Here is our raw frame again, cut into its 49 views.
+> [Click: the two views.]
+> The center view, in blue, is our reference. In orange, one view near the edge.
+> [If asked: the four corner views are nearly dark, and their measured shifts are not reliable. They add almost nothing to the average (defense Q-022, Q-027).]
 
-### Slide 31 · id 21 · One shift per view is not enough
+### Slide 31 · id 20b · The same beads sit in different places
 
 - Layout: CONTENT
-- Footer: 21 · Reconstruction
+- Footer: 20b · Reconstruction
 
-**21-drawing-1**
+**!!t-center**
 
-> DRAWING  (native shapes)
-> fig:single-view-alignment panels, redrawn as a sequence (overleaf/figures/ch04/single-view-alignment.pdf)
-> Animation: Motion: global alignment moves both regions by the same amount. Build: what is left points in opposite directions. Morph: the local stage brings each region into place. Last build: the final average, I_rect = (1/N²) Σ_ij V^ℓ_ij (native equation), and the completed fig:reconstruction-sequence
+> Center view
+> stays in place
 
-**Speaker notes** (53 / 180 words)
+**!!t-edge**
 
-> [DRAFT: the slide message from the design; write the notes here.]
-> One shift per view is not enough: within one view, two regions need opposite corrections. So in the second step, every pixel of every view shifts on its own, to match the average of the first step. Average again, and this is the final image: only shifts and an average, with no PSF.
+> Edge view
+> same beads, other places
+
+**Speaker notes** (15 words, part of 20)
+
+> Put one on top of the other, and the same beads sit in different places.
+> [The real views, colored. Each is brightened on its own.]
+
+### Slide 32 · id 20c · Shift the whole view until it matches
+
+- Layout: CONTENT
+- Footer: 20c · Reconstruction
+
+**!!t-center**
+
+> Center view
+> stays in place
+
+**!!t-edge**
+
+> Edge view
+> shifts as a whole
+
+**20-t-white**
+
+> White
+> they match
+
+**20-t-eq**
+
+> Best shift
+> highest cross-correlation
+
+**Speaker notes** (39 words, part of 20)
+
+> So we shift the orange view as a whole, until it matches the blue one. Where they match, the beads turn white.
+> [Click: best shift.]
+> How do we find it? We try many shifts, and keep the one with the highest cross-correlation.
+> [This view moves 31 pixels up and 29 to the right.]
+> [If asked: the cross-correlation is over a bounded range of whole-pixel shifts, and uses copies of the views in which the dim pixels are set to zero (Appendix A); the views that are averaged are the originals.]
+
+### Slide 33 · id 20d · Align all the views, then average
+
+- Layout: CONTENT
+- Footer: 20d · Reconstruction
+
+**20-t-49**
+
+> All 49 views,
+> each with its own shift
+
+**20-t-raw**
+
+> Average
+> without aligning
+
+**20-t-global**
+
+> Global average
+> after global alignment
+
+**Speaker notes** (52 words, part of 20)
+
+> We do this for all 49 views. If we average them without aligning, we get a haze.
+> [Click: the views move into place.]
+> With its own shift for each view, the beads appear. We call this the global average. This is like refocusing, but each shift is measured, whatever its cause: the depth, the lenses or the sample.
+> [The haze is not the blur of a normal camera: most of each shift follows a regular pattern over the grid, which depth and the spacing of the lenses also give. The steps in between apply a quarter, a half and three quarters of each shift, for display only.]
+
+### Slide 34 · id 21a · One shift per view is not enough
+
+- Layout: CONTENT
+- Footer: 21a · Reconstruction
+
+**!!box-n-1**
+
+> 1
+
+**!!zoom-t-1**
+
+> Region 1
+
+**21-t-arrow-1**
+
+> must move right
+
+**!!box-n-2**
+
+> 2
+
+**!!zoom-t-2**
+
+> Region 2
+
+**21-t-arrow-2**
+
+> must move left
+
+**!!21-legend**
+
+> Global average
+> The same edge view
+
+**Speaker notes** (47 words, part of 21)
+
+> The global average is now our reference, in blue. The orange view is the same one, already shifted as a whole. Look closely at two regions.
+> [Click: the arrows.]
+> In the first, the orange beads still have to move right. In the second, left. No single shift can do both.
+> [If asked: the arrows are enlarged. What is left is about 6 pixels in region 1 and 4 in region 2.]
+
+### Slide 35 · id 21b · So every pixel gets its own shift
+
+- Layout: CONTENT
+- Footer: 21b · Reconstruction
+
+**!!box-n-1**
+
+> 1
+
+**!!zoom-t-1**
+
+> Region 1
+
+**21-t-white-1**
+
+> White: they match
+
+**!!box-n-2**
+
+> 2
+
+**!!zoom-t-2**
+
+> Region 2
+
+**21-t-white-2**
+
+> White: they match
+
+**!!21-legend**
+
+> Global average
+> The same edge view
+
+**Speaker notes** (42 words, part of 21)
+
+> So in the second step, every pixel of every view gets its own shift. We find it as before, by the highest cross-correlation, but only in a small window around the pixel. Each region moves its own way, and now both match.
+> [The motion is real: each pixel moves along its own measured shift, and it ends on the real result.]
+> [If asked: the local cross-correlation is weighted by a Gaussian window and normalized by intensity (Appendix A).]
+> [If asked, can it invent beads: defense Q-001.]
+
+### Slide 36 · id 21c · The whole method: shift and average, twice
+
+- Layout: CONTENT
+- Footer: 21c · Reconstruction
+
+**21-step1-t**
+
+> 1. One shift per view
+> global alignment
+
+**21-step1-avg**
+
+> Average the views
+> global average
+
+**21-step2-t**
+
+> 2. One shift per pixel
+> local refinement
+
+**21-step2-avg**
+
+> Average the views
+> local average: the final image
+
+**21-t-only**
+
+> Only shifts and averages: no PSF, nothing to invert
+
+**Speaker notes** (51 words, part of 21)
+
+> That is the whole method. One shift per view, and average: the global average.
+> [Click: the second step.]
+> Then one shift per pixel, and average again: the local average. This is our final image.
+> [Click: the last line.]
+> Only shifts and averages: no PSF, and nothing to invert. The one price is that all we can correct is shifts.
+> [The small arrows are a drawing, not data.]
 
 ## Section: 6. Our instrument
 
-### Slide 32 · id 18a · Our microscope: 7×7 views over about 550 µm
+### Slide 37 · id 18a · Our microscope: 7×7 views over about 550 µm
 
 - Layout: CONTENT
 - Footer: 18a · Our instrument
@@ -1009,7 +1192,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [The light is drawn for one bead only, to keep the path clear. The dents and shifts are those of 14c, drawn much larger than in reality.]
 > [Simplified: the real path has relays, and the flip mirror sits after the Fourier lens (Figure C.1, backup B7).]
 
-### Slide 33 · id 18b · A flip mirror sends the light to a conventional camera
+### Slide 38 · id 18b · A flip mirror sends the light to a conventional camera
 
 - Layout: CONTENT
 - Footer: 18b · Our instrument
@@ -1052,7 +1235,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > To compare, a flip mirror sends the same dented wave to a conventional camera, the normal camera we have talked about. It gives the images labeled "conventional" in the results.
 
-### Slide 34 · id 18c · Three cameras see the same beads
+### Slide 39 · id 18c · Three cameras see the same beads
 
 - Layout: CONTENT
 - Footer: 18c · Our instrument
@@ -1104,7 +1287,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: 7. Results
 
-### Slide 35 · id 23a · Gel drop: back to the arcs and streaks
+### Slide 40 · id 23a · Gel drop: back to the arcs and streaks
 
 - Layout: CONTENT
 - Footer: 23a · Results
@@ -1130,7 +1313,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT notes, for the author to rewrite.]
 > Now the results. This is the gel drop from the start of the talk. The drop is a dome, so light from different beads crosses different parts of it, and the blur changes gradually across the image. Keep your eye on the arcs.
 
-### Slide 36 · id 23b · Gel drop: global alignment does most of the work
+### Slide 41 · id 23b · Gel drop: global alignment does most of the work
 
 - Layout: CONTENT
 - Footer: 23b · Results
@@ -1156,7 +1339,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > This is after global alignment: one shift for each view, then the average. The arcs and the streaks collapse into spots, at the top and at the bottom alike. Most of the work is already done.
 > [Click back and forth with the previous slide once: the images are in the same place.]
 
-### Slide 37 · id 23c · Gel drop: local refinement clears up what is left
+### Slide 42 · id 23c · Gel drop: local refinement clears up what is left
 
 - Layout: CONTENT
 - Footer: 23c · Results
@@ -1181,7 +1364,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Now local refinement lets every pixel shift on its own. At this scale little changes, so look at the orange box.
 
-### Slide 38 · id 23d · One blurred patch becomes three beads
+### Slide 43 · id 23d · One blurred patch becomes three beads
 
 - Layout: CONTENT
 - Footer: 23d · Results
@@ -1229,7 +1412,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > The camera on the other side, with no gel in its way, says yes.
 > [The orange conventional inset is brightened, as in the thesis figure. The method does not use the validation image; it was registered to the reconstruction for this comparison.]
 
-### Slide 39 · id 23e · Local refinement deepens the gap between two beads
+### Slide 44 · id 23e · Local refinement deepens the gap between two beads
 
 - Layout: CONTENT
 - Footer: 23e · Results
@@ -1285,7 +1468,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > In the normal image, the two beads form one wide hump, dipping only to 0.72. After global alignment, 0.60. In the final image, 0.45. So even where global alignment already separates beads, local refinement deepens the gap.
 > [Click: validation camera, the same four beads.]
 
-### Slide 40 · id 25a · First tissue slice: the blur changes from bead to bead
+### Slide 45 · id 25a · First tissue slice: the blur changes from bead to bead
 
 - Layout: CONTENT
 - Footer: 25a · Results
@@ -1311,7 +1494,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT notes, for the author to rewrite.]
 > Now a harder sample: a thin slice of chicken breast, lying right on the beads. The tissue is uneven throughout, so neighboring beads can be blurred in different ways. We saw two views of this capture earlier, with the beads shifted between them. Keep your eye on the cyan box.
 
-### Slide 41 · id 25b · First tissue slice: global alignment restores a core
+### Slide 46 · id 25b · First tissue slice: global alignment restores a core
 
 - Layout: CONTENT
 - Footer: 25b · Results
@@ -1336,7 +1519,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Global alignment gives most beads a compact core again, inside a wide, faint halo. In the cyan box, two faint cores begin to show. But one shift per view is not enough here: the orange bead is still diffuse.
 
-### Slide 42 · id 25c · First tissue slice: local refinement matters more
+### Slide 47 · id 25c · First tissue slice: local refinement matters more
 
 - Layout: CONTENT
 - Footer: 25c · Results
@@ -1361,7 +1544,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Local refinement matters more in tissue. The orange bead gets a compact center, and the patch in the cyan box splits into two cores.
 
-### Slide 43 · id 25d · One blurred patch becomes two beads
+### Slide 48 · id 25d · One blurred patch becomes two beads
 
 - Layout: CONTENT
 - Footer: 25d · Results
@@ -1423,7 +1606,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > And the camera on the other side shows two beads.
 > [If asked: the gray curve does have a small second bump, the shoulder. The validation image is a reference only; the method does not use it.]
 
-### Slide 44 · id 26a · Second tissue slice: single beads and a bright cluster
+### Slide 49 · id 26a · Second tissue slice: single beads and a bright cluster
 
 - Layout: CONTENT
 - Footer: 26a · Results
@@ -1449,7 +1632,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT notes, for the author to rewrite.]
 > A second slice, from a separate sample. Two things to follow: the bright cluster at the bottom, and a single bead above it.
 
-### Slide 45 · id 26c · Second tissue slice: clear beads in the final image
+### Slide 50 · id 26c · Second tissue slice: clear beads in the final image
 
 - Layout: CONTENT
 - Footer: 26c · Results
@@ -1474,7 +1657,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > And this is the final image. In the cluster we can count three beads, and the single bead has a compact center. Which stage did what?
 
-### Slide 46 · id 26d · The two stages divide the work
+### Slide 51 · id 26d · The two stages divide the work
 
 - Layout: CONTENT
 - Footer: 26d · Results
@@ -1514,7 +1697,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: 8. Discussion and what's next
 
-### Slide 47 · id 27 · Discussion
+### Slide 52 · id 27 · Discussion
 
 - Layout: CONTENT
 - Footer: 27 · Discussion and what's next
@@ -1544,7 +1727,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT: the slide message from the design; write the notes here.]
 > Discussion. How much of the dent the field shares sets the balance between the stages: light from two nearby emitters crosses nearly the same part of a distant layer but different parts of a near one. The gel dents mostly at its smooth surface, far above the beads; the tissue lies right on them. Against the requirements: one capture, no PSF, no extra hardware, a correction that changes across the image. The price is resolution, since each view is blurrier than the full image; and the method corrects shifts, on scenes that were flat here.
 
-### Slide 48 · id 29 · What's next
+### Slide 53 · id 29 · What's next
 
 - Layout: CONTENT
 - Footer: 29 · Discussion and what's next
@@ -1565,7 +1748,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [DRAFT: the slide message from the design; write the notes here.]
 > What's next: 3D scenes, first an all-in-focus image, then a true 3D reconstruction from a corrected focal stack; and structured illumination, to cut thin sections and to make realistic samples easier to align, at about nine captures instead of one.
 
-### Slide 49 · id 31 · Questions
+### Slide 54 · id 31 · Questions
 
 - Layout: TITLE
 
@@ -1581,7 +1764,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: Backup
 
-### Slide 50 · id B0 · Backup
+### Slide 55 · id B0 · Backup
 
 - Layout: DIVIDER
 
@@ -1589,7 +1772,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup divider. Not presented.]
 
-### Slide 51 · id B1 · Splitting the aperture, and depth from parallax
+### Slide 56 · id B1 · Splitting the aperture, and depth from parallax
 
 - Layout: BACKUP
 - Footer: B1 · Backup
@@ -1603,7 +1786,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 52 · id B2 · Field of view and sampling
+### Slide 57 · id B2 · Field of view and sampling
 
 - Layout: BACKUP
 - Footer: B2 · Backup
@@ -1617,7 +1800,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 53 · id B3 · Design table
+### Slide 58 · id B3 · Design table
 
 - Layout: BACKUP
 - Footer: B3 · Backup
@@ -1631,7 +1814,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 54 · id B4 · Global cross-correlation, local score, settings
+### Slide 59 · id B4 · Global cross-correlation, local score, settings
 
 - Layout: BACKUP
 - Footer: B4 · Backup
@@ -1645,7 +1828,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 55 · id B5 · The second gel field
+### Slide 60 · id B5 · The second gel field
 
 - Layout: BACKUP
 - Footer: B5 · Backup
@@ -1659,7 +1842,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 56 · id B6 · Assumptions of the method
+### Slide 61 · id B6 · Assumptions of the method
 
 - Layout: BACKUP
 - Footer: B6 · Backup
@@ -1673,7 +1856,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 57 · id B7 · The full optical path
+### Slide 62 · id B7 · The full optical path
 
 - Layout: BACKUP
 - Footer: B7 · Backup
@@ -1687,7 +1870,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 58 · id B8 · Earlier work on splitting the pupil
+### Slide 63 · id B8 · Earlier work on splitting the pupil
 
 - Layout: BACKUP
 - Footer: B8 · Backup
@@ -1701,7 +1884,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 59 · id B9 · Where this could lead
+### Slide 64 · id B9 · Where this could lead
 
 - Layout: BACKUP
 - Footer: B9 · Backup
@@ -1715,7 +1898,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 60 · id B10 · Validation camera, first tissue slice
+### Slide 65 · id B10 · Validation camera, first tissue slice
 
 - Layout: BACKUP
 - Footer: B10 · Backup
@@ -1747,14 +1930,14 @@ slide  id    words / budget   anim(s)
    20  14      242 / 230        50
    27  15      106 / 110        20
    29  16       70 / 90          5
-   30  20       70 / 150        30
-   31  21       53 / 180        45
-   32  18      126 / 140        15
-   35  23      197 / 190        35
-   40  25      160 / 170        35
-   44  26      107 / 100        15
-   47  27       95 / 210        25
-   48  29       40 / 140        10
-   49  31        3 / 20          0
-core          2102 / 2890    live about 23.9 min at 140 wpm, plus animations and 5 s per slide
+   30  20      149 / 150        30
+   34  21      140 / 180        45
+   37  18      126 / 140        15
+   40  23      197 / 190        35
+   45  25      160 / 170        35
+   49  26      107 / 100        15
+   52  27       95 / 210        25
+   53  29       40 / 140        10
+   54  31        3 / 20          0
+core          2268 / 2890    live about 25.1 min at 140 wpm, plus animations and 5 s per slide
 ```

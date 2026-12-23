@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-22 (light-path drawings in `tools/lightpath.py`; areas with a curved edge under Morph); 2026-12-22 (slide ids no longer in ascending order); 2026-12-22 (drawing helpers in `tools/`; fixed frames for curves under Morph); 2026-12-22 (opaque fills under Morph; Morph runs and the image manifest); 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
+> **Reviewed:** 2026-12-23 (slides 20 and 21: `tools/reconstruct.py` and its images; the picture stacks of 20d and 21b); 2026-12-22 (light-path drawings in `tools/lightpath.py`; areas with a curved edge under Morph); 2026-12-22 (slide ids no longer in ascending order); 2026-12-22 (drawing helpers in `tools/`; fixed frames for curves under Morph); 2026-12-22 (opaque fills under Morph; Morph runs and the image manifest); 2026-12-17 (black background; seminar.pptx made the master; the generator is archived; text export added)
 
 The PowerPoint deck for the seminar talk. The design is in
 `docs/superpowers/specs/2026-12-06-seminar-talk-design.md`.
@@ -21,6 +21,8 @@ No script rebuilds it.
 | `image-manifest.json` | Source, processing and hash of every data image in the deck |
 | `tools/deckdraw.py` | Drawing helpers for the native-shape drawings (waves, tilts, lenses, views, equations, click builds), saved from slide 14 and used for slides 4, 13, 15 and 16. Its `install` replaces only the slides of the design ids it is given and writes a new file. A library, not a generator: running it again over a slide would discard edits made there in PowerPoint |
 | `tools/lightpath.py` | The light-path drawings of slides 6, 8, 9a and 18, on top of `deckdraw.py`. Also a library: running a drawing again over its slide would discard edits made there in PowerPoint |
+| `tools/reconstruct.py` | The drawings of slides 20 and 21, on top of the two above. Its `build` also adds the image files to the deck. Also a library, with the same warning |
+| `tools/reconstruct_images.py` | Exports the images of slides 20 and 21 from the saved run and the capture of the first gel scene. It reads the run and never reruns it |
 | `archive/` | The pptxgenjs generator that built the first scaffold on 2026-12-17, plus its draft notes. Frozen: do not rerun it (see `archive/README.md`) |
 
 ## Editing the deck
@@ -79,4 +81,5 @@ those.
 - **Fonts**: Cambria for headings, Calibri for body text.
 - **Speaker notes**: lines starting with `[` are working notes and are not counted against the budget.
 - **Notes budgets**: they live in the `BUDGET` table inside `export-text.py`, copied from "The talk" in the design. Update that table when the design changes.
+- **Picture stacks**: the average on 20d and the two regions on 21b are stacks of pictures that appear one after the other. To move or resize one, select the whole stack (for example in the Selection Pane), not only the top picture.
 - **Static first, animations later**: first slide 14, then 20, then 4, then the rest. Each is kept only once it plays correctly in PowerPoint.

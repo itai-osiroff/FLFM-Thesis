@@ -784,7 +784,11 @@
       "name": "raw-frame",
       "sha256": "659df182369fccbdef24244bfde21fb8e400b85e198afa45921517c1ccbc3fd8",
       "slides": [
-        "9b"
+        "9b",
+        "20a",
+        "20b",
+        "20c",
+        "20d"
       ],
       "thesisFigure": "raw frame of the fig:trio-eyedrop-dense6 capture; not a thesis figure",
       "source": {
@@ -837,6 +841,1432 @@
           6064.0
         ],
         "gamma": 0.5
+      }
+    },
+    {
+      "file": "ppt/media/image40.png",
+      "name": "view-center-blue",
+      "sha256": "030022765bc8b476526bc7255df2576a4f734ea784ea9306045831375d4d363a",
+      "slides": [
+        "20a",
+        "20b",
+        "20c"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "3x nearest neighbor",
+        "content": "center view (4,4), raw, as a blue transparency",
+        "displayWindow": [
+          110.0,
+          22920.280000000057
+        ],
+        "gamma": 0.7,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image41.png",
+      "name": "view-edge-orange",
+      "sha256": "011c31d630abb8e1e02c3ac11d4c06e023b20f4925073789be75ffa33710be0f",
+      "slides": [
+        "20a",
+        "20b",
+        "20c"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "3x nearest neighbor",
+        "content": "view (1,6), raw, as an orange transparency",
+        "displayWindow": [
+          110.0,
+          5205.0
+        ],
+        "gamma": 0.7,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image42.png",
+      "name": "overlay-global",
+      "sha256": "91673d979e53558ee8a52de1fd0681c098f9863fd4b137b63bfedccd0941adaf",
+      "slides": [
+        "20c"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "4x nearest neighbor",
+        "content": "center view (blue) plus view (1,6) after its global shift (orange), added",
+        "cropColumnRowWidthHeight": [
+          75,
+          80,
+          250,
+          250
+        ],
+        "displayWindow": [
+          [
+            110.0,
+            22920.280000000057
+          ],
+          [
+            110.0,
+            5205.0
+          ]
+        ],
+        "gamma": 0.7,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image43.png",
+      "name": "average-000",
+      "sha256": "5802e919289c5e203ef7e85923caf796fa11aeb71f8b8e122c093be22041e051",
+      "slides": [
+        "20d"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "4x nearest neighbor",
+        "content": "mean of the 49 raw views, each moved by 0 of its saved global shift",
+        "cropColumnRowWidthHeight": [
+          75,
+          80,
+          250,
+          250
+        ],
+        "displayWindow": [
+          90.0,
+          8347.108122448966
+        ],
+        "gamma": 0.8,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image44.png",
+      "name": "average-025",
+      "sha256": "334a80589f1b0de37bc4320eac862c90983e31c98d9d556aa066d04e2833e2c9",
+      "slides": [
+        "20d"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "4x nearest neighbor",
+        "content": "mean of the 49 raw views, each moved by 0.25 of its saved global shift",
+        "cropColumnRowWidthHeight": [
+          75,
+          80,
+          250,
+          250
+        ],
+        "displayWindow": [
+          90.0,
+          8347.108122448966
+        ],
+        "gamma": 0.8,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image45.png",
+      "name": "average-050",
+      "sha256": "99e9fa4ff0809c049e581937f89884f3ed0986a4a35d05438ffdacdf2d807138",
+      "slides": [
+        "20d"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "4x nearest neighbor",
+        "content": "mean of the 49 raw views, each moved by 0.5 of its saved global shift",
+        "cropColumnRowWidthHeight": [
+          75,
+          80,
+          250,
+          250
+        ],
+        "displayWindow": [
+          90.0,
+          8347.108122448966
+        ],
+        "gamma": 0.8,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image46.png",
+      "name": "average-075",
+      "sha256": "0d781ba734a91e00218ea4b6743533fa6ce6513adb4ad7d4c6feb71d98da1c5f",
+      "slides": [
+        "20d"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "4x nearest neighbor",
+        "content": "mean of the 49 raw views, each moved by 0.75 of its saved global shift",
+        "cropColumnRowWidthHeight": [
+          75,
+          80,
+          250,
+          250
+        ],
+        "displayWindow": [
+          90.0,
+          8347.108122448966
+        ],
+        "gamma": 0.8,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image47.png",
+      "name": "average-100",
+      "sha256": "9d7e66de51121cb54ee3b39dd7e4bf3076e5885ce9ecd49fc065288c60204f00",
+      "slides": [
+        "20d"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "4x nearest neighbor",
+        "content": "mean of the 49 raw views, each moved by 1 of its saved global shift (this is G)",
+        "cropColumnRowWidthHeight": [
+          75,
+          80,
+          250,
+          250
+        ],
+        "displayWindow": [
+          90.0,
+          8347.108122448966
+        ],
+        "gamma": 0.8,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image48.png",
+      "name": "overlay-G",
+      "sha256": "3d60d7b70ec3a52b27c955efbadee9a28265f24b0dbffef1c529dbab3ff2303d",
+      "slides": [
+        "21a",
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "4x nearest neighbor",
+        "content": "global-stage average G (blue) plus view (1,6) after its global shift (orange), added",
+        "cropColumnRowWidthHeight": [
+          75,
+          80,
+          250,
+          250
+        ],
+        "displayWindow": [
+          [
+            120.0,
+            7731.499959183676
+          ],
+          [
+            110.0,
+            5205.0
+          ]
+        ],
+        "gamma": 0.7,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image49.png",
+      "name": "region1-step00",
+      "sha256": "84d0db2d904da380badc1266063b7200fabb0a874ad51a27b698a482c44efe73",
+      "slides": [
+        "21a",
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.000 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image51.png",
+      "name": "region1-step01",
+      "sha256": "c22d608499b02c9be22f88859c30f301f9a3eab62b69d264eb4c7ca3b7238841",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.015 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image52.png",
+      "name": "region1-step02",
+      "sha256": "2d4d2b1310f8b5080e2655487b9fbdfdc39cc596a37d17287658a489d62b896c",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.055 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image53.png",
+      "name": "region1-step03",
+      "sha256": "54bb8baf68e320853096a3cdae6779ae6e702cf5ed64064526b225c9ede918b8",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.118 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image54.png",
+      "name": "region1-step04",
+      "sha256": "9c06b795a821b09d38adae58260e9ff2f604fe2052842f3afb3fa82d6ba8307b",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.198 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image55.png",
+      "name": "region1-step05",
+      "sha256": "c813003d2e4c6523d62c8ac12fd517abf6393626e86d0899dd3970c7bc813dca",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.292 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image56.png",
+      "name": "region1-step06",
+      "sha256": "99737c9d74dd10f89ecc5768e62ce5954716f19a1a7568c2bfbc53f58bf3cbe1",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.394 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image57.png",
+      "name": "region1-step07",
+      "sha256": "ece4124c9197fdbb7cf876bc0e6aa77835866b0f1d352da19bcd0233edcf4b85",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.500 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image58.png",
+      "name": "region1-step08",
+      "sha256": "af87ad860ea4a79bc016ad26f2644a979acbadbf3d5a71a6b9e7a6e49d9eeb06",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.606 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image59.png",
+      "name": "region1-step09",
+      "sha256": "3867ef194481a4bf1efd29998b2b03985eb434308262ff0492a9bcf5dfef2892",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.708 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image60.png",
+      "name": "region1-step10",
+      "sha256": "2c66dbe29fc32503405e253f1f79b229c10ec36302b4b7472a313101a7129aae",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.802 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image61.png",
+      "name": "region1-step11",
+      "sha256": "e05f859d586aca6f288837ee377abf31f681d07cb169281b73a3da0157ca1ee3",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.882 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image62.png",
+      "name": "region1-step12",
+      "sha256": "1da446f1ac2701d59f105873a8de7c8cc42dcab339c881641fcb4d29dc65db2f",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.945 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image63.png",
+      "name": "region1-step13",
+      "sha256": "ad1a9b0b011822414f07db7b155d1e6b28112bde13bec1c2d0c8d42fa0820517",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.985 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image64.png",
+      "name": "region1-step14",
+      "sha256": "3588af2a12b8c809119134476c52b557a40125a6b5a84bdca8453a3aa4de30c1",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 1.000 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          130,
+          98,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            322.9142857142857,
+            2993.1527959183536
+          ],
+          [
+            202.0,
+            2788.0149999999826
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image50.png",
+      "name": "region2-step00",
+      "sha256": "a1b910ea829b75020764ea89129ade7525f6fe4b2fcdbcff26930893ebecb05d",
+      "slides": [
+        "21a",
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.000 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image65.png",
+      "name": "region2-step01",
+      "sha256": "fa6cde87d7ee62ada05f5fa8110fd04fea6f8f3d17301b46e63fa762c2ba2b28",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.015 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image66.png",
+      "name": "region2-step02",
+      "sha256": "25a31b255e7e9d2f5fe7a11b2657ceef0a5d2818ba483770503b10984ee42169",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.055 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image67.png",
+      "name": "region2-step03",
+      "sha256": "1bb3d6f0ae94d409fc2c3d8334a9062c425cc2916c91921b86d3a6e944cb3d13",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.118 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image68.png",
+      "name": "region2-step04",
+      "sha256": "045fa7e9797a14785d1a8c6f53230c7ad8926838e927e4452c92355379c1d432",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.198 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image69.png",
+      "name": "region2-step05",
+      "sha256": "5e75ac7cde2f523338fdcba193d9b2a5aa21701dc52dd327af5d0ce65be9960a",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.292 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image70.png",
+      "name": "region2-step06",
+      "sha256": "704d63e6cb7698fdca0d884624731042b711db5e57de51bfbda949e319ff5960",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.394 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image71.png",
+      "name": "region2-step07",
+      "sha256": "66e3c2518bef1a4c03b59d1ad7ef71d34bd14806806c35363b037b5077f92599",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.500 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image72.png",
+      "name": "region2-step08",
+      "sha256": "2e9dbd3d6ebd5ebdab1a6a11012aaa0ed08c5819b6d34f7937efb367df6a1c7d",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.606 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image73.png",
+      "name": "region2-step09",
+      "sha256": "68e4d0a9271f01f16ca153538d57c6e8d03b3e795ac4436d3b8b6bf23e733ed2",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.708 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image74.png",
+      "name": "region2-step10",
+      "sha256": "9c06c9bad286f5b31dee9bc9871c4f3cb523d457d2435faf62f29323baf72d71",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.802 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image75.png",
+      "name": "region2-step11",
+      "sha256": "27533cad30331ddb67d1f64c346a5b471b07cdfec64d5ab9e97e07d46e99e554",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.882 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image76.png",
+      "name": "region2-step12",
+      "sha256": "fa4ec5fde15f0f01125dab84767196ffbdfab49dcd41e5e2e63ef35d3316c095",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.945 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image77.png",
+      "name": "region2-step13",
+      "sha256": "f861d98e08eafac27bb1242c67a981a204704d4bbe705b185f5a3d93c80d7476",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 0.985 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
+      }
+    },
+    {
+      "file": "ppt/media/image78.png",
+      "name": "region2-step14",
+      "sha256": "cb7c4f02b7916ee85ba698611c34486e654a74a4fdcf7a1839cb00b594fe1e07",
+      "slides": [
+        "21b"
+      ],
+      "source": {
+        "captureRelativePath": "main/1to40/beads_2um_dense6_eyedrop_680us.tiff",
+        "dataset": "16_6_26",
+        "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356",
+        "runWorkspace": "images_output/16_6_26/algo_run/sigma_11d5_maxdisp_8/beads_2um_dense6_eyedrop_680us/workspace.npz",
+        "runWorkspaceSha256": "0bee12b65af37de44d5120d9f7fb198fae7c83f9915ed6d15ba138920f65fd40"
+      },
+      "processing": {
+        "enlargement": "1x nearest neighbor",
+        "content": "G (blue) plus view (1,6) (orange), added; every pixel moved by 1.000 of its saved local shift",
+        "cropColumnRowWidthHeight": [
+          202,
+          258,
+          48,
+          48
+        ],
+        "displayWindow": [
+          [
+            493.37551020408165,
+            4949.719918367321
+          ],
+          [
+            202.0,
+            2303.547999999997
+          ]
+        ],
+        "gamma": 0.8,
+        "pixelsPerCameraPixel": 16,
+        "script": "tools/reconstruct_images.py"
       }
     }
   ]

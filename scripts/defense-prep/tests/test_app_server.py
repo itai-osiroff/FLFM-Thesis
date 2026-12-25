@@ -131,6 +131,13 @@ class RoundTest(Case):
         s = self.get("/api/state")
         self.assertEqual((s["log"], s["sessions"]), ([], []))
 
+    def test_only_the_first_try_counts(self):
+        again = [{"suggested": "solid", "transcript": TALK}]
+        s = self.log(1, "stalled", retries=again, session="exam")
+        self.assertEqual([r["outcome"] for r in s["log"]], ["stalled"])
+        self.assertEqual((s["sessions"][0]["retries"], s["sessions"][0]["session"]), (again, "exam"))
+        self.log(2, "solid", 400, retries=["x"])
+
     def test_concept_and_talk(self):
         body = {"id": "C-001", "outcome": "solid", "whiteboard": False, "note": "", "transcript": TALK}
         done = [self.post("/api/concept", {**body, "whiteboard": w})["progress"]["concepts"]["done"] for w in (False, True)]
@@ -165,6 +172,29 @@ class ClaudeTest(Case):
         back = TALK + [{"who": "return", "text": "So, as I said"}]
         self.assertIn("thread", self.stream("/api/judge", {**self.BODY, "transcript": back})[0]["verdict"])
         self.assertEqual(self.stream("/api/judge", {**self.BODY, "id": "C-001"})[0]["verdict"]["outcome"], "shaky")
+
+    def test_another_try_is_judged_against_the_earlier_one(self):
+        record = self.tmp / "record.json"
+        self.fake(FAKE_CLAUDE_RECORD=str(record))
+        for ident in ("Q-003", "C-001"):
+            earlier = {"transcript": TALK, "missing": ["gap number one"]}
+            again = [TALK[0], {"who": "candidate", "text": "A better answer."}]
+            body = {**self.BODY, "id": ident, "transcript": again, "earlier": earlier}
+            self.assertEqual(self.stream("/api/judge", body)[0]["verdict"]["improved"], "You now concede it.")
+            prompt = json.loads(record.read_text(encoding="utf-8"))["prompt"]
+            order = [prompt.index(x) for x in ("49 times the light.", "gap number one", "A better answer.")]
+            self.assertEqual(order, sorted(order))
+        self.stream("/api/judge", {**self.BODY, "earlier": {"transcript": TALK, "missing": [1]}}, 400)
+        self.stream("/api/judge", {**self.BODY, "earlier": "x"}, 400)
+
+    def test_report_keeps_only_questions_that_were_asked(self):
+        result = {"id": "Q-003", "outcome": "shaky", "reason": "r", "traps": [{"said": "a", "why": "b"}],
+                  "missing": ["m"], "unsupported": []}
+        report = self.stream("/api/report", {"results": [result]})[0]
+        self.assertEqual(report["repeats"], [{"pattern": "p", "ids": ["Q-003"]}])
+        self.assertEqual([f["id"] for f in report["first"]], ["Q-003"])
+        self.stream("/api/report", {"results": []}, 400)
+        self.stream("/api/report", {"results": [{**result, "traps": ["x"]}]}, 400)
 
     def test_failures_are_reported(self):
         for mode, text in (("crash", "boom"), ("error", "Usage limit"), ("malformed", "expected form")):

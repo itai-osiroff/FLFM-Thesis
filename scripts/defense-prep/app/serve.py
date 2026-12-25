@@ -30,7 +30,8 @@ STATIC = Path(__file__).resolve().parent / "static"
 REPO = Path(__file__).resolve().parents[3]
 MAX_BODY = 2_000_000
 MAX_PRESSES = 2
-TYPES = {".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".html": "text/html"}
+TYPES = {".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".html": "text/html",
+         ".webp": "image/webp"}
 
 
 class BadRequest(Exception):
@@ -38,7 +39,7 @@ class BadRequest(Exception):
 
 
 def need(body: dict, key: str, kind: type = str):
-    value = body.get(key)
+    value = body.get(key) if isinstance(body, dict) else None
     if not isinstance(value, kind) or (kind is int and isinstance(value, bool)):
         raise BadRequest(f"{key} is missing or has the wrong type.")
     return value
@@ -52,6 +53,27 @@ def read_transcript(body: dict) -> list[dict]:
             raise BadRequest("The transcript is not valid.")
         out.append({"who": turn["who"], "text": turn["text"]})
     return out
+
+
+def strings(body: dict, key: str) -> list[str]:
+    values = need(body, key, list)
+    if not all(isinstance(v, str) for v in values):
+        raise BadRequest(f"{key} has the wrong type.")
+    return values
+
+
+def read_retries(body: dict) -> list[dict]:
+    """Further tries at a question after the first, which alone counts for the log."""
+    return [{"suggested": r.get("suggested") if isinstance(r, dict) else None, "transcript": read_transcript(r)}
+            for r in body.get("retries") or []]
+
+
+def read_figures() -> dict:
+    """The thesis figures cut by make_figures.py, and the thesis commit they show."""
+    try:
+        return json.loads((STATIC / "figures" / "figures.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"commit": "", "figures": {}}
 
 
 class App:
@@ -80,7 +102,7 @@ class App:
             "questions": questions, "concepts": concepts, "tasks": tasks, "errors": errors, "hashes": hashes,
             "progress": readiness.progress(questions, concepts, tasks, log, sessions), "log": log,
             "sessions": sessions, "slides": slides, "talk_rows": rows, "backups": backups,
-            "settings": d.settings(), "my_answers": d.my_answers(), "claude": self.claude.available(),
+            "settings": d.settings(), "my_answers": d.my_answers(), "claude": self.claude.available(), "figures": read_figures()["figures"],
             "seats": list(ex.SEATS), "root": str(d.root), "today": date.today().isoformat(),
         }
 
@@ -91,6 +113,7 @@ class App:
             "problems": problems, "summary": summary,
             "stale": staleness.stale_quotes(questions, staleness.corpus(self.repo)),
             "changes": staleness.changes_since(self.repo, self.dossier.settings()["checked_commit"]),
+            "figures_old": staleness.thesis_changed(self.repo, read_figures()["commit"]),
             "placeholders": [q["id"] for q in questions
                              if any(cd.PLACEHOLDER_RE.search(v) for v in q["fields"].values())],
         }
@@ -116,6 +139,7 @@ class App:
             self.dossier.add_session({"mode": row["mode"], "round": number, "id": ident, "outcome": outcome,
                                       "suggested": body.get("suggested"), "note": row["note"],
                                       "seconds": body.get("seconds"), "slide": body.get("slide"),
+                                      "session": body.get("session"), "retries": read_retries(body),
                                       "transcript": transcript})
         return self.state()
 
@@ -130,7 +154,8 @@ class App:
             self.dossier.apply([{"id": ident, "field": "Readiness", "value": mark}])
             self.dossier.add_session({"mode": "concept", "id": ident, "outcome": outcome,
                                       "suggested": body.get("suggested"), "whiteboard": whiteboard,
-                                      "note": need(body, "note"), "transcript": transcript})
+                                      "note": need(body, "note"), "retries": read_retries(body),
+                                      "transcript": transcript})
         return self.state()
 
     def talk_end(self, body: dict) -> dict:
@@ -162,13 +187,31 @@ class App:
 
     def judge(self, body: dict):
         entry, transcript = self.dossier.entry(need(body, "id")), read_transcript(body)
-        if entry["id"][0] == "C":
-            call = ex.concept_call(entry, transcript)
-        else:
-            call = ex.judge_call(entry, transcript, body.get("slide") if isinstance(body.get("slide"), dict) else None)
+        slide, earlier = body.get("slide"), body.get("earlier")
+        if earlier is not None:
+            earlier = {"transcript": read_transcript(earlier), "missing": strings(earlier, "missing")}
+        call = ex.judge_call(entry, transcript, slide if isinstance(slide, dict) else None, earlier)
         for kind, data in self.claude.structured(*call, self.dossier.settings()["examiner_model"]):
             if kind == "done":
                 yield {"type": "done", "verdict": data}
+
+    def report(self, body: dict):
+        """Sum up the verdicts of a mock exam."""
+        results = []
+        for r in need(body, "results", list):
+            entry = self.dossier.entry(need(r, "id"))
+            traps = [{"said": need(t, "said"), "why": need(t, "why")} for t in need(r, "traps", list)]
+            results.append({"id": entry["id"], "title": entry["title"], "outcome": need(r, "outcome"),
+                            "reason": need(r, "reason"), "traps": traps, "missing": strings(r, "missing"),
+                            "unsupported": strings(r, "unsupported")})
+        if not results:
+            raise BadRequest("There is nothing to sum up.")
+        asked = {r["id"] for r in results}
+        for kind, data in self.claude.structured(*ex.report_call(results), self.dossier.settings()["examiner_model"]):
+            if kind == "done":  # keep only questions that were really asked
+                repeats = [{**p, "ids": [i for i in p["ids"] if i in asked]} for p in data["repeats"]]
+                yield {"type": "done", "strength": data["strength"], "repeats": [p for p in repeats if p["ids"]],
+                       "first": [f for f in data["first"] if f["id"] in asked]}
 
     def pick_interruptions(self, start: str, count: int) -> list[dict]:
         """Choose talk-notes rows: unfinished and tier-A questions first, one per design slide, spread out."""
@@ -253,7 +296,7 @@ GETS = {"/api/state": App.state, "/api/upkeep": App.upkeep}
 POSTS = {"/api/save": App.save, "/api/log": App.log, "/api/concept": App.concept, "/api/talk": App.talk_end,
          "/api/settings": App.settings, "/api/my-answer": App.my_answer}
 STREAMS = {"/api/examine": App.examine, "/api/judge": App.judge, "/api/interruptions": App.interruptions,
-           "/api/draft": App.draft}
+           "/api/draft": App.draft, "/api/report": App.report}
 
 
 def failure(exc: Exception) -> tuple[int, dict]:

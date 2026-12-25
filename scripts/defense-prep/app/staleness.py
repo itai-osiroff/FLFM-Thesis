@@ -95,3 +95,11 @@ def slides_of(cell: str, ids: list[str]) -> list[str]:
         elif re.fullmatch(r"\d+", token):
             out += [i for i in ids if re.fullmatch(token + "[a-z]", i)]
     return out
+
+
+def thesis_changed(repo: Path, commit: str) -> bool:
+    """Whether the thesis changed after the commit that the figure pictures were cut from."""
+    if not re.fullmatch(r"[0-9a-f]{7,40}", commit):
+        return True
+    log = git(repo, "log", "--format=%h", f"{commit}..HEAD", "--", "overleaf")
+    return log is None or bool(log.strip() or git(repo, "status", "--porcelain", "--", "overleaf"))

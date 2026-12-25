@@ -30,8 +30,12 @@ if "--json-schema" in args:
     wanted = json.loads(args[args.index("--json-schema") + 1])["required"]
     if "outcome" in wanted:
         data = {"outcome": "shaky", "reason": "r", "traps": [{"said": "49 times", "why": "about 42"}], "missing": ["m"],
-                "unsupported": [], "author_facts": [], "note": "said 49 | times", "thread": "It returns."}
+                "unsupported": [], "author_facts": [], "note": "said 49 | times", "thread": "It returns.",
+                "improved": "You now concede it."}
         data = {k: data[k] for k in wanted}
+    elif "repeats" in wanted:
+        data = {"repeats": [{"pattern": "p", "ids": ["Q-003", "Q-999"]}, {"pattern": "gone", "ids": ["Q-999"]}],
+                "first": [{"id": "Q-003", "why": "w"}, {"id": "Q-999", "why": "w"}], "strength": ""}
     elif "items" in wanted:
         slide = prompt.split("## Slide ", 1)[1].split(":", 1)[0]
         data = {"items": [{"slide": f"Slide {slide}", "text": "Interrupting?"}]}

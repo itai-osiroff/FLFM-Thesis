@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-25 (practice app section); 2026-12-22 (title, Section 5.3, Section 6.3 and talk update record); 2026-12-18 (Appendix D update record); 2026-12-14
+> **Reviewed:** 2026-12-25 (practice app section; its review, figures and mock exam); 2026-12-22 (title, Section 5.3, Section 6.3 and talk update record); 2026-12-18 (Appendix D update record); 2026-12-14
 
 ## Purpose
 
@@ -56,8 +56,13 @@ python scripts/defense-prep/app/serve.py
 
 It opens a page in the browser that only this computer can reach; Ctrl+C in the terminal stops it. Six pages:
 
-- **Today:** the finish line, every question by its last outcomes, and what to practise next.
-- **Practise:** a questioning round, an interrupted talk, or explaining a concept. Claude asks, presses, then suggests an outcome with the traps you hit; you confirm or change it, and only then is it logged.
+- **Today:** the finish line, every question by its last outcomes, what to practise next, and one button for a 15-minute session.
+- **Practise:** a questioning round, a mock exam, an interrupted talk, or explaining a concept. Claude asks, presses, then suggests an outcome; you confirm or change it, and only then is it logged.
+  - **Review:** your answer stands beside the prepared one, with the phrases that hit a trap marked in your own text.
+  - **Answer it again:** try the same question again right away. The log counts your first answer, because the committee hears only one; the note records the later tries.
+  - **Mock exam:** 45 minutes, mostly tier A, no verdict until the end. The report shows what repeats and what to work on first, and you confirm the outcomes there. They are logged with mode `questioning`.
+  - **Figures:** the thesis figures open beside the page. Before the review you are offered only figures that the examiner named, since the others can give the answer away.
+  - A round you leave or reload can be continued in the same browser.
 - **Questions, Concepts, Tasks:** every entry, a box for your own version of each tier-A answer, and the decision on each task.
 - **Upkeep:** the checker's result, quotes that no longer match the thesis or the talk, and thesis or talk commits since the last recheck.
 
@@ -65,7 +70,9 @@ To change an entry, say what is wrong and Claude proposes new text, or edit a fi
 
 The Markdown files stay the only source. In the app, Readiness follows the log: `solid` after solid outcomes in the last two different rounds, `not yet` after a stall in the latest round, `shaky` otherwise. A concept also needs the "done at the whiteboard" tick to be solid. You can set any mark yourself.
 
-Questions, answers and the thesis passages Claude reads go to Claude through the `claude` command signed in on this computer, and count against its usage. Without it, practise with the prepared questions and rate yourself. Design record: `docs/superpowers/specs/2026-12-25-defense-practice-app-design.md`.
+Questions, answers and the thesis passages Claude reads go to Claude through the `claude` command signed in on this computer, and count against its usage. Without it, practise with the prepared questions and rate yourself. Design records: `2026-12-25-defense-practice-app-design.md` and `2026-12-25-defense-practice-app-upgrade-design.md` in `docs/superpowers/specs/`.
+
+The figure pictures are cut from the built thesis. Upkeep says when the thesis has changed since; then rebuild it and run `python scripts/defense-prep/make_figures.py`.
 
 ## The format
 

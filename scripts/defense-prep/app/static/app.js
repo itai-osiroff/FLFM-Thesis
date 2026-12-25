@@ -1,6 +1,7 @@
 // State, routes, and every page except practice rounds.
-import { h, md, api, stream, say, fail, run, tag, mark, plural, section, wordDiff, linkTo, setKnownIds, NAMES } from "./ui.js";
-import { practisePage, startQuestions, startConcept, transcriptFor, inProgress } from "./practise.js";
+import { h, md, api, stream, say, fail, run, tag, mark, plural, section, wordDiff, linkTo, setKnownIds, setPictures, NAMES } from "./ui.js";
+import { practisePage, startQuestions, startQuick, startConcept, openExam, transcriptFor, inProgress, resumeNote, findSaved } from "./practise.js";
+import { setFigures, figuresIn, figureStrip } from "./figures.js";
 
 export const app = { state: null, byId: new Map() };
 
@@ -8,6 +9,8 @@ export function setState(state) {
   app.state = state;
   app.byId = new Map([...state.questions, ...state.concepts, ...state.tasks, ...state.errors].map((e) => [e.id, e]));
   setKnownIds(app.byId.keys());
+  setPictures(Object.keys(state.figures));
+  setFigures(state.figures);
 }
 export const save = async (path, body) => setState(await api(path, body));
 export const go = (hash) => { if (location.hash === hash) show(); else location.hash = hash; };
@@ -71,6 +74,10 @@ function todayPage() {
   return h("div", { className: "stack wide" },
     h("div", { className: "row between" }, h("h1", {}, days === null ? "Where you stand" : days > 0 ? `${plural(days, "day")} to the defense` : days === 0 ? "The defense is today" : "Where you stand"),
       h("label", { className: "row small muted" }, "Defense date", date)),
+    resumeNote(),
+    h("div", { className: "row" }, inProgress() ? h("a", { className: "button primary", href: "#/practise" }, "Go back to your round")
+      : [next.length ? h("button", { className: "primary big", onclick: startQuick }, "Practise 15 minutes") : null, h("button", { className: "big", onclick: openExam }, "Mock exam, 45 minutes")],
+    next.length && !inProgress() ? h("p", { className: "muted" }, `The short session starts with ${next[0]}, the first of what is next up.`) : null),
     h("div", { className: "two" },
       h("div", { className: "panel stack" }, h("h2", {}, "The questions"), questionMap()),
       h("div", { className: "stack wide" },
@@ -80,9 +87,7 @@ function todayPage() {
           goal("One interrupted talk, start to end", p.talk, 0)),
         days > 0 && left ? h("p", { className: "small muted" }, `${plural(left, "tier-A question")} left. Two solid rounds each means at least ${Math.ceil((left * 2) / Math.max(1, days / 7))} answers a week.`) : null),
         next.length ? section("Next up", h("ul", { className: "list" }, next.map((id) => h("li", {}, h("a", { className: "item", href: linkTo(id) },
-          h("span", { className: "id" }, id), h("span", {}, md(app.byId.get(id).title, { inline: true })))))),
-        h("div", {}, h("button", { className: "primary", onclick: () => startQuestions({ ids: next }) },
-          inProgress() ? "Go back to your round" : `Start round ${p.next_round}`))) : null,
+          h("span", { className: "id" }, id), h("span", {}, md(app.byId.get(id).title, { inline: true }))))))) : null,
         section("Only you can close these",
           h("p", {}, `${plural(p.waiting.length, "answer")} still ${p.waiting.length === 1 ? "needs" : "need"} evidence from you. Practice alone will not finish them.`),
           first ? h("p", {}, "Start with ", h("a", { href: linkTo(first.id) }, `${first.id}, ${first.title}`),
@@ -142,7 +147,7 @@ function entryPage(id) {
       h("div", { className: "row" }, h("button", { className: "primary", onclick: () => startQuestions({ ids: [id] }) }, "Practise this question"),
         h("a", { className: "button", href: `#/edit/${id}` }, "Fix or edit"))),
     h("div", { className: "two" },
-      h("div", { className: "stack wide" }, section("Question", md(f.Question)), section("Short answer", md(f["Short answer"])),
+      h("div", { className: "stack wide" }, section("Question", md(f.Question)), figureStrip(figuresIn(Object.values(f).join("\n"))), section("Short answer", md(f["Short answer"])),
         section("In your own words", box, h("div", {}, h("button", { onclick: run(async () => {
           await save("/api/my-answer", { id, text: box.value }); say("Your version is saved.", { ok: true });
         }) }, "Save my version"))),
@@ -169,6 +174,7 @@ function conceptsPage(id) {
     h("div", { className: "stack" }, h("p", { className: "muted num" }, id), h("h1", {}, md(c.title, { inline: true })), h("div", { className: "row" }, readinessPicker(c)),
       h("div", { className: "row" }, h("button", { className: "primary", onclick: () => startConcept(id) }, "Explain this concept"),
         h("a", { className: "button", href: `#/edit/${id}` }, "Fix or edit"))),
+    figureStrip(figuresIn(Object.values(c.fields).join("\n"))),
     ["One sentence", "Whiteboard", "Derivation", "Misconceptions", "Check yourself"].map((k) => section(k, md(c.fields[k]))),
     section("Questions that use it", h("p", {}, links(c.fields.Questions))));
 }
@@ -271,6 +277,7 @@ function upkeepPage() {
         commits.length ? h("div", {}, h("button", { onclick: run(async () => { await save("/api/settings", { checked_commit: head }); say("Marked as rechecked.", { ok: true }); show(); }) }, `Mark as rechecked up to ${head}`)) : null]
         : h("p", {}, `The thesis and the talk have not changed since ${settings.checked_commit}.`))
         : h("p", {}, `The recorded commit ${settings.checked_commit} is not in this repository, so changes cannot be listed.`)),
+      section("Figure pictures", h("p", {}, u.figures_old ? "The thesis changed after the figures were cut for this app. Rebuild it, then run python scripts/defense-prep/make_figures.py." : "They match the current thesis.")),
       section("Answers with a blank only you can fill", h("p", {}, u.placeholders.length ? idList(u.placeholders) : "None.")),
       section("Format check", u.problems.length ? h("ul", {}, u.problems.map((p) => h("li", {}, p))) : h("p", {}, `${u.summary}.`)));
   }).catch(fail);
@@ -299,6 +306,6 @@ export function show(top = true) {
 }
 
 window.addEventListener("hashchange", () => { show(); document.getElementById("main").focus({ preventScroll: true }); });
-api("/api/state").then((state) => { setState(state); show(); }).catch((error) => {
+api("/api/state").then((state) => { setState(state); findSaved(); show(); }).catch((error) => {
   document.getElementById("main").replaceChildren(h("p", {}, error.message));
 });

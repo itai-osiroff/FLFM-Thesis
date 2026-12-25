@@ -1,0 +1,107 @@
+{
+ "commit": "36c225c",
+ "figures": {
+  "3.1": {
+   "file": "3-1.webp",
+   "title": "The light path of an FLFM, idealized",
+   "width": 1116,
+   "height": 735
+  },
+  "3.2": {
+   "file": "3-2.webp",
+   "title": "Axial resolution from parallax",
+   "width": 1118,
+   "height": 888
+  },
+  "3.3": {
+   "file": "3-3.webp",
+   "title": "The full light path of an FLFM",
+   "width": 1116,
+   "height": 609
+  },
+  "3.4": {
+   "file": "3-4.webp",
+   "title": "A raw frame from our FLFM, the capture of the tissue scene in Figure 5.3",
+   "width": 1119,
+   "height": 1087
+  },
+  "4.1": {
+   "file": "4-1.webp",
+   "title": "Aberrations as a piecewise-linear fit of the wavefront",
+   "width": 1116,
+   "height": 815
+  },
+  "4.2": {
+   "file": "4-2.webp",
+   "title": "Image evolution and warping for view (2, 2) in a 7 × 7 FLFM acquisition of fluorescent beads under gel eyedrops (one-based view indices)",
+   "width": 1117,
+   "height": 1812
+  },
+  "5.1": {
+   "file": "5-1.webp",
+   "title": "Beads under eyedrop gel, first field",
+   "width": 1125,
+   "height": 1798
+  },
+  "5.2": {
+   "file": "5-2.webp",
+   "title": "Beads under eyedrop gel, second field",
+   "width": 1116,
+   "height": 761
+  },
+  "5.3": {
+   "file": "5-3.webp",
+   "title": "Beads in chicken-breast tissue, first sample",
+   "width": 1131,
+   "height": 1537
+  },
+  "5.4": {
+   "file": "5-4.webp",
+   "title": "Beads in chicken-breast tissue, second sample",
+   "width": 1116,
+   "height": 820
+  },
+  "A.1": {
+   "file": "A-1.webp",
+   "title": "Two-stage reconstruction of a single two-dimensional image from extracted FLFM views",
+   "width": 1117,
+   "height": 1341
+  },
+  "B.1": {
+   "file": "B-1.webp",
+   "title": "The cross-talk limit of the axial range, drawn in the intermediate image plane for an emitter on the optical axis",
+   "width": 1116,
+   "height": 690
+  },
+  "C.1": {
+   "file": "C-1.webp",
+   "title": "The optical layout of our instrument, unfolded along the emission path",
+   "width": 1118,
+   "height": 1217
+  },
+  "D.1": {
+   "file": "D-1.webp",
+   "title": "Validation-camera comparison for Figure 5.1 (eyedrop gel, first field)",
+   "width": 1116,
+   "height": 896
+  },
+  "D.2": {
+   "file": "D-2.webp",
+   "title": "Validation-camera comparison for Figure 5.2 (eyedrop gel, second field)",
+   "width": 1116,
+   "height": 813
+  },
+  "D.3": {
+   "file": "D-3.webp",
+   "title": "Validation-camera comparison for Figure 5.3 (chicken-breast tissue, first sample)",
+   "width": 1116,
+   "height": 816
+  },
+  "D.4": {
+   "file": "D-4.webp",
+   "title": "Validation-camera comparison for Figure 5.4 (chicken-breast tissue, second sample)",
+   "width": 1115,
+   "height": 863
+  }
+ }
+}

@@ -12,7 +12,8 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
-let known = new Set();
+let known = new Set(), pictures = new Set();
+export const setPictures = (numbers) => { pictures = new Set(numbers); };
 export const setKnownIds = (ids) => { known = new Set(ids); };
 export const linkTo = (id) => `#/${{ Q: "questions", C: "concepts", T: "tasks" }[id[0]]}/${id}`;
 
@@ -44,8 +45,12 @@ export function md(text, { inline = false, plain = false } = {}) {
   while (walker.nextNode()) nodes.push(walker.currentNode);
   if (!inline) {
     for (const node of nodes) {
-      const parts = node.data.split(/\b([QCT]-\d{3})\b/);
-      if (parts.length > 1) node.replaceWith(...parts.map((p, i) => (i % 2 && known.has(p) ? h("a", { href: linkTo(p) }, p) : p)));
+      const parts = node.data.split(/\b([QCT]-\d{3}|Figures?\s(?:\d|[A-Z])\.\d+)\b/);
+      if (parts.length > 1) node.replaceWith(...parts.map((p, i) => {
+        const figure = i % 2 && p.startsWith("Figure") && p.split(/\s/)[1];
+        if (figure && pictures.has(figure)) return h("button", { className: "figlink", "data-figure": figure }, p);
+        return i % 2 && known.has(p) ? h("a", { href: linkTo(p) }, p) : p;
+      }));
     }
   }
   return el;

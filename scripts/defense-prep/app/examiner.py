@@ -66,20 +66,29 @@ Rules:
 counts as missing only if that question, or the follow-up, called for it.
 - Judge against Short answer, Concede or defend, and Traps. Full answer and Evidence are only for checking facts. \
 Never list something as missing because only the full answer has it.
-- traps: only traps the candidate actually fell into. Quote the candidate's words in "said". In "why", say what is \
-true instead, from the entry.
+- traps: only traps the candidate actually fell into. In "said", copy a few words of the candidate exactly as typed, \
+without "..." or changes, because the page marks them in the answer. In "why", say what is true instead, from the entry.
 - missing: at most three points, the most important first, only those a 30-second answer needed.
-- unsupported: numbers or claims by the candidate that neither the entry nor common optics knowledge supports.
+- unsupported: numbers or claims by the candidate that neither the entry nor common optics knowledge supports. Leave \
+out what you already list under traps. Start each with the candidate's exact words in double quotes, then a colon and \
+the reason.
 - author_facts: where the entry holds a placeholder such as [author: ...], or the candidate states a fact about their \
 own lab work that the entry does not have, repeat that fact here. You cannot check it, so it is not an error.
 - reason: one or two sentences, addressed to the candidate as "you".
 - note: at most 12 words for a practice log: what to fix, or what worked if it was solid.
 - Saying plainly that something was not measured or not known is honest and never a fault. Never advise bluffing.
-- Do not invent facts. Write formulas between dollar signs. Empty lists are fine."""
+- Do not invent facts, and never mention IDs such as Q-003 or T-001. Write formulas between dollar signs. Empty lists \
+are fine."""
 
 JUDGE_THREAD = """
 - thread: the candidate was interrupted in the middle of the talk and then typed a sentence to get back to it. Say in \
 one sentence whether it returns to the message of the slide."""
+
+JUDGE_RETRY = """
+- This is another try at the same question. The earlier try comes first, with what was missing. Judge only the new \
+answer, by the same rules, and expect it to stand alone.
+- improved: one sentence, addressed to the candidate as "you", on what got better since the earlier try and what did \
+not."""
 
 CONCEPT_JUDGE = """You judge how well an MSc candidate explains one concept, as if at the whiteboard, strictly and \
 fairly. You compare the explanation, and the answer to one check question, with a prepared entry.
@@ -98,7 +107,21 @@ true instead, from the entry.
 - author_facts: leave empty.
 - reason: one or two sentences, addressed to the candidate as "you".
 - note: at most 12 words: what to fix, or what worked.
-- Do not invent facts. Write formulas between dollar signs. Empty lists are fine."""
+- Do not invent facts, and never mention IDs such as Q-003 or T-001. Write formulas between dollar signs. Empty lists \
+are fine."""
+
+REPORT = """You sum up a mock MSc thesis defense for the candidate, from the verdicts on each question. The \
+candidate reads it once and then decides what to practise.
+
+- repeats: at most three weaknesses that show in two or more questions, the most costly first. "pattern" is one plain \
+sentence, addressed to the candidate as "you", about how they answered (for example: you state a gain before saying \
+what it is measured against). "ids" lists those questions. If nothing repeats, leave the list empty.
+- first: at most three questions to work on first, each with one sentence in "why" that says what to change.
+- strength: one sentence on what already works, taken from the verdicts. If no answer was at least partly right, return \
+an empty string, not a sentence that says so.
+- Write formulas and symbols between dollar signs.
+- Use only what the verdicts say. No praise for its own sake, and no facts that are not in them. Mention question IDs \
+only in "ids" and "id"."""
 
 INTERRUPT = """You are an optics expert on the committee of an MSc thesis defense. The candidate gives a talk made \
 for listeners outside optics, so it simplifies. You interrupt at some slides.
@@ -154,7 +177,7 @@ def arr(items: dict) -> dict:
 
 VERDICT = obj(outcome={"enum": list(cd.OUTCOMES)}, reason=STR, traps=arr(obj(said=STR, why=STR)), missing=arr(STR),
               unsupported=arr(STR), author_facts=arr(STR), note=STR)
-VERDICT_THREAD = obj(**VERDICT["properties"], thread=STR)
+REPORT_FORM = obj(repeats=arr(obj(pattern=STR, ids=arr(STR))), first=arr(obj(id=STR, why=STR)), strength=STR)
 INTERRUPTIONS = obj(items=arr(obj(slide=STR, text=STR)))
 DRAFT = obj(summary=STR, edits=arr(obj(id=STR, field=STR, value=STR, reason=STR, source=STR)), questions=arr(STR))
 
@@ -324,18 +347,32 @@ def follow_up_call(entry: dict, seat: str, transcript: list[dict]) -> tuple[str,
     return EXAMINER.format(seat=SEATS.get(seat, SEATS["seed"])), prompt + "\n\nWrite your follow-up question."
 
 
-def judge_call(entry: dict, transcript: list[dict], slide: dict | None = None) -> tuple[str, str, dict]:
-    thread = any(t["who"] == "return" for t in transcript)
-    prompt = f"# Prepared entry\n\n{show(entry, ANSWER_FIELDS)}\n\n# The exchange\n\n{show_talk(transcript)}"
+def judge_call(entry: dict, transcript: list[dict], slide: dict | None = None,
+               earlier: dict | None = None) -> tuple[str, str, dict]:
+    """Judge one exchange on a question or a concept. "earlier" is the previous try: its transcript and gaps."""
+    concept = entry["id"][0] == "C"
+    system, extra = CONCEPT_JUDGE if concept else JUDGE, {}
+    prompt = f"# Prepared entry: {entry['title']}\n\n{show(entry, CONCEPT_FIELDS if concept else ANSWER_FIELDS)}\n\n"
+    if earlier:
+        gaps = "\n".join(f"- {m}" for m in earlier["missing"]) or "- nothing noted"
+        prompt += f"# The earlier try\n\n{show_talk(earlier['transcript'])}\n\nWhat was missing:\n{gaps}\n\n"
+        system, extra = system + JUDGE_RETRY, {**extra, "improved": STR}
+    prompt += f"# The exchange\n\n{show_talk(transcript)}"
     if slide:
         prompt += f"\n\nThe interruption came at the slide \"{slide['title']}\"."
-    return JUDGE + (JUDGE_THREAD if thread else ""), prompt, VERDICT_THREAD if thread else VERDICT
+    if any(t["who"] == "return" for t in transcript):
+        system, extra = system + JUDGE_THREAD, {**extra, "thread": STR}
+    return system, prompt, obj(**VERDICT["properties"], **extra)
 
 
-def concept_call(entry: dict, transcript: list[dict]) -> tuple[str, str, dict]:
-    prompt = (f"# Prepared entry: {entry['title']}\n\n{show(entry, CONCEPT_FIELDS)}\n\n"
-              f"# The exchange\n\n{show_talk(transcript)}")
-    return CONCEPT_JUDGE, prompt, VERDICT
+def report_call(results: list[dict]) -> tuple[str, str, dict]:
+    parts = []
+    for r in results:
+        lines = [f"## {r['id']}: {r['title']}", f"Outcome: {r['outcome']}", f"Verdict: {r['reason']}"]
+        lines += [f"Trap: said \"{t['said']}\"; {t['why']}" for t in r["traps"]]
+        lines += [f"Missing: {m}" for m in r["missing"]] + [f"Not supported: {m}" for m in r["unsupported"]]
+        parts.append("\n".join(lines))
+    return REPORT, "\n\n".join(parts), REPORT_FORM
 
 
 def interrupt_call(items: list[dict]) -> tuple[str, str, dict]:

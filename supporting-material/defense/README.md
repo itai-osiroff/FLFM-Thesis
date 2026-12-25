@@ -2,13 +2,13 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-22 (title, Section 5.3, Section 6.3 and talk update record); 2026-12-18 (Appendix D update record); 2026-12-14
+> **Reviewed:** 2026-12-25 (practice app section); 2026-12-22 (title, Section 5.3, Section 6.3 and talk update record); 2026-12-18 (Appendix D update record); 2026-12-14
 
 ## Purpose
 
 This folder gathers, in one ranked set of files, the places where the thesis is weakest, vaguest or hardest to explain, with prepared, evidence-backed answers and a practice routine. The aim is that no question at the defense comes as a surprise and that every answer is short, honest and grounded.
 
-The dossier is also the basis of a later interactive practice platform, so its files keep a strict form that a program can read. The format below is the single place that form is defined; `scripts/defense-prep/check_dossier.py` enforces it.
+The dossier is also what the practice app (below) reads and edits, so its files keep a strict form that a program can read. The format below is the single place that form is defined; `scripts/defense-prep/check_dossier.py` enforces it.
 
 ## Files
 
@@ -23,6 +23,7 @@ The dossier is also the basis of a later interactive practice platform, so its f
 | `talk-notes.md` | The talk's simplifications that may draw fire, and the questions a backup slide could answer, by question ID |
 | `panel/<seat>.md` | Each panel seat's raw questions (`R-`), unedited |
 | `panel/merge-record.md` | Every raw question and its fate |
+| `practice/` | Written by the practice app from the first save on: transcripts (`sessions.jsonl`), your own versions of the answers (`my-answers.json`), the defense date and other settings (`settings.json`) |
 
 Seat keys, used in file names, IDs and the `Seats` field: `optics`, `microscopy`, `vision`, `evaluation`, `prior-art`, `audience`, `seed`. `seed` is Claude's pre-panel list (not named `claude`, because on Windows a file panel/claude.md would load as a CLAUDE.md instruction file).
 
@@ -32,18 +33,39 @@ Seat keys, used in file names, IDs and the `Seats` field: `optics`, `microscopy`
 2. Rewrite every tier-A short answer in your own words. The answers are scaffolding, not text to memorize.
 3. Explain each hard concept at a whiteboard without notes.
 4. Do the author tasks you judge worth it. All are optional.
-5. Run mock rounds with Claude playing the panel, in two forms:
+5. Run mock rounds with Claude playing the panel, in the practice app or in a Claude session, in two forms:
    - Questioning rounds: questions drawn mostly from tier A, each pressed with one or two follow-ups.
    - Interrupted talk: you walk through the talk slide by slide and Claude interrupts as the committee would, so you practise answering mid-talk and getting back to the thread.
 
    After each round, Claude logs every question asked, how the answer went (solid, shaky, stalled) and what to fix, in `prep-log.md`; you update the readiness marks.
 
-   To run a round, start a Claude session from the repository root and say what you want:
+   To run a round without the app, start a Claude session from the repository root and say what you want:
    - Questioning round: "Mock round N, questioning, tier A, skip entries solid in their last two rounds". Claude reads `questions.md` without showing the answers, asks each question, presses with its Follow-ups, then appends one `prep-log.md` row per question.
    - Interrupted talk: "Mock round N, interrupted-talk, from slide X" (X is the design id in the slide footer, for example 14b). Claude interrupts using `talk-notes.md` and logs each interruption the same way.
    - After a round: update the Readiness fields, then run the checker (below).
    - The finish line's "solid in two rounds in a row" is read from the last two `prep-log.md` rows for each Q-ID.
 6. Finish line: every tier-A question solid in two rounds in a row, one full interrupted talk that reaches the end, and every concept explained cleanly at the board.
+
+## Practice app
+
+From the repository root:
+
+```powershell
+python scripts/defense-prep/app/serve.py
+```
+
+It opens a page in the browser that only this computer can reach; Ctrl+C in the terminal stops it. Six pages:
+
+- **Today:** the finish line, every question by its last outcomes, and what to practise next.
+- **Practise:** a questioning round, an interrupted talk, or explaining a concept. Claude asks, presses, then suggests an outcome with the traps you hit; you confirm or change it, and only then is it logged.
+- **Questions, Concepts, Tasks:** every entry, a box for your own version of each tier-A answer, and the decision on each task.
+- **Upkeep:** the checker's result, quotes that no longer match the thesis or the talk, and thesis or talk commits since the last recheck.
+
+To change an entry, say what is wrong and Claude proposes new text, or edit a field by hand. Every change is tried on a copy with the checker first. A change that would add a problem, or that is based on an older version of a file, is refused. A saved content change adds a line to the file's `Reviewed` date. The app never edits the thesis and never commits.
+
+The Markdown files stay the only source. In the app, Readiness follows the log: `solid` after solid outcomes in the last two different rounds, `not yet` after a stall in the latest round, `shaky` otherwise. A concept also needs the "done at the whiteboard" tick to be solid. You can set any mark yourself.
+
+Questions, answers and the thesis passages Claude reads go to Claude through the `claude` command signed in on this computer, and count against its usage. Without it, practise with the prepared questions and rate yourself. Design record: `docs/superpowers/specs/2026-12-25-defense-practice-app-design.md`.
 
 ## The format
 

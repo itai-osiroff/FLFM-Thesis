@@ -58,12 +58,11 @@ def sample(s,x,y,w,h,k=1.0):
 
 def _slide6():
     H=2.0; Y0_=1.45; YC=Y0_+H/2; XM0=4.95; AMP=.17
-    XO=3.05; YL,YS=5.0,5.75                    # sensor: small lenses, camera
+    XO=3.05; YL,HS=5.0,1.0                     # sensor: top of the box, height
     n=121; T_=np.linspace(0,1,n)
     def dents(sh):
         w=Wave(sh); f=w.f(T_*w.y[-1]); return f*AMP/np.abs(f).max()
     W1,W2=dents(EMITTER_1),dents(EMITTER_2)
-    def slope(f): e=np.linspace(0,1,N+1); v=np.interp(e,T_,f); return np.diff(v)
     def slide6(notes):
         out=[]
         for st,tag in enumerate('abc'):
@@ -90,21 +89,17 @@ def _slide6():
                 s.poly(f'!!in-{j}' if st<2 else f'in2-{j}',list(zip(4.1+dx+w,ys)),lc=col+mod,lw=lw,box=(3.6+dx,Y0_,1.0,H))
                 s.poly(f'!!out-{j}' if st<2 else f'out2-{j}',list(zip(XM0+T_*H,4.35+dx+r)),lc=col+mod,lw=lw,box=(XM0,3.85+dx,H,1.0))
             s.poly('!!mirror',list(zip(xm+.03,ys-.03)),lc=GRAY,lw=6,box=(XM0-.4,Y0_-.1,H+.8,H+.2))
-            d=slope(r); p=H/N; G=.11/max(np.abs(slope(W2-W1)).max(),np.abs(slope(W1)).max())
-            for k in range(N):
-                x=XM0+(k+.5)*p; sh=float(d[k]*G)
-                s.poly(f'!!s-beam-{k}' if st<2 else f's-beam2-{k}',[(x-p/2+.01,YL),(x+p/2-.01,YL),(x-sh,YS)],fill=col+'*30',closed=True)
-                hlens(s,f's-lens-{k}',x,YL,p-.02,.05)
-            s.prst('s-camera','roundRect',XM0-.05,YS,H+.1,.14,fill=GRAY)
-            for k in range(N):
-                x=XM0+(k+.5)*p; sh=float(d[k]*G); s.spot(f'!!s-spot-{k}',x-sh,YS,.15)
+            # the sensor as a closed box: how it measures (small lenses, shifted spots) waits for slides 13 and 14
+            s.prst('sensor-box','roundRect',XM0-.1,YL,H+.2,HS,fill=GRAY+'*35',lc=GRAY,lw=1.25,adj='<a:gd name="adj" fmla="val 6000"/>')
+            s.prst('sensor-screen','rect',XM0+.03,YL+.13,H-.06,HS-.26,fill='bg1')
+            s.poly('!!sensor-wave' if st<2 else 'sensor-wave2',list(zip(XM0+.12+T_*(H-.24),YL+HS/2+r)),lc=col,lw=2.5,box=(XM0+.12,YL+HS/2-.4,H-.24,.8))
             label(s,'label-objective',XO,Y0_+H+.12,'objective')
             label(s,'label-wave',4.0,Y0_+H+.12,'wave',col)
-            s.text('label-mirror',XM0+1.2,Y0_+.42,2.2,.6,[[('mirror' if st==0 else 'mirror, bent',GRAY,False)]],14)
-            s.text('label-sensor',XM0-2.35,YL-.02,2.15,.9,[[('wavefront sensor:','tx1',True)],[('small lenses',GRAY,False)],[('and a camera',GRAY,False)]],15,'r')
+            s.text('label-mirror',XM0+1.2,Y0_+.42,2.2,.6,[[('mirror, flat' if st==0 else 'mirror, bent',GRAY,False)]]+([[('for Emitter 1',GRAY,False)]] if st==2 else []),14)
+            s.text('label-sensor',XM0-2.4,YL+HS/2-.27,2.15,.55,[[('wavefront sensor','tx1',True)],[('measures the wave',GRAY,False)]],15,'r')
             if st==1:
-                x=XM0+H+.45; s.poly('6-loop',[(XM0+H+.12,YS+.07),(x,YS+.07),(x,YC+.55),(XM0+H-.05,YC+.55)],lc='accent6',lw=2,arrow=True)
-                s.text('6-loop-label',x+.12,4.35,1.3,.6,[[('sets the','accent6',False)],[('mirror','accent6',False)]],15)
+                x=XM0+H+.45; s.poly('6-loop',[(XM0+H+.12,YL+HS/2),(x,YL+HS/2),(x,YC+.55),(XM0+H-.05,YC+.55)],lc='accent6',lw=2,arrow=True)
+                s.text('6-loop-label',x+.12,4.35,1.3,.6,[[('sets the mirror','accent6',False)],[('shape','accent6',False)]],15)
             # what the camera behind the microscope sees
             def image(i,y,sh,name,c,txt,strong):
                 q=1.75; X=9.35; s.prst(f'image-{i}','rect',X,y,q,q,fill='bg2',lc=c,lw=1.5)
@@ -113,7 +108,7 @@ def _slide6():
             z=np.zeros(N)
             image(1,1.45,EMITTER_1 if st==0 else z,'Emitter 1',BLUE,'blurred' if st==0 else 'clear',st==1)
             if st==2: image(2,3.75,(EMITTER_2-EMITTER_1)*.8,'Emitter 2',ORANGE,'still blurred',True)
-            if st==2: s.text('6-caption',9.35,5.75,3.4,.7,[[('A mirror shape fits one region:','tx1',False)],[('a large field needs many','accent6',True)]],17)
+            if st==2: s.text('6-caption',9.35,5.75,3.4,.7,[[('Each region needs','tx1',False)],[('its own mirror shape','accent6',True)]],17)
             out.append(s)
         out[2].transition=FADE
         return out

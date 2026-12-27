@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-22 (title without "2D"; Section 5.3 wording; talk references; Q-066 added); 2026-12-21 (Q-003: two baselines, two gains; in-band SNR; 3D follow-up, linked from Q-020); 2026-12-18 (Appendix D: Q-001, Q-002, Q-019, Q-024, Q-059 updated; Q-063 to Q-065 added); 2026-12-14
+> **Reviewed:** 2026-12-27 (Q-007: the talk's table now says "no active hardware"); 2026-12-22 (title without "2D"; Section 5.3 wording; talk references; Q-066 added); 2026-12-21 (Q-003: two baselines, two gains; in-band SNR; 3D follow-up, linked from Q-020); 2026-12-18 (Appendix D: Q-001, Q-002, Q-019, Q-024, Q-059 updated; Q-063 to Q-065 added); 2026-12-14
 
 Ranked question entries; the format is in `README.md`. Merged from the 155 raw panel questions (`panel/`, fate of each in `panel/merge-record.md`) and verified against the thesis at commit `8959915`; entries touched by later thesis changes were rechecked at `a467753` (see the update record in `README.md`). Tiers rank likelihood times damage: A likely and costly if answered badly, B plausible or likely but easy, C unlikely or mostly a knowledge test. All answer fields are drafted; none is `pending`.
 
@@ -334,7 +334,7 @@ Ranked question entries; the format is in `README.md`. Merged from the 155 raw p
   - Do not describe papers you have not read (Poyneer, Clare and Lane, Wu, Ko and Davis); say they are on your reading list.
   - Do not defend the Chapter 1 sentence as a statement about all Shack–Hartmann sensors.
 - **Follow-ups:**
-  - You say "no added hardware" (Section 6.2), and the talk's table says "no extra hardware". Is the FLFM itself not extra hardware? Relative to a conventional microscope, yes: a lenslet array, relays and a camera of its own (Appendix C.1). The claim is narrower: correcting the aberration adds no corrector, wavefront sensor or guide star to the light-field microscope.
+  - You say "no added hardware" (Section 6.2), and the talk's table says "no active hardware". Is the FLFM itself not extra hardware? Relative to a conventional microscope, yes: a lenslet array, relays and a camera of its own (Appendix C.1). The claim is narrower: correcting the aberration adds no corrector, wavefront sensor or guide star to the light-field microscope.
   - Is averaging instead of driving a corrector enough for a thesis? It is the point: it removes the corrector and the per-region measurement, at the price of the view's resolution (Section 6.2).
   - Why not reconstruct the wavefront from the shifts? It is possible (about 96 slope numbers per field point, C-009) and would be needed for deconvolution (Q-013); the thesis deliberately stops at the shifts.
 - **Status:** needs-author-evidence

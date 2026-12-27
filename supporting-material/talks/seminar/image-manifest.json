@@ -79,7 +79,7 @@
       "file": "ppt/media/image1.png",
       "sha256": "e0d24ac5781a389bdf5ecd1861dc1673e3675a76fc9aab3b828715940205a21c",
       "slides": [
-        "2",
+        "2", "5b",
         "23a"
       ],
       "thesisFigure": "fig:trio-eyedrop-dense6, conventional image",
@@ -148,7 +148,7 @@
       "file": "ppt/media/image2.png",
       "sha256": "cb9d5ce3b982c4454a203d3fbfff69470d26243011692c796fb43e0a4e4c9457",
       "slides": [
-        "2"
+        "2", "5b"
       ],
       "thesisFigure": "fig:trio-eyedrop-dense6, conventional image, crop",
       "source": {
@@ -196,7 +196,7 @@
       "file": "ppt/media/image3.png",
       "sha256": "e9d5e6331fd1ababa2ca8c5bc72e2001b230a0f9ae780abaac81a54a21e69907",
       "slides": [
-        "2"
+        "2", "5b"
       ],
       "thesisFigure": "fig:trio-eyedrop-dense6, conventional image, crop",
       "source": {

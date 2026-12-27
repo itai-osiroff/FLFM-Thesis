@@ -51,7 +51,7 @@ Seat keys, used in file names, IDs and the `Seats` field: `optics`, `microscopy`
 From the repository root:
 
 ```powershell
-python scripts/defense-prep/app/serve.py
+.\defense
 ```
 
 It opens a page in the browser that only this computer can reach; Ctrl+C in the terminal stops it. Six pages:

@@ -2,11 +2,11 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
+> **Reviewed:** 2026-12-27 (9a row: the wavefront sensor is now a closed box); 2026-12-27 (slide 29 split into 29a to 29c); 2026-12-27 (rows of slides 5, 7, 27 and 29 rechecked against the built slides; a row for the gel surface added); 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
 
 Simplifications in the talk that may draw fire, and backup-slide candidates, by question ID.
 
-Slide numbers are the design ids in the footers of `supporting-material/talks/seminar/seminar.pptx` (for example 14b), not PowerPoint's slide positions; the rows follow the order of the talk, in which 3 comes after 4 and 18 after 21. Checked against `seminar-text.md` at commit `a467753`. Slides 3, 5, 7, 20, 21, 27 and 29 are still drafts there, so recheck their rows when they are built.
+Slide numbers are the design ids in the footers of `supporting-material/talks/seminar/seminar.pptx` (for example 14b), not PowerPoint's slide positions; the rows follow the order of the talk, in which 18 comes after 21. Checked against `seminar-text.md` at commit `a467753`; the rows of slides 5, 7, 27 and 29 were rechecked on 2026-12-27, when those slides were built (slide 3 is now part of 29). Slides 20 and 21 were built on 2026-12-23 and are still to be checked for rows of their own.
 
 | Slide | Simplification | Question |
 | --- | --- | --- |
@@ -16,11 +16,11 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | 2 (The sample blurs the beads) | The validation image opens the talk as the clean truth ("match them one by one"), though it has its own objective, filter and focus | Q-002 |
 | 2 (The sample blurs the beads) | "The difference is what the gel did to the light" leaves out the instrument's own aberrations and the other optical path of the validation camera | Q-012 |
 | 4c (The sample dents the wave, differently in each place) | Two emitters get different dents, with no scale for how far apart they must be | Q-010 |
-| 5 (Deconvolution needs a PSF for every region) | Space-variant deconvolution is dismissed because it needs a PSF for every region, with no method named | Q-038 |
-| 7 (What we want) and 27 (table) | "No PSF" is a requirement, while the local stage returns 49 shifts at every pixel | Q-042 |
-| 7 (What we want) and 27 (table) | "No extra hardware" is a requirement, while the FLFM itself has a lenslet array, relays and its own camera | Q-007 |
+| 5b (Deconvolution needs a PSF for every region) | Space-variant deconvolution is dismissed because it needs a PSF for every region, with no method named; the grid is schematic, and the true size of a region is not known | Q-038 |
+| 7 (What we want) and 27c (table) | "No PSF" is a requirement, while the local stage returns 49 shifts at every pixel | Q-042 |
+| 7 (What we want) and 27c (table) | "No active hardware" is a requirement, while the FLFM itself has a lenslet array, relays and its own camera, all of them passive | Q-007 |
 | 8c (A light field keeps the parts of the aperture apart) | If asked, the notes say the FLFM is used because it is simpler to build, not because the method needs it | Q-041 |
-| 9a (The FLFM: one view per piece of the aperture) | "We take the small lenses of the wavefront sensor" invites "so this is Shack–Hartmann sensing"; the core talk has no slide on earlier work (it is backup B8) | Q-007 |
+| 9a (The FLFM: one view per piece of the aperture) | Small lenses in the aperture invite "so this is Shack–Hartmann sensing", and the talk no longer makes the link itself (the sensor on slide 6 is a closed box; how it works is in an "if asked" note on 6a); the core talk has no slide on earlier work (it is backup B8) | Q-007 |
 | 9a (The FLFM: one view per piece of the aperture) | A view is called "a little blurrier" than the full image; optically it is $N=7$ times coarser, and no slide before the backups says so | Q-018 |
 | 13b (Over one small lens, the dent is nearly a tilt) | A piece is treated as a tilt with no condition for when its remainder can be ignored | Q-009 |
 | 13b (Over one small lens, the dent is nearly a tilt) | The straight line drawn is a best fit, while the correlation estimator follows the brightest part of the view's PSF | Q-033 |
@@ -48,11 +48,11 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | 25d (One blurred patch becomes two beads) | The conventional curve has a small second bump, so "one hump" depends on the criterion for resolved | Q-024 |
 | 26d (The two stages divide the work) | The thesis figure's cyan inset is left out: the validation image shows two beads there that the final image merges | Q-063 |
 | 26d (The two stages divide the work) | "What the whole field shares, global alignment removes" is read off the images; the displacement fields are not shown | Q-006 |
-| 27 (Discussion) | Two emitters are said to share a distant layer and not a near one; in a thin-layer model the shared patch does not grow with distance | Q-010 |
-| 27 (Discussion) | The price is given as "each view is blurrier", without the factor or the full-aperture alternative | Q-013 |
-| 27 (Discussion) | "Scenes that were flat here" is stated with no sign for the user that a scene was not flat | Q-020 |
-| 29 (What's next) | Structured illumination is priced at "about nine captures"; sectioning needs three, and it already exists in an FLFM | Q-066 |
-| 29 (What's next) | A corrected focal stack is announced, while the alignment cannot tell depth from aberration | Q-020 |
+| 27a, 27b (Discussion) | The drawing shows two emitters sharing a distant surface and not a near layer; in a thin-layer model the shared patch does not grow with distance. The notes rest the point on smooth against uneven instead | Q-010 |
+| 27c (Discussion) | The price is given as "coarser resolution, that of a single view", without the factor or the full-aperture alternative | Q-013 |
+| 27c (Discussion) | "The scenes so far are flat" is stated with no sign for the user that a scene was not flat | Q-020 |
+| 29c (What's next) | Structured illumination is priced at "about nine captures"; sectioning needs three, and it already exists in an FLFM | Q-066 |
+| 29b (What's next) | A 3D reconstruction corrected plane by plane is announced, while the alignment cannot tell depth from aberration | Q-020 |
 
 | Question | Backup slide would show |
 | --- | --- |
@@ -70,7 +70,7 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | Q-014 | The line profiles of Fig. 5.1 and Fig. 5.3 side by side (the only two figures with profiles; core slides 23e and 25d show them one at a time); per-bead statistics would need T-006. |
 | Q-016 | A capture where the local stage did not help: T-012 produces it. |
 | Q-018 | The aperture split and its factors of N (existing B1), with the frequency support of one view inside that of the full pupil added. |
-| Q-020 | `fig:axial-parallax` (existing B1; also small on slide 29), showing that depth shifts the views by an amount proportional to the view's position. |
+| Q-020 | `fig:axial-parallax` (existing B1), showing that depth shifts the views by an amount proportional to the view's position. |
 | Q-021 | `fig:reconstruction-sequence` (Appendix A) beside a map of the 7×7 global shifts of one scene, a new plot from run data (T-013), not a derivative of the figure; the mode fit would also need T-013. |
 | Q-022 | The same map of 49 global shifts, a new plot from run data (T-013), to see whether they form one smooth field; the curl check would also need T-013. |
 | Q-025 | The design table (existing B3) with the as-built numbers, and the field-and-sampling slide (existing B2), which shows alpha but would need the 4 µm bound added; a measured resolution would need T-006. |

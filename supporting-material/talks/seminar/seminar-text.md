@@ -131,50 +131,185 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > Now take a second emitter, somewhere else in the same sample. Its light takes another path, so it gets other dents. That is why the blur in the first image changed from place to place: arcs near the top, streaks near the bottom. No single correction fits the whole image.
 
-### Slide 6 · id 3 · Imaging a 3D sample plane by plane is slow
-
-- Layout: CONTENT
-- Footer: 3 · The problem
-
-**3-text-1**
-
-> TEXT
-> One short line: biology is 3D, and plane-by-plane imaging is slow and exposes the sample to more light
-
-**3-drawing-2**
-
-> DRAWING  (native shapes)
-> A simple stack of planes, native shapes
-> Animation: Planes build one at a time (fade), to show the scanning
-
-**Speaker notes** (41 / 100 words)
-
-> [DRAFT: the slide message from the design; write the notes here.]
-> Undoing the dents is one demand. Speed is another. Biology is 3D, and imaging it plane by plane is slow and exposes the sample to more light. So we also want as few captures as possible. How is this done today?
-
 ## Section: 2. How it is corrected today
 
-### Slide 7 · id 5 · Deconvolution needs a PSF for every region
+### Slide 6 · id 5a · The image of one point: the point spread function (PSF)
 
 - Layout: CONTENT
-- Footer: 5 · How it is corrected today
+- Footer: 5a · How it is corrected today
 
-**5-drawing-1**
+**5-t-point**
 
-> DRAWING  (native shapes)
-> A sharp spot blurring into the point spread function (PSF), using the beads of slide 2
-> Animation: Fade: point, then blur
+> one point
 
-**5-drawing-2**
+**5-t-psf**
 
-> DRAWING  (native shapes)
-> The image cut into a grid of regions, a "?" over each
-> Animation: Fade builds, region by region
+> its image: the PSF
 
-**Speaker notes** (45 / 130 words)
+**5-t-go**
 
-> [DRAFT: the slide message from the design; write the notes here.]
-> Deconvolution: the image of a single point, its point spread function (PSF), describes the blur; if you know the PSF exactly, software can undo the blur. But you must know it, and when it changes across the image you need a PSF for every region.
+> microscope and sample
+
+**5-t-back**
+
+> software
+
+**5-t-known**
+
+> Deconvolution: if the PSF is known, software can undo the blur
+
+**Speaker notes** (57 words, part of 5)
+
+> [DRAFT notes, for the author to rewrite.]
+> How is this corrected today? The first way is software. Take one point. The microscope and the sample together turn it into a blur. The image of a single point has a name: the point spread function, or PSF.
+> [Click: the way back.]
+> If we know the PSF exactly, software can work backwards and undo the blur. This is called deconvolution.
+
+### Slide 7 · id 5b · Deconvolution needs a PSF for every region
+
+- Layout: CONTENT
+- Footer: 5b · How it is corrected today
+
+**5-label**
+
+> Normal camera, through the gel
+
+**5-t-arcs**
+
+> an arc here
+
+**5-t-streaks**
+
+> a streak there
+
+**5-q-00**
+
+> ?
+
+**5-q-01**
+
+> ?
+
+**5-q-02**
+
+> ?
+
+**5-q-03**
+
+> ?
+
+**5-q-10**
+
+> ?
+
+**5-q-11**
+
+> ?
+
+**5-q-12**
+
+> ?
+
+**5-q-13**
+
+> ?
+
+**5-q-20**
+
+> ?
+
+**5-q-21**
+
+> ?
+
+**5-q-22**
+
+> ?
+
+**5-q-23**
+
+> ?
+
+**5-q-30**
+
+> ?
+
+**5-q-31**
+
+> ?
+
+**5-q-32**
+
+> ?
+
+**5-q-33**
+
+> ?
+
+**5-q-40**
+
+> ?
+
+**5-q-41**
+
+> ?
+
+**5-q-42**
+
+> ?
+
+**5-q-43**
+
+> ?
+
+**5-q-50**
+
+> ?
+
+**5-q-51**
+
+> ?
+
+**5-q-52**
+
+> ?
+
+**5-q-53**
+
+> ?
+
+**5-q-60**
+
+> ?
+
+**5-q-61**
+
+> ?
+
+**5-q-62**
+
+> ?
+
+**5-q-63**
+
+> ?
+
+**5-t-every**
+
+> A PSF for
+> every region,
+> and none is known
+> in advance
+
+**Speaker notes** (65 words, part of 5)
+
+> But we must know it. Here is our gel image again.
+> [Click: two regions.]
+> Here a bead becomes an arc, and there a streak. Two different PSFs, in one image.
+> [Click: the grid.]
+> So we need a PSF for every region, and each one must be modeled, measured or estimated. Any error in it shows up in the image as an artifact. The other way is to fix the light itself.
+> [The grid is only a drawing: we do not know the true size of a region. The zooms are brightened, as on slide 2.]
+> [If asked who did it region by region: Kam et al. 2001, on beads (Chapter 2); defense Q-038.]
 
 ### Slide 8 · id 6a · Adaptive optics (AO): first, measure the dented wave
 
@@ -195,24 +330,24 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 **label-mirror**
 
-> mirror
+> mirror, flat
 
 **label-sensor**
 
-> wavefront sensor:
-> small lenses
-> and a camera
+> wavefront sensor
+> measures the wave
 
 **image-label-1**
 
 > Emitter 1
 > blurred
 
-**Speaker notes** (53 words, part of 6)
+**Speaker notes** (46 words, part of 6)
 
 > [DRAFT notes, for the author to rewrite.]
-> The other way is to fix the light itself, before the camera. This is adaptive optics, AO. The dented wave of one emitter reflects off a mirror and reaches a sensor, made of small lenses and a camera, which measures its shape. For now the mirror is flat, and the image is blurred.
+> The other way is to fix the light itself, before the camera. This is adaptive optics, AO. The dented wave of one emitter reflects off a mirror and reaches a sensor, which measures its shape. For now the mirror is flat, and the image is blurred.
 > [If asked: a beam splitter sends part of the light to the imaging camera; it is left out. The dents, and the bends of the mirror, are drawn much larger than in reality.]
+> [If asked how the sensor works: the common kind, Shack–Hartmann, is small lenses and a camera; the tilt of the wave over each lens shifts its spot. Slides 13 and 14 explain this.]
 > [If asked: many microscopes leave out the sensor and try mirror shapes instead, judging by the image. That costs captures: 23 images to correct 11 modes in Débarre et al. (Chapter 2).]
 
 ### Slide 9 · id 6b · Then a mirror that changes shape flattens the wave
@@ -238,14 +373,13 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 **label-sensor**
 
-> wavefront sensor:
-> small lenses
-> and a camera
+> wavefront sensor
+> measures the wave
 
 **6-loop-label**
 
-> sets the
-> mirror
+> sets the mirror
+> shape
 
 **image-label-1**
 
@@ -276,12 +410,12 @@ the deck is the master, and this file only makes its changes visible in Git diff
 **label-mirror**
 
 > mirror, bent
+> for Emitter 1
 
 **label-sensor**
 
-> wavefront sensor:
-> small lenses
-> and a camera
+> wavefront sensor
+> measures the wave
 
 **image-label-1**
 
@@ -295,38 +429,50 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 **6-caption**
 
-> A mirror shape fits one region:
-> a large field needs many
+> Each region needs
+> its own mirror shape
 
-**Speaker notes** (46 words, part of 6)
+**Speaker notes** (59 words, part of 6)
 
-> But it needs extra hardware. And look at the second emitter, elsewhere in the sample. Its wave has other dents, so the same mirror does not flatten it. One mirror shape holds in one region only, so a large field needs many, one after the other.
+> But it needs extra hardware, and every measurement takes time and puts more light on the sample. And look at the second emitter, elsewhere in the sample. Its wave has other dents, so the same mirror does not flatten it. One mirror shape holds in one region only, so a large field needs many shapes, one after the other.
 > [Emitter 2 is off to the side, which also tilts its whole wave. That common tilt is left out, as on slide 16.]
 
-### Slide 11 · id 7 · What we want
+### Slide 11 · id 7 · What we want: all four at once
 
 - Layout: CONTENT
 - Footer: 7 · How it is corrected today
 
-**7-table-1**
+**table-head** (table)
 
-> TABLE  (native)
-> Requirements table (Chapter 2 opening), built row by row; the "What we want" row stays empty until slide 27
-> Animation: Row-by-row fade
-
-**7-table** (table)
-
-|   | One capture | No PSF | No extra hardware | Correction varies across the image |
+|   | One capture | No PSF | No active hardware | Correction varies across the image |
 |---|---|---|---|---|
-| Deconvolution |   |   |   |   |
-| Adaptive optics |   |   |   |   |
-| What we want |   |   |   |   |
 
-**Speaker notes** (27 / 80 words)
+**row-deconvolution** (table)
 
-> [DRAFT: the slide message from the design; write the notes here.]
->
-> What we want: one capture, no PSF, no extra hardware, and a correction that changes across the image. Can we get all of this from one capture?
+| Deconvolution | ✓ | ✗ | ✓ | needs a PSF per region |
+|---|---|---|---|---|
+
+**row-ao** (table)
+
+| Adaptive optics | ✗ | ✓ | ✗ | one region at a time |
+|---|---|---|---|---|
+
+**row-want** (table)
+
+| What we want | ○ | ○ | ○ | ○ |
+|---|---|---|---|---|
+
+**Speaker notes** (74 / 80 words)
+
+> [DRAFT notes, for the author to rewrite.]
+> Let's keep score.
+> [Click: deconvolution.]
+> Deconvolution works on one capture, with no active hardware. But it needs a PSF, one for each region.
+> [Click: adaptive optics.]
+> Adaptive optics needs no PSF. But it needs active hardware and extra measurements, one region at a time.
+> [Click: what we want.]
+> Living samples move, and light can harm them, so we want a single capture. We also want the other three, including a correction that changes across the image. Can one capture give us all that?
+> [Active hardware: a part that changes shape to correct the light, such as the mirror of slide 6. Our microscope has a fixed lens array of its own; if asked, defense Q-007.]
 
 ### Slide 12 · id 7a · Still to come
 
@@ -454,16 +600,16 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > Every small lens forms
 > an image of the whole scene
 
-**Speaker notes** (66 words, part of 9)
+**Speaker notes** (60 words, part of 9)
 
 > [DRAFT notes, for the author to rewrite.]
 > This is the kind we use, the Fourier light-field microscope, FLFM.
 > [Click: the small lenses come into the aperture.]
-> We take the small lenses of the wavefront sensor, and put them in the aperture.
+> We put an array of small lenses in the aperture.
 > [Click: the views, one by one.]
 > Each lens gets its own piece of the aperture.
 > [Click: one view, enlarged.]
-> But now each forms an image of the whole scene, from its own angle, like two eyes. The price is that each view is a little blurrier than the full image.
+> And each forms an image of the whole scene, from its own angle, like two eyes. The price is that each view is a little blurrier than the full image.
 > [Not to scale. The images are upside down, as a lens forms them.]
 
 ### Slide 17 · id 9b · Our raw frame: many small images of the same beads
@@ -1697,58 +1843,206 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: 8. Discussion and what's next
 
-### Slide 52 · id 27 · Discussion
+### Slide 52 · id 27a · Discussion: under the gel, nearby beads share their dents
 
 - Layout: CONTENT
-- Footer: 27 · Discussion and what's next
+- Footer: 27a · Discussion and what's next
 
-**27-drawing-1**
+**27-label-sample**
 
-> DRAWING  (native shapes)
-> Two light cones widening from two emitters toward a dented layer
-> Animation: Morph: with the layer far away the footprints overlap; with it close they separate
+> gel
 
-**27-table-1**
+**27-label-waves**
 
-> TABLE  (native)
-> The requirements table of slide 7 returns; the "This work" row fills in
-> Animation: Build 2: check by check
+> the two waves
 
-**27-table** (table)
+**27-caption**
 
-|   | One capture | No PSF | No extra hardware | Correction varies across the image |
+> Gel drop
+> one smooth surface,
+> above the beads
+>
+> Nearly the same dents:
+> global alignment
+> does most of the work
+
+**Speaker notes** (59 words, part of 27)
+
+> [DRAFT notes, for the author to rewrite.]
+> What decides how the two stages divide the work?
+> Under the gel, the light is bent mostly at one smooth surface, above the beads. Two nearby beads send their light through nearly the same part of it. So we expect nearly the same dents, and one shift per view removes most of the blur. That is what we saw.
+> [The colored bars mark where each bead's light crosses the sample.]
+> [Rest the argument on smooth against uneven, not on the distance: in a thin-layer model, distance alone does not make the dents more alike (defense Q-010).]
+
+### Slide 53 · id 27b · Discussion: in tissue, each bead gets its own dents
+
+- Layout: CONTENT
+- Footer: 27b · Discussion and what's next
+
+**27-label-sample**
+
+> tissue
+
+**27-label-waves**
+
+> the two waves
+
+**27-caption**
+
+> Tissue
+> uneven throughout,
+> right on the beads
+>
+> Different dents:
+> local refinement
+> matters more
+
+**Speaker notes** (38 words, part of 27)
+
+> Tissue is uneven throughout, and it lies right on the beads. Each bead's light crosses its own patch, so we expect different dents, even for neighbors. One shift per view cannot fix both, and local refinement matters more.
+
+### Slide 54 · id 27c · Discussion: all four, at a price
+
+- Layout: CONTENT
+- Footer: 27c · Discussion and what's next
+
+**27-t-price**
+
+> The price: coarser resolution, that of a single view
+
+**27-t-limits**
+
+> The limits: it corrects shifts only, and the scenes so far are flat
+
+**table-head** (table)
+
+|   | One capture | No PSF | No active hardware | Correction varies across the image |
 |---|---|---|---|---|
-| Deconvolution |   |   |   |   |
-| Adaptive optics |   |   |   |   |
-| This work |   |   |   |   |
 
-**Speaker notes** (95 / 210 words)
+**row-deconvolution** (table)
 
-> [DRAFT: the slide message from the design; write the notes here.]
-> Discussion. How much of the dent the field shares sets the balance between the stages: light from two nearby emitters crosses nearly the same part of a distant layer but different parts of a near one. The gel dents mostly at its smooth surface, far above the beads; the tissue lies right on them. Against the requirements: one capture, no PSF, no extra hardware, a correction that changes across the image. The price is resolution, since each view is blurrier than the full image; and the method corrects shifts, on scenes that were flat here.
+| Deconvolution | ✓ | ✗ | ✓ | needs a PSF per region |
+|---|---|---|---|---|
 
-### Slide 53 · id 29 · What's next
+**row-ao** (table)
+
+| Adaptive optics | ✗ | ✓ | ✗ | one region at a time |
+|---|---|---|---|---|
+
+**row-want** (table)
+
+| What we want | ○ | ○ | ○ | ○ |
+|---|---|---|---|---|
+
+**row-this-work** (table)
+
+| This work | ✓ | ✓ | ✓ | ✓ |
+|---|---|---|---|---|
+
+**Speaker notes** (83 words, part of 27)
+
+> Now back to our table.
+> [Click: this work.]
+> One capture. No PSF. No active hardware. And a correction that changes across the image, down to every pixel.
+> [Click: the price and the limits.]
+> There is a price. The result is only as fine as a single view, which is coarser than the full microscope could give, and averaging does not bring that back. And there are limits. We correct shifts only. A very strong aberration also changes the shape of each spot, and that stays. And the scenes so far were flat.
+> [If asked for the factor: seven times coarser than the diffraction limit of the full objective; backup B1, defense Q-013.]
+
+### Slide 55 · id 29a · What's next: 3D samples, scanned plane by plane today
 
 - Layout: CONTENT
-- Footer: 29 · Discussion and what's next
+- Footer: 29a · Discussion and what's next
 
-**29-text-1**
+**29-label-depth**
 
-> TEXT
-> Two directions: 3D scenes (an all-in-focus image, then a true 3D reconstruction from a corrected focal stack); structured illumination (thin sections, easier alignment of realistic samples, about nine captures instead of one)
-> Animation: Fade builds, one per direction
+> depth  →
 
-**29-image-2**
+**29-t-images**
 
-> IMAGE
-> fig:axial-parallax, small (overleaf/figures/ch03/axial-parallax.tex)
+> One image per plane: slow
 
-**Speaker notes** (40 / 140 words)
+**29-t-dose**
 
-> [DRAFT: the slide message from the design; write the notes here.]
-> What's next: 3D scenes, first an all-in-focus image, then a true 3D reconstruction from a corrected focal stack; and structured illumination, to cut thin sections and to make realistic samples easier to align, at about nine captures instead of one.
+> Light on the sample:
 
-### Slide 54 · id 31 · Questions
+**Speaker notes** (59 words, part of 29)
+
+> [DRAFT notes, for the author to rewrite.]
+> So far the scenes were flat. Real samples are not, so two directions come next. The first is 3D.
+> [Click: the scan.]
+> Today, a normal microscope focuses on one plane, takes an image, and moves to the next. Seven planes, seven images. That is slow, so fast events are missed. And every image lights the sample again, which can harm living cells.
+> [The seven planes are only an example. The faint spots in each image are beads just out of focus.]
+
+### Slide 56 · id 29b · What's next: 3D samples from one capture
+
+- Layout: CONTENT
+- Footer: 29b · Discussion and what's next
+
+**29-label-depth**
+
+> depth  →
+
+**29-h-focus**
+
+> First: all in focus
+
+**29-h-3d**
+
+> Then: every plane in 3D
+
+**29-t-one**
+
+> One light-field capture: all the planes at once
+
+**29-t-dose**
+
+> Light on the sample:
+
+**Speaker notes** (52 words, part of 29)
+
+> [Click: one capture.]
+> A light field does not need the scan. Depth also shifts the views, so one capture already covers a range of depths, with the light of one image.
+> [Click: all in focus.]
+> The first step is one image with every bead in focus, at any depth.
+> [Click: every plane.]
+> After that, a full 3D reconstruction, corrected plane by plane.
+> [If asked about depth against aberration, since both shift the views: defense Q-020.]
+
+### Slide 57 · id 29c · What's next: structured illumination
+
+- Layout: CONTENT
+- Footer: 29c · Discussion and what's next
+
+**29-t-dense**
+
+> a dense sample
+
+**29-t-striped**
+
+> lit by stripes
+
+**29-t-gain**
+
+> Separate pieces:
+> easier to align
+>
+> One plane at a time:
+> thin sections
+
+**29-t-price**
+
+> The price: about nine captures instead of one
+
+**Speaker notes** (70 words, part of 29)
+
+> The second direction is structured illumination.
+> [Click: the stripes.]
+> We light the sample with stripes. They break a dense sample, like labeled cells, into separate bright pieces, which are easier to align. They also let us keep the light of one plane only.
+> [Click: the price.]
+> The price is about nine captures instead of one, so we give back some of the speed. None of this is done yet. It is where the work can go.
+> [If asked about the nine: defense Q-066.]
+
+### Slide 58 · id 31 · Questions
 
 - Layout: TITLE
 
@@ -1764,7 +2058,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 ## Section: Backup
 
-### Slide 55 · id B0 · Backup
+### Slide 59 · id B0 · Backup
 
 - Layout: DIVIDER
 
@@ -1772,7 +2066,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup divider. Not presented.]
 
-### Slide 56 · id B1 · Splitting the aperture, and depth from parallax
+### Slide 60 · id B1 · Splitting the aperture, and depth from parallax
 
 - Layout: BACKUP
 - Footer: B1 · Backup
@@ -1786,7 +2080,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 57 · id B2 · Field of view and sampling
+### Slide 61 · id B2 · Field of view and sampling
 
 - Layout: BACKUP
 - Footer: B2 · Backup
@@ -1800,7 +2094,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 58 · id B3 · Design table
+### Slide 62 · id B3 · Design table
 
 - Layout: BACKUP
 - Footer: B3 · Backup
@@ -1814,7 +2108,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 59 · id B4 · Global cross-correlation, local score, settings
+### Slide 63 · id B4 · Global cross-correlation, local score, settings
 
 - Layout: BACKUP
 - Footer: B4 · Backup
@@ -1828,7 +2122,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 60 · id B5 · The second gel field
+### Slide 64 · id B5 · The second gel field
 
 - Layout: BACKUP
 - Footer: B5 · Backup
@@ -1842,7 +2136,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 61 · id B6 · Assumptions of the method
+### Slide 65 · id B6 · Assumptions of the method
 
 - Layout: BACKUP
 - Footer: B6 · Backup
@@ -1856,7 +2150,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 62 · id B7 · The full optical path
+### Slide 66 · id B7 · The full optical path
 
 - Layout: BACKUP
 - Footer: B7 · Backup
@@ -1870,7 +2164,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 63 · id B8 · Earlier work on splitting the pupil
+### Slide 67 · id B8 · Earlier work on splitting the pupil
 
 - Layout: BACKUP
 - Footer: B8 · Backup
@@ -1884,7 +2178,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 64 · id B9 · Where this could lead
+### Slide 68 · id B9 · Where this could lead
 
 - Layout: BACKUP
 - Footer: B9 · Backup
@@ -1898,7 +2192,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 > [Backup: answer from here if asked. Not timed.]
 
-### Slide 65 · id B10 · Validation camera, first tissue slice
+### Slide 69 · id B10 · Validation camera, first tissue slice
 
 - Layout: BACKUP
 - Footer: B10 · Backup
@@ -1919,13 +2213,12 @@ slide  id    words / budget   anim(s)
     1  1        16 / 40          0
     2  2       134 / 140        15
     3  4       136 / 140        20
-    6  3        41 / 100        15
-    7  5        45 / 130        10
-    8  6       130 / 150        25
-   11  7        27 / 80         10
+    6  5       122 / 130        15
+    8  6       136 / 150        25
+   11  7        74 / 80         10
    12  7a        5 / 30          0   (optional)
    13  8        98 / 110        10
-   16  9       135 / 140        25
+   16  9       129 / 140        25
    18  13       71 / 130        10
    20  14      242 / 230        50
    27  15      106 / 110        20
@@ -1936,8 +2229,8 @@ slide  id    words / budget   anim(s)
    40  23      197 / 190        35
    45  25      160 / 170        35
    49  26      107 / 100        15
-   52  27       95 / 210        25
-   53  29       40 / 140        10
-   54  31        3 / 20          0
-core          2268 / 2890    live about 25.1 min at 140 wpm, plus animations and 5 s per slide
+   52  27      180 / 210        25
+   55  29      181 / 200        25
+   58  31        3 / 20          0
+core          2577 / 2850    live about 27.3 min at 140 wpm, plus animations and 5 s per slide
 ```

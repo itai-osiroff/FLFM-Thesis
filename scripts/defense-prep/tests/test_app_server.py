@@ -226,8 +226,8 @@ class ClaudeTest(Case):
             self.assertEqual(order, sorted(order))
             self.assertTrue(all(i["text"] for i in items))
         self.assertEqual(items[0]["text"], "Interrupting?")
-        late = self.stream("/api/interruptions", {"start": "27", "count": 6, "plain": True})[0]["items"]
-        self.assertTrue(late and all(i["slide"] in ("27", "29", "31") for i in late))
+        late = self.stream("/api/interruptions", {"start": "27a", "count": 6, "plain": True})[0]["items"]
+        self.assertTrue(late and all(i["slide"] in ("27a", "27b", "27c", "29a", "29b", "29c", "31") for i in late))
         self.stream("/api/interruptions", {"start": "99", "count": 6}, 400)
 
     def test_draft_is_checked_and_not_saved(self):

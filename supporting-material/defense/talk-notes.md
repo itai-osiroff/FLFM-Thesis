@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-28 (row of 7 and 27c: new column); 2026-12-28 (15b rows: now backup B11b); 2026-12-28 (13b rows: new title after the reordering of slide 13); 2026-12-27 (rows of 8c and 9a after the redrawing of slides 8 and 9a); 2026-12-27 (9a row: the wavefront sensor is now a closed box); 2026-12-27 (slide 29 split into 29a to 29c); 2026-12-27 (rows of slides 5, 7, 27 and 29 rechecked against the built slides; a row for the gel surface added); 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
+> **Reviewed:** 2026-12-28 (quoted wording of rows 13b, 18c, 23d and 26d after the speech pass; new row for 23b); 2026-12-28 (row of 7 and 27c: new column); 2026-12-28 (15b rows: now backup B11b); 2026-12-28 (13b rows: new title after the reordering of slide 13); 2026-12-27 (rows of 8c and 9a after the redrawing of slides 8 and 9a); 2026-12-27 (9a row: the wavefront sensor is now a closed box); 2026-12-27 (slide 29 split into 29a to 29c); 2026-12-27 (rows of slides 5, 7, 27 and 29 rechecked against the built slides; a row for the gel surface added); 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
 
 Simplifications in the talk that may draw fire, and backup-slide candidates, by question ID.
 
@@ -24,7 +24,7 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | 9a (The FLFM: N lenses across, each view at 1/N of the resolution) | "1/N of the resolution" is the optical factor for an ideal fill, against the full aperture without a sample; in the instrument the pixels set the limit (about 4 µm), and the averaged image gains no resolution over a view | Q-018, Q-025 |
 | 13b (Each small lens sees nearly a straight tilt) | A piece is treated as a tilt with no condition for when its remainder can be ignored | Q-009 |
 | 13b (Each small lens sees nearly a straight tilt) | The straight line drawn is a best fit, while the correlation estimator follows the brightest part of the view's PSF | Q-033 |
-| 13b (Each small lens sees nearly a straight tilt) | "The smaller the piece, the better" gives no reason to stop at seven | Q-058 |
+| 13b (Each small lens sees nearly a straight tilt) | "Look at a small enough piece of a curve, and it is nearly a straight line" gives no reason to stop at seven | Q-058 |
 | 14b (Tilt the wave, and its image shifts) | The shift theorem is shown with no numbers (waves of tilt per resolution element) | Q-008 |
 | 14f (Averaging the aligned views gives a dot) | Aligning the views makes them agree; the true bead positions are claimed only in an "if asked" note | Q-019 |
 | B11b (backup, former 15b: Defocus shifts each view in proportion to its position) | The phase is said to grow with the square of the distance, which is paraxial; the objective has NA 0.75 | Q-055 |
@@ -36,10 +36,11 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | 21 (One shift per view is not enough) | "Every pixel of every view shifts on its own", while each pixel's shift is chosen from evidence pooled over a Gaussian window σ_ℓ ≈ 23–40 µm | Q-028 |
 | 18a (Our microscope: 7×7 views) | No resolution is quoted; if asked, the answer is about 4 µm as sampled, not the 2.58 µm of Section 3.6 | Q-025 |
 | 18a (Our microscope: 7×7 views) | The relays are left out of the drawing, so nothing says how the array was placed at the pupil image | Q-035 |
-| 18c (Three cameras see the same beads) | "Nothing is in the way and the wave stays round": the validation camera looks through the slide with a dry objective, and its own aberration is not characterized | Q-002 |
+| 18c (Three cameras see the same beads) | "Nothing in the way" (label) and "no gel or tissue is in the way and the wave stays round", with the camera called an "answer sheet": the validation camera looks through the slide with a dry objective, and its own aberration is not characterized | Q-002 |
 | 23a-23c (Gel drop) | The arcs are attributed to the drop, with no capture of the same beads without gel | Q-012 |
 | 23a-23c (Gel drop) | Reconstruction parameters are set per scene, and the talk does not say so | Q-005 |
-| 23d (One blurred patch becomes three beads) | The validation camera "says yes" to three beads, but it was registered to the reconstruction, in this figure with an extra scale fitted to the final image | Q-064 |
+| 23b (Gel drop: global alignment does most of the work) | "The same 49 shifts remove most of the blur in both", although slides 4c and 16 say that no single correction is exactly right for the whole image | Q-006 |
+| 23d (One blurred patch becomes three beads) | The validation camera, the "answer sheet", shows three beads, but it was registered to the reconstruction, in this figure with an extra scale fitted to the final image | Q-064 |
 | 23d (One blurred patch becomes three beads) | The title says three beads; the prepared wording is "the validation image shows three beads there" | Q-001 |
 | 23e (Local refinement deepens the gap) | One chosen, self-normalized line profile stands for the quantitative evidence | Q-014 |
 | 25a (First tissue slice) | The blur is put down to uneven tissue, with no word on scattering, and 25b shows a halo that stays | Q-011 |
@@ -47,7 +48,7 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | 25d (One blurred patch becomes two beads) | The patch is said to split into two cores after the local stage, while 25b already shows two and the dip in $G$ is 0.74 | Q-001 |
 | 25d (One blurred patch becomes two beads) | The conventional curve has a small second bump, so "one hump" depends on the criterion for resolved | Q-024 |
 | 26d (The two stages divide the work) | The thesis figure's cyan inset is left out: the validation image shows two beads there that the final image merges | Q-063 |
-| 26d (The two stages divide the work) | "What the whole field shares, global alignment removes" is read off the images; the displacement fields are not shown | Q-006 |
+| 26d (The two stages divide the work) | "Global alignment removes what the whole field shares" is read off the images; the displacement fields are not shown | Q-006 |
 | 27a, 27b (Discussion) | The drawing shows two emitters sharing a distant surface and not a near layer; in a thin-layer model the shared patch does not grow with distance. The notes rest the point on smooth against uneven instead | Q-010 |
 | 27c (Discussion) | The price is given as "coarser resolution, that of a single view", without the factor or the full-aperture alternative | Q-013 |
 | 27c (Discussion) | "The scenes so far are flat" is stated with no sign for the user that a scene was not flat | Q-020 |

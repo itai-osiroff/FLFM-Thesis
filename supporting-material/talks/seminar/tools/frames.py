@@ -95,12 +95,12 @@ def slide5(notes):
     return [s,r]
 
 # ---------- 7 and 27c: the requirements
-TX,TY,TW_,RH=.6,1.55,[2.75,2.0,2.0,2.45,2.93],.86
-def header(s,h=RH): s.table('table-head',TX,TY,TW_,h,[('','tx1',False,18)]+[(t,'tx1',True,18) for t in('One capture','No PSF','No active hardware','Correction varies across the image')],head=True)
+TX,TY,TW_,RH=.6,1.55,[2.4,1.75,2.9,2.35,2.73],.86
+def header(s,h=RH): s.table('table-head',TX,TY,TW_,h,[('','tx1',False,18)]+[(t,'tx1',True,18) for t in('One capture','Aberration found from the capture itself','No active hardware','Correction varies across the image')],head=True)
 def row(s,name,i,head,marks,col='tx1',h=RH,cover=False):
     c={'✓':GRN,'✗':GRAY,'○':YEL}
     s.table(name,TX,TY+h*(i+1),TW_,h,[(head,col,True,20)]+[(m,c.get(m,'tx1'),m in c,30 if m in c else 17) for m in marks],cover=cover)
-METHODS=(('row-deconvolution','Deconvolution',('✓','✗','✓','needs a PSF per region')),('row-ao','Adaptive optics',('✗','✓','✗','one region at a time')))
+METHODS=(('row-deconvolution','Deconvolution',('✓','needs a known PSF','✓','needs a PSF per region')),('row-ao','Adaptive optics',('✗','measured separately','✗','one region at a time')))
 def slide7(notes):
     s=F('What we want: all four at once','7',notes['7']); h=1.08; header(s,h)
     for i,m in enumerate(METHODS): row(s,m[0],i,*m[1:],h=h)

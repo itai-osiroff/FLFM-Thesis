@@ -448,17 +448,17 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 **table-head** (table)
 
-|   | One capture | No PSF | No active hardware | Correction varies across the image |
+|   | One capture | Aberration found from the capture itself | No active hardware | Correction varies across the image |
 |---|---|---|---|---|
 
 **row-deconvolution** (table)
 
-| Deconvolution | ✓ | ✗ | ✓ | needs a PSF per region |
+| Deconvolution | ✓ | needs a known PSF | ✓ | needs a PSF per region |
 |---|---|---|---|---|
 
 **row-ao** (table)
 
-| Adaptive optics | ✗ | ✓ | ✗ | one region at a time |
+| Adaptive optics | ✗ | measured separately | ✗ | one region at a time |
 |---|---|---|---|---|
 
 **row-want** (table)
@@ -466,20 +466,22 @@ the deck is the master, and this file only makes its changes visible in Git diff
 | What we want | ○ | ○ | ○ | ○ |
 |---|---|---|---|---|
 
-**Speaker notes** (96 / 100 words)
+**Speaker notes** (104 / 100 words)
 
 > [DRAFT notes, for the author to rewrite.]
 > Let's keep score.
 > [Click: deconvolution.]
-> Deconvolution works on one capture, with no active hardware. But it needs a PSF, one for each region.
+> Deconvolution works on one capture, with no active hardware. But the PSF must be known, one for each region.
 > [Click: adaptive optics.]
-> Adaptive optics needs no PSF. But it needs active hardware and extra measurements, one region at a time.
+> Adaptive optics measures the aberration, but separately, with a sensor or many trial images. And it needs active hardware, one region at a time.
 > [Click: what we want.]
-> Living samples move, and light can harm them, so we want a single capture. We also want the other three, including a correction that changes across the image. Can one capture give us all that?
+> Living samples move, and light can harm them, so we want a single capture, and to find the aberration from it. We also want the other two, including a correction that changes across the image. Can one capture give us all that?
 > [Click: the price.]
-> A light field can, and it has a price: coarser resolution. We will see how much on the drawing of the microscope.
+> A light field can, and it has a price: coarser resolution. We will see how much.
 > [Active hardware: a part that changes shape to correct the light, such as the mirror of slide 6. Our microscope has a fixed lens array of its own; if asked, defense Q-007.]
 > [How much: slide 9a.]
+> [If asked whether adaptive optics measures the PSF: in effect, yes. The measured wave gives the PSF of that region. The difference is that it is measured separately, not from the image capture itself.]
+> [If asked about blind deconvolution: it does estimate the PSF from the image itself, but it needs added assumptions and long computation (Chapter 2).]
 
 ### Slide 12 · id 7a · Still to come
 
@@ -1342,7 +1344,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 **21-t-only**
 
-> Only shifts and averages: no PSF, nothing to invert
+> Only shifts and averages: no deconvolution, nothing to invert
 
 **Speaker notes** (51 words, part of 21)
 
@@ -1350,7 +1352,7 @@ the deck is the master, and this file only makes its changes visible in Git diff
 > [Click: the second step.]
 > Then one shift per pixel, and average again: the local average. This is our final image.
 > [Click: the last line.]
-> Only shifts and averages: no PSF, and nothing to invert. The one price is that all we can correct is shifts.
+> Only shifts and averages: no deconvolution, and nothing to invert. The one price is that all we can correct is shifts.
 > [The small arrows are a drawing, not data.]
 
 ## Section: 6. Our instrument
@@ -1980,17 +1982,17 @@ the deck is the master, and this file only makes its changes visible in Git diff
 
 **table-head** (table)
 
-|   | One capture | No PSF | No active hardware | Correction varies across the image |
+|   | One capture | Aberration found from the capture itself | No active hardware | Correction varies across the image |
 |---|---|---|---|---|
 
 **row-deconvolution** (table)
 
-| Deconvolution | ✓ | ✗ | ✓ | needs a PSF per region |
+| Deconvolution | ✓ | needs a known PSF | ✓ | needs a PSF per region |
 |---|---|---|---|---|
 
 **row-ao** (table)
 
-| Adaptive optics | ✗ | ✓ | ✗ | one region at a time |
+| Adaptive optics | ✗ | measured separately | ✗ | one region at a time |
 |---|---|---|---|---|
 
 **row-want** (table)
@@ -2003,14 +2005,15 @@ the deck is the master, and this file only makes its changes visible in Git diff
 | This work | ✓ | ✓ | ✓ | ✓ |
 |---|---|---|---|---|
 
-**Speaker notes** (83 words, part of 27)
+**Speaker notes** (89 words, part of 27)
 
 > Now back to our table.
 > [Click: this work.]
-> One capture. No PSF. No active hardware. And a correction that changes across the image, down to every pixel.
+> One capture, and the aberration found from that same capture. No active hardware. And a correction that changes across the image, down to every pixel.
 > [Click: the price and the limits.]
 > There is a price. The result is only as fine as a single view, which is coarser than the full microscope could give, and averaging does not bring that back. And there are limits. We correct shifts only. A very strong aberration also changes the shape of each spot, and that stays. And the scenes so far were flat.
 > [If asked for the factor: seven times coarser than the diffraction limit of the full objective; backup B1, defense Q-013.]
+> [If asked whether the shifts are a PSF too: they are the local tilts of the same wave, so they describe a large part of it. But they come from the capture itself, and we never invert a PSF (defense Q-042).]
 
 ### Slide 54 · id 29a · What's next: 3D samples, scanned plane by plane today
 
@@ -2376,7 +2379,7 @@ slide  id    words / budget   anim(s)
     3  4       136 / 140        20
     6  5       122 / 130        15
     8  6       136 / 150        25
-   11  7        96 / 100        10
+   11  7       104 / 100        10
    12  7a        5 / 30          0   (optional)
    13  8       141 / 145        15
    16  9       168 / 170        25
@@ -2389,8 +2392,8 @@ slide  id    words / budget   anim(s)
    39  23      197 / 190        35
    44  25      160 / 170        35
    48  26      107 / 100        15
-   51  27      180 / 210        25
+   51  27      186 / 210        25
    54  29      195 / 200        25
    57  31        3 / 20          0
-core          2638 / 2825    live about 27.4 min at 140 wpm, plus animations and 5 s per slide
+core          2652 / 2825    live about 27.5 min at 140 wpm, plus animations and 5 s per slide
 ```

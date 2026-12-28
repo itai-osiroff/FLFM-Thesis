@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-28 (15b rows: now backup B11b); 2026-12-28 (13b rows: new title after the reordering of slide 13); 2026-12-27 (rows of 8c and 9a after the redrawing of slides 8 and 9a); 2026-12-27 (9a row: the wavefront sensor is now a closed box); 2026-12-27 (slide 29 split into 29a to 29c); 2026-12-27 (rows of slides 5, 7, 27 and 29 rechecked against the built slides; a row for the gel surface added); 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
+> **Reviewed:** 2026-12-28 (row of 7 and 27c: new column); 2026-12-28 (15b rows: now backup B11b); 2026-12-28 (13b rows: new title after the reordering of slide 13); 2026-12-27 (rows of 8c and 9a after the redrawing of slides 8 and 9a); 2026-12-27 (9a row: the wavefront sensor is now a closed box); 2026-12-27 (slide 29 split into 29a to 29c); 2026-12-27 (rows of slides 5, 7, 27 and 29 rechecked against the built slides; a row for the gel surface added); 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
 
 Simplifications in the talk that may draw fire, and backup-slide candidates, by question ID.
 
@@ -17,7 +17,7 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | 2 (The sample blurs the beads) | "The difference is what the gel did to the light" leaves out the instrument's own aberrations and the other optical path of the validation camera | Q-012 |
 | 4c (The sample dents the wave, differently in each place) | Two emitters get different dents, with no scale for how far apart they must be | Q-010 |
 | 5b (Deconvolution needs a PSF for every region) | Space-variant deconvolution is dismissed because it needs a PSF for every region, with no method named; the grid is schematic, and the true size of a region is not known | Q-038 |
-| 7 (What we want) and 27c (table) | "No PSF" is a requirement, while the local stage returns 49 shifts at every pixel | Q-042 |
+| 7 (What we want) and 27c (table) | "Aberration found from the capture itself" replaces "No PSF" (2026-12-28); the local stage still returns 49 shifts at every pixel, and slide 21c says "no deconvolution, nothing to invert" | Q-042 |
 | 7 (What we want) and 27c (table) | "No active hardware" is a requirement, while the FLFM itself has a lenslet array, relays and its own camera, all of them passive | Q-007 |
 | 8c (A light-field camera: many small lenses, many images) | If asked, the notes say the FLFM is used because it is simpler to build, not because the method needs it | Q-041 |
 | 9a (The FLFM: N lenses across, each view at 1/N of the resolution) | Small lenses in the aperture invite "so this is Shack–Hartmann sensing", and the talk no longer makes the link itself (the sensor on slide 6 is a closed box; how it works is in an "if asked" note on 6a); the core talk has no slide on earlier work (it is backup B8) | Q-007 |

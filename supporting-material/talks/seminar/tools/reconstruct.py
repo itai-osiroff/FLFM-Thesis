@@ -138,7 +138,7 @@ def slide21(meta,notes):
         s.text(f'21-step{k}-avg',8.15,y0+.4,4.4,1.0,[[('Average the views',"tx1",True)],[(res[0],col,True),(res[1],GRAY,False)]],22); s.group(f'21-step{k}-text',n0)
     step(1,1.6,lambda i,j:(.75,-.66),'1. One shift per view','global alignment',('global average',''),YEL)
     step(2,3.85,lambda i,j:(np.cos(2.9-1.0*i+.45*j),np.sin(.4+.8*j-.35*i)),'2. One shift per pixel','local refinement',('local average',': the final image'),'accent1')
-    s.text('21-t-only',1.2,6.0,11,.45,[[('Only shifts and averages: ','tx1',True),('no PSF, nothing to invert','tx1',False)]],22)
+    s.text('21-t-only',1.2,6.0,11,.45,[[('Only shifts and averages: ','tx1',True),('no deconvolution, nothing to invert','tx1',False)]],22)
     s.clicks([[(0,'21-step2','fade'),(0,'21-step2-text','fade')],[(0,'21-t-only','fade')]])
     s.transition=FADE; out.append(s)
     return out

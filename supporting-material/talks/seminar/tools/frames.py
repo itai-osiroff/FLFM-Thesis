@@ -7,7 +7,9 @@ drawing again over its slide discards edits made there in PowerPoint.
     build('seminar.pptx', 'copy.pptx', notes)          # notes: {'5a': text, '5b': text, ...}
     build('seminar.pptx', 'copy.pptx', notes, ['7'])   # one design slide only
 
-The images of 5b are those of slide 2 and are taken from the deck itself.
+The images of 5b are those of slide 2 and are taken from the deck itself. The blur
+of 5a is computed: after installing slide 5, link it with
+scene.add_media('copy.pptx', {'5a': {'rIdBlur1': lightpath.blur_1()}}).
 """
 import os
 import re
@@ -64,7 +66,7 @@ def slide5(notes):
     s=F('The image of one point: the point spread function (PSF)','5a',notes['5a']); q,y=2.7,1.75; xa,xb=1.6,9.0; yc=y+q/2
     s.prst('5-point','rect',xa,y,q,q,fill='bg2',lc=DIM,lw=1.5); s.spot('5-point-bead',xa+q/2,yc,.42)
     s.prst('5-blur','rect',xb,y,q,q,fill='bg2',lc=DIM,lw=1.5)
-    for k in range(N): s.spot(f'5-blur-{k}',xb+q/2,yc+EMITTER_1[k]*.62,.58)
+    s.pic('5-blur-image','rIdBlur1',xb,y,q,'Computed image of one point through the sample: a blur')
     s.text('5-t-point',xa,y+q+.12,q,.4,[[('one point','tx1',True)]],20,'ctr')
     s.text('5-t-psf',xb-.6,y+q+.12,q+1.2,.4,[[('its image: ','tx1',False),('the PSF','tx1',True)]],20,'ctr')
     s.prst('5-go','rightArrow',xa+q+.45,yc-.5,xb-xa-q-.9,.42,fill=DIM)
@@ -103,7 +105,8 @@ def slide7(notes):
     s=F('What we want: all four at once','7',notes['7']); h=1.08; header(s,h)
     for i,m in enumerate(METHODS): row(s,m[0],i,*m[1:],h=h)
     row(s,'row-want',2,'What we want','○○○○',YEL,h)
-    s.clicks([[(0,n,'fade')] for n in('row-deconvolution','row-ao','row-want')]); s.transition=FADE
+    s.text('7-t-price',.6,6.2,12.1,.45,[[('The price, with a light field: ',YEL,True),('coarser resolution','tx1',False)]],22)
+    s.clicks([[(0,n,'fade')] for n in('row-deconvolution','row-ao','row-want','7-t-price')]); s.transition=FADE
     return [s]
 
 # ---------- 27: discussion

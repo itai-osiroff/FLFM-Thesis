@@ -2,7 +2,7 @@
 
 > **Status:** active
 >
-> **Reviewed:** 2026-12-27 (9a row: the wavefront sensor is now a closed box); 2026-12-27 (slide 29 split into 29a to 29c); 2026-12-27 (rows of slides 5, 7, 27 and 29 rechecked against the built slides; a row for the gel surface added); 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
+> **Reviewed:** 2026-12-28 (15b rows: now backup B11b); 2026-12-28 (13b rows: new title after the reordering of slide 13); 2026-12-27 (rows of 8c and 9a after the redrawing of slides 8 and 9a); 2026-12-27 (9a row: the wavefront sensor is now a closed box); 2026-12-27 (slide 29 split into 29a to 29c); 2026-12-27 (rows of slides 5, 7, 27 and 29 rechecked against the built slides; a row for the gel surface added); 2026-12-22 (re-keyed to the built deck); 2026-12-18 (validation camera rows updated for Appendix D); 2026-12-14
 
 Simplifications in the talk that may draw fire, and backup-slide candidates, by question ID.
 
@@ -19,16 +19,16 @@ Slide numbers are the design ids in the footers of `supporting-material/talks/se
 | 5b (Deconvolution needs a PSF for every region) | Space-variant deconvolution is dismissed because it needs a PSF for every region, with no method named; the grid is schematic, and the true size of a region is not known | Q-038 |
 | 7 (What we want) and 27c (table) | "No PSF" is a requirement, while the local stage returns 49 shifts at every pixel | Q-042 |
 | 7 (What we want) and 27c (table) | "No active hardware" is a requirement, while the FLFM itself has a lenslet array, relays and its own camera, all of them passive | Q-007 |
-| 8c (A light field keeps the parts of the aperture apart) | If asked, the notes say the FLFM is used because it is simpler to build, not because the method needs it | Q-041 |
-| 9a (The FLFM: one view per piece of the aperture) | Small lenses in the aperture invite "so this is Shack–Hartmann sensing", and the talk no longer makes the link itself (the sensor on slide 6 is a closed box; how it works is in an "if asked" note on 6a); the core talk has no slide on earlier work (it is backup B8) | Q-007 |
-| 9a (The FLFM: one view per piece of the aperture) | A view is called "a little blurrier" than the full image; optically it is $N=7$ times coarser, and no slide before the backups says so | Q-018 |
-| 13b (Over one small lens, the dent is nearly a tilt) | A piece is treated as a tilt with no condition for when its remainder can be ignored | Q-009 |
-| 13b (Over one small lens, the dent is nearly a tilt) | The straight line drawn is a best fit, while the correlation estimator follows the brightest part of the view's PSF | Q-033 |
-| 13b (Over one small lens, the dent is nearly a tilt) | "The smaller the piece, the better" gives no reason to stop at seven | Q-058 |
+| 8c (A light-field camera: many small lenses, many images) | If asked, the notes say the FLFM is used because it is simpler to build, not because the method needs it | Q-041 |
+| 9a (The FLFM: N lenses across, each view at 1/N of the resolution) | Small lenses in the aperture invite "so this is Shack–Hartmann sensing", and the talk no longer makes the link itself (the sensor on slide 6 is a closed box; how it works is in an "if asked" note on 6a); the core talk has no slide on earlier work (it is backup B8) | Q-007 |
+| 9a (The FLFM: N lenses across, each view at 1/N of the resolution) | "1/N of the resolution" is the optical factor for an ideal fill, against the full aperture without a sample; in the instrument the pixels set the limit (about 4 µm), and the averaged image gains no resolution over a view | Q-018, Q-025 |
+| 13b (Each small lens sees nearly a straight tilt) | A piece is treated as a tilt with no condition for when its remainder can be ignored | Q-009 |
+| 13b (Each small lens sees nearly a straight tilt) | The straight line drawn is a best fit, while the correlation estimator follows the brightest part of the view's PSF | Q-033 |
+| 13b (Each small lens sees nearly a straight tilt) | "The smaller the piece, the better" gives no reason to stop at seven | Q-058 |
 | 14b (Tilt the wave, and its image shifts) | The shift theorem is shown with no numbers (waves of tilt per resolution element) | Q-008 |
 | 14f (Averaging the aligned views gives a dot) | Aligning the views makes them agree; the true bead positions are claimed only in an "if asked" note | Q-019 |
-| 15b (Defocus shifts each view in proportion to its position) | The phase is said to grow with the square of the distance, which is paraxial; the objective has NA 0.75 | Q-055 |
-| 15b (Defocus shifts each view in proportion to its position) | "The sample's dents follow no such rule", though part of any aberration is defocus and does follow it | Q-021 |
+| B11b (backup, former 15b: Defocus shifts each view in proportion to its position) | The phase is said to grow with the square of the distance, which is paraxial; the objective has NA 0.75 | Q-055 |
+| B11b (backup, former 15b: Defocus shifts each view in proportion to its position) | "The sample's dents follow no such rule", though part of any aberration is defocus and does follow it | Q-021 |
 | 16 (Different emitters, different shifts) | Two emitters meet the same lenses, with no word on how an array at the pupil can see a change across the field | Q-043 |
 | 20 (First, one shift per view) | The 49 global shifts are shown as one number per view, with no check that they form one wavefront | Q-022 |
 | 20 (First, one shift per view) | All 49 views are averaged at equal weight, dark and clipped ones included | Q-027 |

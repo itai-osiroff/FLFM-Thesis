@@ -1,16 +1,19 @@
-"""Light-path drawings of seminar.pptx: slides 6, 8, 9a and 18, on top of deckdraw.py.
+"""Light-path drawings of seminar.pptx: slides 6 and 18, on top of deckdraw.py.
+Slides 8, 9a, 13 and 16 are in scene.py.
 
 Saved 2026-12-22 from the scripts that built them. A library, not a generator:
 seminar.pptx stays the master, and running a drawing again over its slide
 discards edits made there in PowerPoint.
 
     from lightpath import *
-    install('seminar.pptx', 'copy.pptx', {'8': slide8([notes_a, notes_b, notes_c])})
+    install('seminar.pptx', 'copy.pptx', {'18': slide18([notes_a, notes_b, notes_c])})
 
-slide6, slide8 and slide18 take three notes texts, slide9 takes one (use the id '9a').
-Slide 9a stands on the positions of slide 15a.
+slide6 and slide18 take three notes texts. The blurred images on 6a and 6c are
+pictures computed by blur.py: after installing slide 6, link them with
+scene.add_media('copy.pptx', {'6a': {'rIdBlur1': blur_1()}, '6c': {'rIdBlur1': blur_6c()}}).
 """
 import numpy as np
+from blur import png
 from deckdraw import *
 
 BLUE,ORANGE,GRAY='accent3','accent2','accent5'
@@ -55,6 +58,14 @@ def sample(s,x,y,w,h,k=1.0):
         s.prst(f'region-{i}','ellipse',cx-a*bw/2,cy-b*bw/2,a*bw,b*bw,fill='accent4*42')
         s.b[-1]=s.b[-1].replace('<a:xfrm>',f'<a:xfrm rot="{int(r%360*60000)}">')
 
+
+def blur_6c():
+    """what is left of emitter 2's wave on the mirror shape of emitter 1, as an image"""
+    return png((EMITTER_2-EMITTER_1)*.8,5)
+
+def blur_1():
+    """the image of emitter 1 through the sample, on 5a and 6a; the same shape as on slide 8"""
+    return png(EMITTER_1,6)
 
 def _slide6():
     H=2.0; Y0_=1.45; YC=Y0_+H/2; XM0=4.95; AMP=.17
@@ -107,110 +118,17 @@ def _slide6():
                 s.text(f'image-label-{i}',X+q+.2,y+.35,1.75,1.1,[[(name,c,True)],[(txt,'tx1',strong)]],18,'l','ctr')
             z=np.zeros(N)
             image(1,1.45,EMITTER_1 if st==0 else z,'Emitter 1',BLUE,'blurred' if st==0 else 'clear',st==1)
-            if st==2: image(2,3.75,(EMITTER_2-EMITTER_1)*.8,'Emitter 2',ORANGE,'still blurred',True)
+            if st==0:
+                s.b=[b for b in s.b if 'name="!!img1-' not in b]; s.pic('img1-blur','rIdBlur1',9.35,1.45,1.75,'Computed image of emitter 1 through the sample: blurred')
+            if st==2:
+                image(2,3.75,z,'Emitter 2',ORANGE,'still blurred',True); s.b=[b for b in s.b if 'name="!!img2-' not in b]
+                s.pic('img2-blur','rIdBlur1',9.35,3.75,1.75,'Computed image of emitter 2 behind the mirror shape of emitter 1: still blurred')
             if st==2: s.text('6-caption',9.35,5.75,3.4,.7,[[('Each region needs','tx1',False)],[('its own mirror shape','accent6',True)]],17)
             out.append(s)
         out[2].transition=FADE
         return out
     return slide6
 slide6=_slide6()
-
-
-def _slide8():
-    PIT=.62; XA,YA=3.05,3.78; RAD=3.5; HALF=.47       # pitch, center, radius in pitches, half a piece
-    def shape(i,j):
-        """piece (row i, column j) of the round aperture, in pitches from the center of its cell: equal
-        squares, cut only by the rim. The four corner squares lie outside the round aperture and are empty"""
-        u,v=j-3,i-3; q=[(RAD*np.cos(a),RAD*np.sin(a)) for a in np.linspace(0,2*np.pi,360,endpoint=False)]
-        for ax,c in ((0,u),(1,v)):
-            for sg in (1,-1):
-                lim=sg*c+HALF; out=[]
-                for p,r in zip(q,q[1:]+q[:1]):
-                    dp,dr=lim-sg*p[ax],lim-sg*r[ax]
-                    if dp>=0: out.append(p)
-                    if dp*dr<0: t=dp/(dp-dr); out.append((p[0]+t*(r[0]-p[0]),p[1]+t*(r[1]-p[1])))
-                q=out
-                if not q: return None
-        return np.array(q)-(u,v)
-    SH={(i,j):shape(i,j) for i in range(7) for j in range(7)}; SH={k:v for k,v in SH.items() if v is not None}
-    def piece(i,j,cx,cy,p,k=1): return SH[i,j]*k*p+(cx+(j-3)*p,cy+(i-3)*p)      # k < 1 sets the pieces apart
-    def stacked(i,j,cx,cy,w):                                                  # every piece on the same square
-        return SH[i,j]*w/(2*HALF)+(cx,cy)
-    def slide8(notes):
-        out=[]; BX,BW=7.55,2.3; Y1,Y2=1.42,4.12; ps=.305; shade=lambda i,j:'accent5*%d'%(62 if (i+j)%2 else 48)
-        for st,tag in enumerate('abc'):
-            s=P(['Divide the aperture into small pieces','A normal camera brings all the pieces together','A light field keeps the parts of the aperture apart'][st],'8'+tag,notes[st])
-            if st>0:
-                s.prst('8-box-camera','rect',BX,Y1,BW,BW,fill='bg2',lc=GRAY,lw=1.5)
-                s.text('8-label-camera',BX+BW+.25,Y1+.4,2.65,1.5,[[('Normal camera',GRAY,True)],[('all the pieces land','tx1',False)],[('in the same place','tx1',False)]],18,'l','ctr')
-            if st>1:
-                s.prst('8-box-lf','rect',BX,Y2,BW,BW,fill='bg2',lc='accent1',lw=1.5)
-                s.text('8-label-lf',BX+BW+.25,Y2+.4,2.65,1.5,[[('Light field','accent1',True)],[('each piece lands','tx1',False)],[('in its own place','tx1',False)]],18,'l','ctr')
-            s.prst('8-rim','ellipse',XA-RAD*PIT-.045,YA-RAD*PIT-.045,2*RAD*PIT+.09,2*RAD*PIT+.09,lc=GRAY,lw=1.5)
-            sets=[('lf',st<2,Y2),('cam',st<1,Y1)]
-            for nm,home,yb in sets:
-                for i,j in sorted(SH,key=lambda q:-np.hypot(q[0]-3,q[1]-3)):
-                        if home: P_=piece(i,j,XA,YA,PIT)
-                        elif nm=='lf': P_=piece(i,j,BX+BW/2,yb+BW/2,ps,.86)
-                        else: P_=stacked(i,j,BX+BW/2,yb+BW/2,.27)
-                        s.poly(f'!!{nm}-{i}-{j}',P_,fill=shade(i,j) if home or nm=='lf' else 'accent5',closed=True)
-            for i,j in SH: s.poly(f'!!piece-{i}-{j}',piece(i,j,XA,YA,PIT),fill=shade(i,j),closed=True)
-            s.text('8-label-aperture',XA-2.2,6.3,4.4,.3,[[('the aperture, seen from the front',GRAY,False)]],15,'ctr')
-            if st==0:
-                s.text('8-caption',7.0,2.7,5.5,2.0,[[('Aperture:','accent3',True)],[('the round opening that',"tx1",False)],[('all the light passes through','tx1',False)]],24,'l','ctr')
-            if st==2:
-                a=len(s.b)
-                for i in range(7):
-                    s.poly(f'8-col-{i}',piece(i,3,XA,YA,PIT),fill=BLUE,closed=True); s.poly(f'8-col-lf-{i}',piece(i,3,BX+BW/2,Y2+BW/2,ps,.86),fill=BLUE,closed=True)
-                s.group('8-column',a)
-                s.text('8-column-label',5.55,3.42,1.75,.75,[[('one column:',BLUE,True)],[('drawn next',BLUE,False)]],15)
-                s.clicks([[(0,'8-column','fade'),(0,'8-column-label','fade')]])
-            out.append(s)
-        return out
-    return slide8
-slide8=_slide8()
-
-
-def _slide9():
-    OFF=[-.88,0,.58]                       # beads in the sample plane, from the axis, + = down
-    def scene(s,pre,x,yc,sc,d):            # a view: the scene upside down, as the lenses form it
-        for i,o in enumerate(OFF): s.spot(f'{pre}-{i}',x,yc-o*sc,d)
-    def slide9(notes):
-        s=P('The FLFM: one view per piece of the aperture','9a',notes)
-        XE,XO,XL_,XT_,Y,H=2.15,3.75,7.4,9.7,Y0,SW*N; yc=Y+H/2; h=SW-.03
-        for i,o in enumerate(OFF): s.poly(f'cone-{i}',[(XE,yc+o),(XO,Y),(XO,Y+H)],fill=BLUE,fal=13,closed=True)
-        s.poly('beam',[(XO,Y),(XL_,Y),(XL_,Y+H),(XO,Y+H)],fill=BLUE+'*16',closed=True)
-        vlens(s,'objective',XO,yc,H+.1,.2)
-        for i,o in enumerate(OFF): s.spot(f'bead-{i}',XE,yc+o,.36)
-        s.poly('aperture',[(XL_,Y-.05),(XL_,Y+H+.05)],lc='accent4',lw=1.5,dash='dash')
-        label(s,'label-beads',XE,yc+.95,'beads'); label(s,'label-objective',XO,5.95,'objective'); label(s,'label-aperture',XL_,5.95,'aperture')
-        a=len(s.b)
-        for i in range(N+1): s.poly(f'cut-{i}',[(XO+.35,Y+i*SW),(XL_-.12,Y+i*SW)],lc='accent4',lw=1,dash='sysDot')
-        s.group('cuts',a)
-        label(s,'label-lenses',XL_,6.25,'small lenses')
-        for k in range(N):
-            y=Y+(k+.5)*SW; a=len(s.b)
-            for i,o in enumerate(OFF): s.poly(f'beam-out-{k}-{i}',[(XL_,y-h/2),(XT_-TW/2,y-o*.22),(XL_,y+h/2)],fill=BLUE,fal=17,closed=True)
-            s.prst(f'view-{k}','rect',XT_-TW/2,y-TW/2,TW,TW,fill='bg2',lc='accent4',lw=1)
-            scene(s,f'image-{k}',XT_,y,.22,.11); s.group(f'part-{k}',a)
-        a=len(s.b)
-        for k in range(N): vlens(s,f'lens-{k}',XL_,Y+(k+.5)*SW,h,.09)
-        s.group('lenses',a)
-        label(s,'label-views',XT_,5.95,'views')
-        s.text('9-name',10.35,1.42,2.5,.7,[[('Fourier light-field',GRAY,False)],[('microscope (FLFM)',GRAY,False)]],18)
-        # one view, enlarged
-        Z=2.3; zx,zy=10.75,yc-Z/2; a=len(s.b)
-        for v,(y1,y2) in enumerate(((yc-TW/2,zy),(yc+TW/2,zy+Z))): s.poly(f'zoom-line-{v}',[(XT_+TW/2,y1),(zx,y2)],lc='accent6',lw=1,dash='dash')
-        s.prst('zoom-box','rect',XT_-TW/2,yc-TW/2,TW,TW,lc='accent6',lw=2)
-        s.prst('zoom-view','rect',zx,zy,Z,Z,fill='bg2',lc='accent6',lw=2); scene(s,'zoom-image',zx+Z/2,yc,.22*Z/TW,.11*Z/TW)
-        s.text('9-caption-view',zx-.35,zy+Z+.12,Z+.55,.7,[[('Every small lens forms',"tx1",False)],[('an image of the whole scene','accent6',True)]],15,'ctr')
-        s.group('zoom',a)
-        s.clicks([[(0,'lenses','drop'),(300,'label-lenses','fade'),(900,'cuts','fade')],
-                  [(250*k,f'part-{k}','right') for k in range(N)]+[(1500,'label-views','fade')],
-                  [(0,'zoom','fade')]])
-        return s
-    return slide9
-slide9=_slide9()
 
 
 def _slide18():

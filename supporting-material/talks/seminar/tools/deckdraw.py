@@ -124,7 +124,7 @@ Y0=1.4                        # top of the column on slide 14
 # the mean slope of the drawn wave over its lens
 EMITTER_1=np.array([0.45,-0.55,-1.0,0.0,0.85,0.35,-0.7])      # slides 4, 13, 14, 16
 EMITTER_2=np.array([-0.85,0.0,0.75,0.35,0.45,-0.3,-0.3])       # slides 4, 16; unlike emitter 1 and unlike defocus
-DEFOCUS=np.linspace(1,-1,N)                                   # slide 15, emitter too far from the objective
+DEFOCUS=np.linspace(1,-1,N)                                   # backup B11 (former slide 15), emitter too far from the objective
 class Wave:
     """the wave whose mean slope over lens k gives shift sh[k]; x(y) with y from the top of the column"""
     def __init__(w,sh,stretch=1):
@@ -177,7 +177,7 @@ def install(src,dst,runs):
     for did,states in runs.items():
         rid=relid(T(PR)); at={v:k for k,v in rid.items()}
         ids=re.findall(r'<p:sldId id="(\d+)" r:id="(\w+)"/>',T(P))
-        tag=lambda n:(re.findall(r'<a:t>\s*([0-9]+[a-z]?|B[0-9]+)\s+·\s',T(n)) or [''])[0]
+        tag=lambda n:(re.findall(r'<a:t>\s*([0-9]+[a-z]?|B[0-9]+[a-z]?)\s+·\s',T(n)) or [''])[0]
         have=[(i,r,'ppt/'+at[r]) for i,r in ids if re.fullmatch(did+'[a-z]?',tag('ppt/'+at[r]))]
         assert have and len(have)<=len(states),(did,have)
         base=T(have[0][2]); brel=T(have[0][2].replace('slides/','slides/_rels/')+'.rels')

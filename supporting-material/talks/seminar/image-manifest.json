@@ -5,7 +5,7 @@
       "file": "ppt/media/image10.png",
       "sha256": "0e2563420225f28d2e1fef6f4828fe9f1cb9766040b922b445cca47493dfa3b6",
       "slides": [
-        "14g"
+        "B12"
       ],
       "thesisFigure": "fig:raw-capture (b), center view",
       "source": {
@@ -42,7 +42,7 @@
       "file": "ppt/media/image9.png",
       "sha256": "b6c827672e8adeb29e30b3e215ec82f63a509f5b7258d83e670db289acccfc62",
       "slides": [
-        "14g"
+        "B12"
       ],
       "thesisFigure": "fig:raw-capture (c), top view",
       "source": {
@@ -783,9 +783,9 @@
       }
     },
     {
-      "file": "ppt/media/image7.png",
+      "file": "ppt/media/image12.png",
       "name": "raw-frame",
-      "sha256": "659df182369fccbdef24244bfde21fb8e400b85e198afa45921517c1ccbc3fd8",
+      "sha256": "136bdffcca257de2341c16a20b857746f270a9894432f2d7977098ac75de0e79",
       "slides": [
         "9b",
         "20a",
@@ -799,7 +799,7 @@
         "dataset": "16_6_26",
         "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356"
       },
-      "figureGeneration": "none: exported for the talk; the grid is that of candidate-outputs/figures-source/raw_capture_dense6",
+      "figureGeneration": "none: exported for the talk; the grid is that of candidate-outputs/figures-source/raw_capture_dense6; exported by tools/raw_frame.py",
       "processing": {
         "cropColumnRowWidthHeight": [
           1263,
@@ -810,16 +810,16 @@
         "cropUnits": "zero-based sensor pixels",
         "binning": "2x2 mean",
         "displayWindow": [
-          84.0,
-          6064.0
+          200.0,
+          10000.0
         ],
-        "gamma": 0.5
+        "gamma": 0.6
       }
     },
     {
-      "file": "ppt/media/image8.png",
+      "file": "ppt/media/image13.png",
       "name": "raw-view-center-cell",
-      "sha256": "7b897d2d383dbd4635b904b5a04ad439e4eb945d2cf3451e6706222eaf3179b5",
+      "sha256": "39ecd8802b3f53854029b921cdd5d47981e380f21d3551b59da8ce18f1ac08d4",
       "slides": [
         "9b"
       ],
@@ -829,7 +829,7 @@
         "dataset": "16_6_26",
         "sha256": "35cbecb5d9bd2e1f5edb9732f2912e07cb6b11a734f069621ab4b6a2662ec356"
       },
-      "figureGeneration": "none: exported for the talk; the grid is that of candidate-outputs/figures-source/raw_capture_dense6",
+      "figureGeneration": "none: exported for the talk; the grid is that of candidate-outputs/figures-source/raw_capture_dense6; exported by tools/raw_frame.py",
       "processing": {
         "cropColumnRowWidthHeight": [
           2523,
@@ -838,12 +838,12 @@
           400
         ],
         "cropUnits": "zero-based sensor pixels",
-        "enlargement": "3x nearest neighbor",
+        "enlargement": "3x bicubic",
         "displayWindow": [
-          84.0,
-          6064.0
+          200.0,
+          10000.0
         ],
-        "gamma": 0.5
+        "gamma": 0.6
       }
     },
     {
